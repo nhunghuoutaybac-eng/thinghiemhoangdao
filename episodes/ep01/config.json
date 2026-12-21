@@ -1,0 +1,30 @@
+{
+ "groups": {
+  "GZ": {
+   "name": "Gen Z",
+   "age": [
+    16,
+    29
+   ],
+   "practical": 0.35,
+   "theory": 0.6,
+   "learn": 0.7,
+   "saving": 0.3,
+   "coop": 0.6
+  },
+  "8X": {
+   "name": "8x",
+   "age": [
+    37,
+    46
+   ],
+   "practical": 0.65,
+   "theory": 0.55,
+   "learn": 0.5,
+   "saving": 0.6,
+   "coop": 0.55
+  }
+ },
+ "n_each": 100,
+ "seed_used": 39
+}

@@ -1,0 +1,75 @@
+# Thí Nghiệm Hoang Đảo – Sổ tay sản xuất hằng ngày
+
+Kênh YouTube: **Thí Nghiệm Hoang Đảo** (@thinghiemhoangdao), channelId `UCkQ9S0CZgZ-SSf5cBpBp01Q`.
+Ngôn ngữ: tiếng Việt. Định dạng: video dài 16:9 (khoảng 5–7 phút) + 3 Shorts 9:16 cắt từ tập đó.
+Phong cách hình: hoạt hình 2D phẳng, nhân vật đầu tròn viền đậm, nhãn dán màu, thẻ lịch "NĂM X",
+phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng ảnh AI, không lấy hình của kênh khác).
+
+## Lịch mỗi ngày
+- Tác vụ chạy buổi tối (khoảng 20:00 giờ VN) và chuẩn bị tập cho **ngày hôm sau**.
+- Video dài công khai **06:00**, 3 Shorts công khai **11:30, 17:00, 21:00** (giờ Asia/Bangkok, +07:00).
+- Chủ kênh phải duyệt bài đăng trong phiên (trả lời "ok") trước khi gọi `vidiq_social_post_publish`.
+  Không bao giờ tự đăng khi chưa được duyệt. Nếu chủ kênh chưa trả lời, để bài ở dạng nháp và báo lại.
+
+## Nguyên tắc nội dung (bắt buộc)
+1. **Mỗi tập phải khác các tập trước ở ít nhất một yếu tố**: cặp đối đầu, bối cảnh đảo, hoặc luật chơi mới.
+   Đọc `episodes/LOG.md` trước khi chọn; ghi tập mới vào đó sau khi xong.
+2. **Không dùng** chính trị, tôn giáo, dân tộc, vùng miền (Bắc–Nam) làm cặp đối đầu.
+3. **Mọi con số và sự kiện trong kịch bản lấy từ log mô phỏng**; không bịa thêm. Chạy 60 seed, báo thống kê
+   60 lần ở cuối video, và chọn một seed tiêu biểu có đủ bước ngoặt để kể. Nói rõ đó là một lần chạy.
+4. Cuối mô tả và trong video: ghi "mô phỏng giả định", "giọng đọc và hình minh họa có dùng AI".
+   Khi đăng: `containsSyntheticMedia: true`, `privacyStatus: public` với `publishAt`, `categoryId: 27`.
+
+## Quy trình
+### 1. Chọn chủ đề
+- Đọc `episodes/LOG.md`. Có thể dùng vidIQ (`vidiq_keyword_research`, `vidiq_outliers`) để kiểm tra nhu cầu; báo giá
+  credit trước khi tra nếu chưa được duyệt trong phiên.
+- Gợi ý cặp: nông dân/dân văn phòng, người tiền sử/người hiện đại, hướng nội/hướng ngoại, tiết kiệm/tiêu hoang,
+  bác sĩ/kỹ sư, lính Đại Việt/Viking, Gen Z/Gen Alpha, đảo nhiệt đới/đảo băng giá…
+
+### 2. Mô phỏng
+- Tạo `episodes/epNN/config.json` (mẫu: `episodes/ep01/config.json`). Khoá `GZ` = nhóm bờ tây, `8X` = nhóm bờ đông;
+  `name` là tên hiển thị. Các chỉ số 0–1: practical, theory, learn, saving, coop; `age` = [min, max].
+- Nếu cần luật chơi mới (núi lửa, đảo băng…), sửa `sim/sim.py` có kiểm soát và ghi lại trong LOG.
+- Chạy 60 seed (song song 2 luồng, xem `sim/batch.py`), tóm tắt kết quả, chọn seed, xuất `run.json`
+  (`{"events":…, "stats":…, "first":…}` như ep01). **Lưu ý**: một số câu log trong sim đang ghi cứng chữ "Gen Z"/"8x";
+  thay bằng `GROUPS[...]['name']` khi đổi cặp.
+
+### 3. Kịch bản
+- 30–36 câu, mỗi câu 60–170 ký tự, tổng khoảng 900–1.100 tiếng (≈ 5–7 phút với giọng Ninh Đôn).
+- Cấu trúc: mở đầu gây tò mò → luật chơi → các giai đoạn theo năm → cú lật cuối → kết quả 60 lần → kêu gọi bình luận.
+- Lưu `lines.json` (danh sách `[cảnh, câu]`) và `spoken.json` (câu đọc cho TTS).
+- Quy tắc TTS: viết số có dấu chấm/phẩy thành chữ ("1.000" → "một nghìn", "3,8%" → "ba phẩy tám phần trăm"),
+  "8x" → "tám x". Số nguyên ngắn (44, 116) để nguyên.
+- Tạo tài liệu kịch bản (Docs) theo mẫu tập 1: thông tin tập, luật chơi, kịch bản theo cảnh, Shorts, tiêu đề/mô tả/tag.
+
+### 4. Giọng đọc
+- `vidiq_voiceover_generate` với `scriptLines` = spoken.json (≤ 50 dòng), `voiceId: aN7cv9yXNrfIR87bDmyD` (Ninh Đôn),
+  `maxCredits` = giá báo (≈ 14 credit mỗi 1.000 ký tự). Poll `vidiq_job_poll`; lưu `timing.json` = [[index, start, dur], …].
+- Tải MP3 về `episodes/epNN/voice.mp3` bằng `curl` từ `result.audioUrl`. Nếu bị chặn (tên miền assets.vidiq.com chưa
+  được phép), gửi link cho chủ kênh, nhờ tải và gửi lại file vào phiên.
+
+### 5. Dựng hình
+- Viết `episodes/epNN/shots.py` (mẫu ep01): `SHOTS` có đúng một danh sách cảnh cho mỗi câu, `ANCH` neo cảnh vào cụm chữ
+  trong câu. Dùng nền và đạo cụ trong `render/props.py`; thêm đạo cụ mới vào đó khi cần, giữ đúng phong cách.
+- Chạy: `cd render && EP_DIR=../episodes/epNN python3 render.py 0 9999 ../episodes/epNN/silent.mp4`,
+  rồi ghép tiếng: `ffmpeg -i silent.mp4 -i voice.mp3 -c:v copy -c:a aac -b:a 192k -shortest "Tap NN - <ten>.mp4"`.
+- **Kiểm tra trước khi đăng**: làm contact sheet mỗi 9 giây, xem từng khung: chữ không tràn, nhãn không đè phụ đề,
+  cảnh khớp lời đọc. Sửa rồi dựng lại.
+- Shorts: viết `episodes/epNN/shorts.json` (3 Short, mỗi Short 30–45 giây, câu mở đầu tự đứng được), chạy
+  `EP_DIR=../episodes/epNN python3 shorts.py`. Tiêu đề Short tối đa ~20 ký tự mỗi dòng.
+
+### 6. Tải lên và lên lịch
+- `vidiq_social_account_list` → tài khoản YouTube `UCkQ9S0CZgZ-SSf5cBpBp01Q`.
+- Tải file lên vidIQ: `vidiq_video_upload` với `localFile` rồi chạy lệnh nó trả về. Nếu storage.googleapis.com bị chặn,
+  mở `vidiq_file_upload` và nhờ chủ kênh chọn file (gửi file cho họ trước bằng SendUserFile).
+- Tạo 4 bản nháp `vidiq_social_post_draft_create` (1 video dài + 3 Shorts), mô tả video dài có mốc chương lấy từ
+  `timing.json`. Trình bày bảng giờ/tiêu đề, **chờ chủ kênh duyệt**, rồi `vidiq_social_post_publish` lần lượt,
+  kiểm tra `vidiq_social_post_status`. Gặp `verification_required`: gửi link cho chủ kênh, chờ "xong", gọi lại.
+  Gặp `uploadLimitExceeded`: dừng, giữ nháp, báo đăng lại sau 24 giờ.
+- Nhắc chủ kênh gắn "Video liên quan" (Studio → Nội dung → Shorts → Chi tiết → Video liên quan → chọn tập mới → Lưu).
+
+### 7. Kết thúc
+- Ghi vào `episodes/LOG.md`: số tập, cặp, yếu tố mới, seed, kết quả chính, link YouTube, credit đã dùng.
+- Commit thư mục tập (trừ file .mp4/.wav) và push.
+- Nhắn chủ kênh một tin ngắn: tập mới, giờ đăng, link, việc họ cần làm.

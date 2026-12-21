@@ -21,9 +21,24 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
    Khi đăng: `containsSyntheticMedia: true`, `privacyStatus: public` với `publishAt`, `categoryId: 27`.
 
 ## Quy trình
-### 1. Chọn chủ đề
-- Đọc `episodes/LOG.md`. Có thể dùng vidIQ (`vidiq_keyword_research`, `vidiq_outliers`) để kiểm tra nhu cầu; báo giá
-  credit trước khi tra nếu chưa được duyệt trong phiên.
+### 1. Chọn chủ đề bằng dữ liệu vidIQ (bắt buộc, tối đa 30 credit mỗi ngày)
+Chủ kênh đã duyệt chi tối đa **30 credit vidIQ mỗi ngày** cho phần nghiên cứu này (mỗi lượt tra ~5 credit).
+Ghi lại số credit đã dùng. Các lượt tra gợi ý (chọn 4–6 lượt, đổi luân phiên giữa các ngày):
+1. `vidiq_outliers` keyword "I gave 100 people an island for 1000 years" (hoặc "simulated 100 years", "what if"),
+   contentType long, language en, publishedWithin thisMonth, maxSubscribers 100000 → cặp đối đầu/bối cảnh nào đang bứt phá.
+2. `vidiq_keyword_research` mode rising, niche "island simulation" hoặc "survival simulation", period week → từ khóa đang tăng.
+3. `vidiq_trending_videos` videoFormat long, videoTitleLanguage vi, titleQuery "sẽ ra sao nếu" / "hoang đảo" / "sinh tồn",
+   sortBy recentVph → chủ đề người Việt đang xem.
+4. `vidiq_keyword_research` mode country_search, country VN, keyword là 2–3 cặp ứng viên (ví dụ "gen z và gen alpha",
+   "nông dân", "người tiền sử") → so sánh lượng tìm kiếm tại Việt Nam.
+5. Từ tập 3 trở đi, khi kênh đã có số liệu: `vidiq_channel_analytics` (report top_videos, 7 ngày gần nhất) để xem tập nào
+   giữ người xem tốt, và `vidiq_comment_insights` nếu có bình luận đề xuất cặp mới.
+
+Chấm điểm 2–3 ứng viên theo: nhu cầu (outlier/lượng tìm), độ mới so với `episodes/LOG.md`, an toàn nội dung (Nguyên tắc 2),
+và khả năng mô phỏng ra bước ngoặt hay. Chọn ứng viên điểm cao nhất.
+- Dùng từ khóa đang tăng trong **tiêu đề, 2 dòng đầu mô tả và tag**; tiêu đề vẫn phải đúng nội dung mô phỏng.
+- Lưu `episodes/epNN/research.md`: các lượt tra đã chạy, số liệu chính (kèm link video bứt phá), điểm từng ứng viên,
+  lý do chọn, từ khóa dùng cho SEO, credit đã dùng.
 - Gợi ý cặp: nông dân/dân văn phòng, người tiền sử/người hiện đại, hướng nội/hướng ngoại, tiết kiệm/tiêu hoang,
   bác sĩ/kỹ sư, lính Đại Việt/Viking, Gen Z/Gen Alpha, đảo nhiệt đới/đảo băng giá…
 
@@ -75,6 +90,6 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
 - Nhắc chủ kênh gắn "Video liên quan" (Studio → Nội dung → Shorts → Chi tiết → Video liên quan → chọn tập mới → Lưu).
 
 ### 7. Kết thúc
-- Ghi vào `episodes/LOG.md`: số tập, cặp, yếu tố mới, seed, kết quả chính, link YouTube, credit đã dùng.
+- Ghi vào `episodes/LOG.md`: số tập, cặp, yếu tố mới, seed, kết quả chính, link YouTube, credit đã dùng (nghiên cứu + giọng đọc).
 - Commit thư mục tập (trừ file .mp4/.wav) và push.
 - Nhắn chủ kênh một tin ngắn: tập mới, giờ đăng, link, việc họ cần làm.

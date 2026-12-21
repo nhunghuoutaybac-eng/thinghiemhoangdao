@@ -1,7 +1,7 @@
 # Thí Nghiệm Hoang Đảo – Sổ tay sản xuất hằng ngày
 
 Kênh YouTube: **Thí Nghiệm Hoang Đảo** (@thinghiemhoangdao), channelId `UCkQ9S0CZgZ-SSf5cBpBp01Q`.
-Ngôn ngữ: tiếng Việt. Định dạng: video dài 16:9 (khoảng 5–7 phút) + 3 Shorts 9:16 cắt từ tập đó.
+Ngôn ngữ: tiếng Việt. Định dạng: video dài 16:9 **8–10 phút** (tối thiểu 8 phút) + 3 Shorts 9:16 cắt từ tập đó.
 Phong cách hình: hoạt hình 2D phẳng, nhân vật đầu tròn viền đậm, nhãn dán màu, thẻ lịch "NĂM X",
 phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng ảnh AI, không lấy hình của kênh khác).
 
@@ -36,8 +36,13 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
   thay bằng `GROUPS[...]['name']` khi đổi cặp.
 
 ### 3. Kịch bản
-- 30–36 câu, mỗi câu 60–170 ký tự, tổng khoảng 900–1.100 tiếng (≈ 5–7 phút với giọng Ninh Đôn).
-- Cấu trúc: mở đầu gây tò mò → luật chơi → các giai đoạn theo năm → cú lật cuối → kết quả 60 lần → kêu gọi bình luận.
+- **Độ dài: 8–10 phút.** Giọng Ninh Đôn đọc khoảng 3 tiếng/giây (14 ký tự/giây): cần **1.500–1.800 tiếng**
+  (khoảng 7.000–8.500 ký tự), 45–50 câu (tối đa 50 dòng mỗi lần gọi giọng đọc). Tập 1 chỉ 5:21 là quá ngắn.
+- Kéo dài bằng nội dung thật, không kể lể: thêm **2–3 nhân vật có tên** được mô phỏng theo dõi (ví dụ người lớn tuổi nhất,
+  em bé đầu tiên, cặp đôi đầu tiên) và kể số phận họ; kể kỹ hơn các bước ngoặt (nạn đói, phát minh, xung đột) bằng số liệu
+  log; thêm đoạn "nếu như" so sánh với các seed khác trong 60 lần chạy; đặt câu hỏi gây tò mò trước mỗi giai đoạn.
+- Cấu trúc: mở đầu gây tò mò → luật chơi + giới thiệu nhân vật → các giai đoạn theo năm → cú lật cuối → kết quả 60 lần
+  → kêu gọi bình luận.
 - Lưu `lines.json` (danh sách `[cảnh, câu]`) và `spoken.json` (câu đọc cho TTS).
 - Quy tắc TTS: viết số có dấu chấm/phẩy thành chữ ("1.000" → "một nghìn", "3,8%" → "ba phẩy tám phần trăm"),
   "8x" → "tám x". Số nguyên ngắn (44, 116) để nguyên.
@@ -45,7 +50,7 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
 
 ### 4. Giọng đọc
 - `vidiq_voiceover_generate` với `scriptLines` = spoken.json (≤ 50 dòng), `voiceId: aN7cv9yXNrfIR87bDmyD` (Ninh Đôn),
-  `maxCredits` = giá báo (≈ 14 credit mỗi 1.000 ký tự). Poll `vidiq_job_poll`; lưu `timing.json` = [[index, start, dur], …].
+  `maxCredits` = giá báo (≈ 14 credit mỗi 1.000 ký tự, khoảng 112–126 credit một tập 8–10 phút). Poll `vidiq_job_poll`; lưu `timing.json` = [[index, start, dur], …].
 - Tải MP3 về `episodes/epNN/voice.mp3` bằng `curl` từ `result.audioUrl`. Nếu bị chặn (tên miền assets.vidiq.com chưa
   được phép), gửi link cho chủ kênh, nhờ tải và gửi lại file vào phiên.
 

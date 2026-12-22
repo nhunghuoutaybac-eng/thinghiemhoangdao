@@ -132,7 +132,7 @@ class Island:
                         m.side = f.side
                     if (m.gz > 0.5) != (f.gz > 0.5) and "mixed_marriage" not in self.first:
                         self.first["mixed_marriage"] = self.year
-                        self.log("milestone", "Đám cưới đầu tiên giữa người gốc Gen Z và người gốc 8x")
+                        self.log("milestone", f"Đám cưới đầu tiên giữa người gốc {GROUPS['GZ']['name']} và người gốc {GROUPS['8X']['name']}")
                     break
 
     # ---------- một năm ----------
@@ -213,7 +213,7 @@ class Island:
         if self.merged:
             return "Cả đảo"
         gz, ex = self.lineage(s)
-        return "Làng Gen Z (bờ tây)" if s == "W" else "Làng 8x (bờ đông)"
+        return f"Làng {GROUPS['GZ']['name']} (bờ tây)" if s == "W" else f"Làng {GROUPS['8X']['name']} (bờ đông)"
 
     def avg_culture(self, pop):
         keys = ("practical", "theory", "learn", "saving", "coop")
@@ -308,7 +308,7 @@ class Island:
             return
         W, E = self.alive("W"), self.alive("E")
         if not W or not E:
-            gone = "8x" if not E else "Gen Z"
+            gone = GROUPS["8X"]["name"] if not E else GROUPS["GZ"]["name"]
             if "extinct" not in self.first:
                 self.first["extinct"] = self.year
                 self.log("milestone", f"Làng {gone} không còn ai sống sót")
@@ -349,12 +349,12 @@ class Island:
                         p.culture["practical"] += (hi - p.culture["practical"]) * 0.05
                     if "mentor" not in self.first:
                         self.first["mentor"] = self.year
-                        who = "Người 8x bắt đầu dạy Gen Z" if lo is W else "Gen Z bắt đầu dạy người 8x"
+                        who = f"{GROUPS['8X']['name']} bắt đầu dạy {GROUPS['GZ']['name']}" if lo is W else f"{GROUPS['GZ']['name']} bắt đầu dạy {GROUPS['8X']['name']}"
                         self.log("milestone", f"{who} kỹ năng đi rừng, đánh cá, dựng nhà")
             # giao thương: chia sẻ phát minh
             if self.trust > 0.45 and r.random() < 0.3:
                 for a, b in (("W", "E"), ("E", "W")):
-                    newk = [k for k in self.inv[a] if k not in self.inv[b]]
+                    newk = sorted(k for k in self.inv[a] if k not in self.inv[b])  # sorted: kết quả không phụ thuộc PYTHONHASHSEED
                     if newk:
                         k = r.choice(newk)
                         self.inv[b].add(k)
@@ -452,7 +452,7 @@ class Island:
             trust=self.trust, disaster=disaster.get("name", "")))
 
     def run(self):
-        self.log("start", "100 Gen Z đổ bộ bờ tây, 100 người 8x đổ bộ bờ đông")
+        self.log("start", f"100 {GROUPS['GZ']['name']} đổ bộ bờ tây, 100 {GROUPS['8X']['name']} đổ bộ bờ đông")
         for _ in range(self.years):
             self.step()
             if not self.alive():

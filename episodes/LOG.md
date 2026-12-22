@@ -3,5 +3,11 @@
 | Tập | Ngày công khai | Cặp đối đầu | Yếu tố mới | Seed | Kết quả chính | Link | Credit |
 |---|---|---|---|---|---|---|---|
 | 1 | 2026-12-22 06:00 | 100 Gen Z vs 100 người 8x | Tập đầu tiên | 39 | 8x tuyệt diệt năm 44; năm 400 100% dân mang dòng máu 8x; 60 lần: 8x tuyệt diệt 45/60 | https://www.youtube.com/watch?v=IqL4UuWKdvU | 70 (giọng đọc) |
+| 2 | 2026-12-23 06:00 (chờ duyệt) | 100 người tiền sử vs 100 người hiện đại | Cặp kỹ năng vs kiến thức; nhân vật có tên được theo dõi (Đá, Minh, Lúa, Khang, Sóc); sim tất định (sorted) | 10 | Hiện đại phát minh 7 thứ trước hợp nhất, tiền sử 1; năm 54 dòng máu hiện đại còn 28%, năm 1.000 46%; hợp nhất năm 133; 60 lần: tiền sử chiếm đa số 53/60, trung vị hiện đại 35%, dạy nghề 58/60 | (chưa đăng) | 5 xem lại + 25 nghiên cứu + 112 giọng đọc = 142 |
 
 Shorts tập 1 (22/12): sb0YqnrYchA 07:00, C8QEXIlvQlw 11:30, kcloGt6cdl0 15:00, EjJPhIoEojs 19:00, sa-suy93_3A 21:00.
+
+## Bài học ngày 22/12 (số liệu tập 1 sau ~20 giờ, vidiq_user_videos)
+- Tốt nhất: Short "Năm 400, cả đảo đều mang dòng máu 8x" (11:30) 905 lượt xem, 9 thích – cú lật lớn nhất + có năm trong tiêu đề + mở bằng bối cảnh.
+- Kém nhất: video dài 3 lượt xem (tiêu đề chỉ mô tả thí nghiệm, không thumbnail riêng); Short "Rừng cạn kiệt chỉ trong 18 năm" 0 lượt, "Năm 63: không ai nhớ điện thoại" 3 lượt.
+- Điều chỉnh tập 2: tiêu đề dài nêu cú lật ("…người tiền sử vẫn thắng"), thumbnail riêng có con số 53/60; Short mạnh nhất (53/60) lên khung 11:30; cả 3 Short mở bằng câu bối cảnh "Tôi thả 100 người tiền sử và 100 người hiện đại…".

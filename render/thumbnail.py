@@ -39,8 +39,8 @@ def big(text, y, size, fill):
 
 big(cfg['line1'], 95, 118, (255, 214, 64))
 big(cfg['line2'], 215, 64, (255, 255, 255))
-tag(img, cfg.get('left', 'NHÓM A'), 330, 500, 50, bg=(80, 200, 240), angle=-5)
-tag(img, cfg.get('right', 'NHÓM B'), 915, 500, 50, bg=(250, 140, 60), angle=5)
+tag(img, cfg.get('left', 'NHÓM A'), 330, 500, 50, bg=tuple(cfg.get('left_bg', (80, 200, 240))), angle=-5)
+tag(img, cfg.get('right', 'NHÓM B'), 915, 500, 50, bg=tuple(cfg.get('right_bg', (250, 140, 60))), angle=5)
 # huy hiệu năm
 b = cfg.get('badge', '1.000 NĂM')
 d.ellipse([1095, 285, 1255, 445], fill=(235, 70, 70), outline=(30, 22, 22), width=7)

@@ -7,6 +7,8 @@ import os
 EP_DIR = os.environ.get('EP_DIR', '.')
 DATA = json.load(open(os.path.join(EP_DIR, 'run.json')))
 STATS = DATA['stats']
+# màu chấm dân cư trên bản đồ (shots.py của tập có thể đổi: import props; props.COLW = ...)
+COLW, COLE = (0.30, 0.70, 0.95), (0.98, 0.55, 0.25)
 
 
 def base(kind="day"):
@@ -290,6 +292,39 @@ def island_map(c, year, label_villages=True):
             rgb = (0.55, 0.45, 0.90)
             c.arc(cx + px * sx, cy + py * sy, 6, 0, 2 * math.pi); fill_stroke(c, rgb, 1.5)
     else:
-        dots(st['popW'], cx - sx * 0.72, (0.30, 0.70, 0.95))
-        dots(st['popE'], cx + sx * 0.72, (0.98, 0.55, 0.25))
+        dots(st['popW'], cx - sx * 0.72, COLW)
+        dots(st['popE'], cx + sx * 0.72, COLE)
     return st, merged
+
+
+def campfire(c, x, y, s=1.0):
+    """Đống lửa trại: củi chéo + ngọn lửa."""
+    for dx in (-1, 1):
+        c.save(); c.translate(x, y); c.rotate(dx * 0.35)
+        rr(c, -60 * s, -10 * s, 120 * s, 20 * s, 8 * s); fill_stroke(c, (0.55, 0.36, 0.20), 3)
+        c.restore()
+    for k, (rgb, h) in enumerate((((0.95, 0.35, 0.20), 120), ((1.0, 0.65, 0.20), 85), ((1.0, 0.90, 0.40), 50))):
+        c.move_to(x - 40 * s * h / 120, y - 8 * s)
+        c.curve_to(x - 50 * s * h / 120, y - 60 * s * h / 120, x - 5 * s, y - 80 * s * h / 120, x, y - h * s)
+        c.curve_to(x + 5 * s, y - 80 * s * h / 120, x + 50 * s * h / 120, y - 60 * s * h / 120, x + 40 * s * h / 120, y - 8 * s)
+        c.close_path(); fill_stroke(c, rgb, 3 if k == 0 else 0.01)
+
+
+def book(c, x, y, s=1.0):
+    """Cuốn sách mở (biểu tượng kiến thức hiện đại)."""
+    for d in (-1, 1):
+        c.move_to(x, y); c.line_to(x + d * 110 * s, y - 20 * s); c.line_to(x + d * 110 * s, y + 90 * s); c.line_to(x, y + 110 * s); c.close_path()
+        fill_stroke(c, (0.98, 0.97, 0.92), 4)
+        c.set_source_rgb(*OUT); c.set_line_width(3)
+        for i in range(4):
+            yy = y + 15 * s + i * 20 * s
+            c.move_to(x + d * 20 * s, yy + 3 * s); c.line_to(x + d * 90 * s, yy - 10 * s); c.stroke()
+
+
+def phone(c, x, y, s=1.0, cross=True):
+    """Điện thoại (gạch chéo = bị lãng quên)."""
+    rr(c, x - 55 * s, y - 100 * s, 110 * s, 200 * s, 18 * s); fill_stroke(c, (0.25, 0.25, 0.30), 4)
+    rr(c, x - 43 * s, y - 82 * s, 86 * s, 150 * s, 8 * s); fill_stroke(c, (0.55, 0.80, 0.95), 3)
+    if cross:
+        c.set_source_rgb(0.90, 0.25, 0.25); c.set_line_width(16 * s)
+        c.move_to(x - 90 * s, y - 120 * s); c.line_to(x + 90 * s, y + 120 * s); c.stroke()

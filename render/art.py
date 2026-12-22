@@ -13,6 +13,7 @@ MONT = "/usr/share/fonts/truetype/google-fonts/ofl/montserrat/Montserrat[wght].t
 SKIN = [(1.0, 0.86, 0.72), (0.96, 0.78, 0.62), (0.87, 0.66, 0.48), (0.72, 0.52, 0.36), (0.55, 0.38, 0.26)]
 HAIR = [(0.12, 0.09, 0.08), (0.22, 0.15, 0.10), (0.35, 0.22, 0.12)]
 GZ_SHIRTS = [(0.30, 0.70, 0.95), (0.98, 0.45, 0.55), (0.55, 0.85, 0.45), (0.70, 0.50, 0.95), (1.0, 0.80, 0.25), (0.25, 0.85, 0.80)]
+TS_FUR = [(0.62, 0.42, 0.24), (0.72, 0.52, 0.30), (0.55, 0.36, 0.20), (0.80, 0.62, 0.38)]
 EX_SHIRTS = [(0.85, 0.50, 0.25), (0.55, 0.45, 0.35), (0.35, 0.50, 0.40), (0.75, 0.30, 0.25), (0.45, 0.40, 0.60), (0.80, 0.70, 0.50)]
 
 
@@ -46,7 +47,10 @@ def fill_stroke(ctx, rgb, lw=LW):
 def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
     """x,y = chân giữa. s = chiều cao đầu (px)."""
     skin = rnd.choice(SKIN)
-    shirt = rnd.choice(GZ_SHIRTS if kind == "GZ" else EX_SHIRTS)
+    shirt = rnd.choice(GZ_SHIRTS if kind in ("GZ", "HD") else TS_FUR if kind == "TS" else EX_SHIRTS)
+    glasses = kind == "HD" and rnd.random() < 0.45
+    if kind == "TS":
+        hat = None
     pants = rnd.choice([(0.20, 0.25, 0.40), (0.30, 0.28, 0.25), (0.15, 0.30, 0.35)])
     female = rnd.random() < 0.5
     gray = kind == "8X" and rnd.random() < 0.45
@@ -64,6 +68,14 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
     by = y - leg_h - body_h + s * 0.08
     rr(ctx, x - bw / 2, by, bw, body_h, s * 0.22)
     fill_stroke(ctx, shirt, LW * s / 60)
+    if kind == "TS":
+        # áo da thú: đốm sẫm + quai chéo
+        ctx.set_source_rgba(0.30, 0.18, 0.10, 0.75)
+        for fx, fy in ((-0.2, 0.3), (0.18, 0.5), (-0.05, 0.72), (0.22, 0.18)):
+            ctx.arc(x + fx * bw, by + fy * body_h, s * 0.06, 0, 2 * math.pi)
+            ctx.fill()
+        ctx.set_source_rgb(*OUT); ctx.set_line_width(LW * s / 70)
+        ctx.move_to(x - bw * 0.42, by + s * 0.1); ctx.line_to(x + bw * 0.3, by + body_h * 0.55); ctx.stroke()
     # tay
     for side in (-1, 1):
         ax = x + side * bw * 0.5
@@ -84,12 +96,25 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
         ctx.curve_to(hx + hr * 0.6, hy - hr * 0.35, hx - hr * 0.2, hy - hr * 0.55, hx - hr * 0.98, hy - hr * 0.1)
         ctx.close_path()
         fill_stroke(ctx, hair, LW * s / 60)
+    if kind == "TS":
+        ctx.new_path()
+        for k in range(7):
+            ang = math.pi * (1.08 + 0.84 * k / 6)
+            bx_, by_ = hx + math.cos(ang) * hr * 0.95, hy + math.sin(ang) * hr * 0.95
+            tx_, ty_ = hx + math.cos(ang) * hr * 1.35, hy + math.sin(ang) * hr * 1.35
+            ctx.move_to(bx_ - hr * 0.16, by_); ctx.line_to(tx_, ty_); ctx.line_to(bx_ + hr * 0.16, by_); ctx.close_path()
+        fill_stroke(ctx, hair, LW * s / 80)
     # mắt
     ex = hr * 0.36
     ctx.set_source_rgb(*OUT)
     for dx in (-ex, ex):
         ctx.arc(hx + dx, hy + hr * 0.05, hr * 0.1, 0, 2 * math.pi)
         ctx.fill()
+    if glasses:
+        ctx.set_source_rgb(*OUT); ctx.set_line_width(LW * s / 80)
+        for dx in (-ex, ex):
+            ctx.new_path(); ctx.arc(hx + dx, hy + hr * 0.05, hr * 0.24, 0, 2 * math.pi); ctx.stroke()
+        ctx.move_to(hx - ex + hr * 0.24, hy); ctx.line_to(hx + ex - hr * 0.24, hy); ctx.stroke()
     # má hồng
     ctx.set_source_rgba(1, 0.5, 0.5, 0.35)
     for dx in (-hr * 0.6, hr * 0.6):

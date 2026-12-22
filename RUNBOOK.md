@@ -61,9 +61,12 @@ Short 4 3 lượt; 0 bình luận.
 - Tạo `episodes/epNN/config.json` (mẫu: `episodes/ep01/config.json`). Khoá `GZ` = nhóm bờ tây, `8X` = nhóm bờ đông;
   `name` là tên hiển thị. Các chỉ số 0–1: practical, theory, learn, saving, coop; `age` = [min, max].
 - Nếu cần luật chơi mới (núi lửa, đảo băng…), sửa `sim/sim.py` có kiểm soát và ghi lại trong LOG.
-- Chạy 60 seed (song song 2 luồng, xem `sim/batch.py`), tóm tắt kết quả, chọn seed, xuất `run.json`
+- Chạy 60 seed: `cd sim && CFG=../episodes/epNN/config.json OUT=../episodes/epNN/batch.json python3 batch.py` (~5 phút, chạy nền), tóm tắt kết quả, chọn seed, xuất `run.json`
   (`{"events":…, "stats":…, "first":…}` như ep01). **Lưu ý**: một số câu log trong sim đang ghi cứng chữ "Gen Z"/"8x";
-  thay bằng `GROUPS[...]['name']` khi đổi cặp.
+  (đã sửa từ tập 2: mọi câu log dùng `GROUPS[...]['name']`). Sim đã tất định (từ tập 2, trao đổi phát minh dùng `sorted`),
+  nên cùng seed luôn ra cùng kết quả ở mọi tiến trình.
+- Theo dõi nhân vật có tên: `episodes/ep02/export.py SEED` xuất `run.json` + `chars.json` (năm sinh/mất, số con, số cháu,
+  cha mẹ, nguyên nhân mất). Kiểu nhân vật vẽ sẵn trong `art.person`: `GZ`, `8X`, `TS` (tiền sử), `HD` (hiện đại).
 
 ### 3. Kịch bản
 - **Độ dài: 8–10 phút.** Giọng Ninh Đôn đọc khoảng 3 tiếng/giây (14 ký tự/giây): cần **1.500–1.800 tiếng**
@@ -109,6 +112,9 @@ Short 4 3 lượt; 0 bình luận.
   `vidiq_update_video_thumbnail` trong cùng tin xin duyệt; chỉ đặt khi chủ kênh đồng ý. Nếu YouTube báo kênh chưa xác minh,
   nhắc chủ kênh vào youtube.com/verify hoặc tự tải ảnh trong Studio.
 - Nhắc chủ kênh gắn "Video liên quan" (Studio → Nội dung → Shorts → Chi tiết → Video liên quan → chọn tập mới → Lưu).
+
+- Tải file: nếu assets.vidiq.com / storage.googleapis.com bị chặn, vẫn dựng `silent.mp4` đủ hình từ `timing.json`
+  (không cần voice.mp3), rồi chỉ cần ghép tiếng khi có file: `ffmpeg -i silent.mp4 -i voice.mp3 -c:v copy -c:a aac -b:a 192k -shortest`.
 
 ### 7. Xem lại kết quả hôm qua (≤ 10 credit)
 - Trước khi chọn chủ đề, gọi `vidiq_user_videos` (5 credit) xem lượt xem/thích/bình luận của các video 24–48 giờ trước.

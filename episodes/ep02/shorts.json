@@ -1,0 +1,55 @@
+[
+ {
+  "name": "short1",
+  "title": "NĂM 1.000: ĐẢO\nVỀ TAY NGƯỜI TIỀN SỬ",
+  "lines": [
+   [
+    0,
+    2
+   ],
+   [
+    46,
+    46
+   ]
+  ],
+  "ask": "TIỀN SỬ HAY HIỆN ĐẠI?\nBÌNH LUẬN NGAY"
+ },
+ {
+  "name": "short2",
+  "title": "NĂM 23: TIỀN SỬ\nDẠY NGƯỜI HIỆN ĐẠI",
+  "lines": [
+   [
+    0,
+    0
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    16,
+    17
+   ]
+  ],
+  "ask": "BẠN THEO PHE NÀO?\nBÌNH LUẬN NGAY"
+ },
+ {
+  "name": "short3",
+  "title": "NĂM 35: CÔ DÂU\nĐẦU TIÊN NGÃ XUỐNG",
+  "lines": [
+   [
+    0,
+    0
+   ],
+   [
+    20,
+    20
+   ],
+   [
+    22,
+    23
+   ]
+  ],
+  "ask": "AI CÓ LỖI?\nBÌNH LUẬN NGAY"
+ }
+]

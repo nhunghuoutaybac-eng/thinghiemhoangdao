@@ -108,6 +108,8 @@ Short 4 3 lượt; 0 bình luận.
   `timing.json`. Trình bày bảng giờ/tiêu đề, **chờ chủ kênh duyệt**, rồi `vidiq_social_post_publish` lần lượt,
   kiểm tra `vidiq_social_post_status`. Gặp `verification_required`: gửi link cho chủ kênh, chờ "xong", gọi lại.
   Gặp `uploadLimitExceeded`: dừng, giữ nháp, báo đăng lại sau 24 giờ.
+- Thumbnail (cách nhanh, đã dùng tập 2): `vidiq_upload_image` (lấy uploadUrl, PUT file, gọi lại với transferId) → truyền imageId
+  vào `thumbnailImageId` của bản nháp video dài; YouTube nhận thumbnail ngay khi đăng, không tốn 5 credit.
 - Thumbnail: sau khi video dài được lên lịch, gửi `thumbnail.jpg` cho chủ kênh (SendUserFile) và đề nghị đặt bằng
   `vidiq_update_video_thumbnail` trong cùng tin xin duyệt; chỉ đặt khi chủ kênh đồng ý. Nếu YouTube báo kênh chưa xác minh,
   nhắc chủ kênh vào youtube.com/verify hoặc tự tải ảnh trong Studio.

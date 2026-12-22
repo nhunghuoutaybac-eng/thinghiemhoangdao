@@ -42,6 +42,18 @@ và khả năng mô phỏng ra bước ngoặt hay. Chọn ứng viên điểm c
 - Gợi ý cặp: nông dân/dân văn phòng, người tiền sử/người hiện đại, hướng nội/hướng ngoại, tiết kiệm/tiêu hoang,
   bác sĩ/kỹ sư, lính Đại Việt/Viking, Gen Z/Gen Alpha, đảo nhiệt đới/đảo băng giá…
 
+### Bài học từ tập 1 (22/12) — áp dụng mọi tập
+Số liệu sau 12 giờ: video dài 3 lượt xem; Short 2 "Năm 400: ai cũng mang dòng máu 8x" 915 lượt; Short 1 40 lượt;
+Short 4 3 lượt; 0 bình luận.
+- **Tiêu đề video dài phải nêu cú lật / kết quả bất ngờ**, không chỉ mô tả thí nghiệm. Mẫu: "<kết quả gây sốc> | Thả 100 A
+  và 100 B lên hoang đảo 1.000 năm". Tránh tiêu đề chỉ có "Thả 100 A và 100 B…".
+- **Câu mở đầu Short = bối cảnh + cú lật trong 1–2 câu đầu** ("Tôi thả 100 A và 100 B lên đảo. Đến năm X, …").
+  Không mở giữa câu chuyện (Short 1 hỏng vì thiếu bối cảnh). Tiêu đề Short là kết quả bất ngờ có con số năm.
+- Mỗi Short có `"ask"` trong shorts.json (câu hỏi cuối, ví dụ "BẠN ĐỨNG VỀ PHE NÀO?\nBÌNH LUẬN NGAY").
+  Câu đọc cuối cùng của kịch bản video dài cũng hỏi người xem một câu cụ thể.
+- **Mỗi video dài có thumbnail riêng** (bước 5). Mô tả mở bằng câu hỏi để kéo bình luận.
+- Chọn Short mạnh nhất (cú lật lớn nhất) cho khung **11:30**.
+
 ### 2. Mô phỏng
 - Tạo `episodes/epNN/config.json` (mẫu: `episodes/ep01/config.json`). Khoá `GZ` = nhóm bờ tây, `8X` = nhóm bờ đông;
   `name` là tên hiển thị. Các chỉ số 0–1: practical, theory, learn, saving, coop; `age` = [min, max].
@@ -76,6 +88,9 @@ và khả năng mô phỏng ra bước ngoặt hay. Chọn ứng viên điểm c
   rồi ghép tiếng: `ffmpeg -i silent.mp4 -i voice.mp3 -c:v copy -c:a aac -b:a 192k -shortest "Tap NN - <ten>.mp4"`.
 - **Kiểm tra trước khi đăng**: làm contact sheet mỗi 9 giây, xem từng khung: chữ không tràn, nhãn không đè phụ đề,
   cảnh khớp lời đọc. Sửa rồi dựng lại.
+- **Thumbnail**: viết `episodes/epNN/thumb.json` (mẫu ep01: line1 ≤ 14 ký tự là cú lật, line2 ≤ 26 ký tự, nhãn hai phe,
+  kiểu nhân vật `GZ`/`8X`, huy hiệu) rồi chạy `cd render && EP_DIR=../episodes/epNN python3 thumbnail.py`.
+  Xem lại ảnh: chữ không bị cắt, nhãn không bị huy hiệu che. Chữ thumbnail khác tiêu đề, bổ sung cho tiêu đề.
 - Shorts: viết `episodes/epNN/shorts.json` (3 Short, mỗi Short 30–45 giây, câu mở đầu tự đứng được), chạy
   `EP_DIR=../episodes/epNN python3 shorts.py`. Tiêu đề Short tối đa ~20 ký tự mỗi dòng.
 
@@ -87,9 +102,16 @@ và khả năng mô phỏng ra bước ngoặt hay. Chọn ứng viên điểm c
   `timing.json`. Trình bày bảng giờ/tiêu đề, **chờ chủ kênh duyệt**, rồi `vidiq_social_post_publish` lần lượt,
   kiểm tra `vidiq_social_post_status`. Gặp `verification_required`: gửi link cho chủ kênh, chờ "xong", gọi lại.
   Gặp `uploadLimitExceeded`: dừng, giữ nháp, báo đăng lại sau 24 giờ.
+- Thumbnail: sau khi video dài được lên lịch, gửi `thumbnail.jpg` cho chủ kênh (SendUserFile) và đề nghị đặt bằng
+  `vidiq_update_video_thumbnail` trong cùng tin xin duyệt; chỉ đặt khi chủ kênh đồng ý. Nếu YouTube báo kênh chưa xác minh,
+  nhắc chủ kênh vào youtube.com/verify hoặc tự tải ảnh trong Studio.
 - Nhắc chủ kênh gắn "Video liên quan" (Studio → Nội dung → Shorts → Chi tiết → Video liên quan → chọn tập mới → Lưu).
 
-### 7. Kết thúc
+### 7. Xem lại kết quả hôm qua (≤ 10 credit)
+- Trước khi chọn chủ đề, gọi `vidiq_user_videos` (5 credit) xem lượt xem/thích/bình luận của các video 24–48 giờ trước.
+  Ghi 3 dòng vào LOG: video tốt nhất, video kém nhất, một điều chỉnh áp dụng cho tập hôm nay (tiêu đề, câu mở đầu, chủ đề).
+
+### 8. Kết thúc
 - Ghi vào `episodes/LOG.md`: số tập, cặp, yếu tố mới, seed, kết quả chính, link YouTube, credit đã dùng (nghiên cứu + giọng đọc).
 - Commit thư mục tập (trừ file .mp4/.wav) và push.
 - Nhắn chủ kênh một tin ngắn: tập mới, giờ đăng, link, việc họ cần làm.

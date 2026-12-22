@@ -9,7 +9,8 @@ def L(a, b):  # lines a..b inclusive -> (start,end) in source audio
     return (TIM[a][1], TIM[b + 1][1] if b + 1 < len(TIM) else min(TIM[b][1] + TIM[b][2] + 0.4, TIM[-1][1] + TIM[-1][2] - 0.05))
 
 # shorts.json trong thư mục tập: [{"name": "short1", "title": "DÒNG 1\nDÒNG 2", "lines": [[14, 18]]}, ...]
-SHORTS = [(s["name"], s["title"], [L(a, b) for a, b in s["lines"]]) for s in json.load(open(os.path.join(R.EP_DIR, "shorts.json")))]
+# "ask" (tuỳ chọn): câu hỏi kéo bình luận hiện ở 3,5 giây cuối, ví dụ "BẠN ĐỨNG VỀ PHE NÀO?"
+SHORTS = [(s["name"], s["title"], [L(a, b) for a, b in s["lines"]], s.get("ask", "BẠN ĐỨNG VỀ PHE NÀO?\nBÌNH LUẬN NGAY")) for s in json.load(open(os.path.join(R.EP_DIR, "shorts.json")))]
 VW, VH = 1080, 1920
 BG = (30, 27, 35)
 
@@ -46,9 +47,20 @@ def cap_layer(text):
     return np.array(L_)
 
 
-def make(name, title, segs):
+def ask_layer(text):
+    lines = text.split("\n")
+    L_ = Image.new("RGBA", (VW, 110 * len(lines) + 60), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L_)
+    d.rounded_rectangle([40, 10, VW - 40, L_.height - 10], 30, fill=(235, 70, 70, 245), outline=(20, 15, 20, 255), width=8)
+    for i, ln in enumerate(lines):
+        d.text((VW / 2, 70 + i * 105), ln, font=font(64 if i == 0 else 50, "Black"), fill=(255, 255, 255), anchor="mm")
+    return np.array(L_)
+
+
+def make(name, title, segs, ask=None):
     fr = R.Framer()
     head = header(title)
+    asklay = ask_layer(ask) if ask else None
     capc = {}
     # âm thanh
     parts = []
@@ -83,6 +95,10 @@ def make(name, title, segs):
             lay = capc[c]
             R.blend(frame, lay, VW / 2, y0 + sh + 40 + lay.shape[0] / 2)
             R.FW, R.FH = 1920, 1080
+        if asklay is not None and t > total - 3.5:
+            R.FW, R.FH = VW, VH
+            R.blend(frame, asklay, VW / 2, VH - 30 - asklay.shape[0] / 2)
+            R.FW, R.FH = 1920, 1080
         # thanh tiến trình
         cv2.rectangle(frame, (0, VH - 14), (int(VW * t / total), VH), (60, 205, 255), -1)
         p.stdin.write(frame.tobytes())
@@ -91,7 +107,7 @@ def make(name, title, segs):
 
 
 if __name__ == "__main__":
-    for name, title, segs in SHORTS:
+    for name, title, segs, ask in SHORTS:
         if len(sys.argv) > 1 and name not in sys.argv[1:]:
             continue
-        print(name, round(make(name, title, segs), 1))
+        print(name, round(make(name, title, segs, ask), 1))

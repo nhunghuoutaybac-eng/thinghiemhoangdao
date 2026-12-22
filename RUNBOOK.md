@@ -55,7 +55,7 @@ Short 4 3 lượt; 0 bình luận.
 - Mỗi Short có `"ask"` trong shorts.json (câu hỏi cuối, ví dụ "BẠN ĐỨNG VỀ PHE NÀO?\nBÌNH LUẬN NGAY").
   Câu đọc cuối cùng của kịch bản video dài cũng hỏi người xem một câu cụ thể.
 - **Mỗi video dài có thumbnail riêng** (bước 5). Mô tả mở bằng câu hỏi để kéo bình luận.
-- Chọn Short mạnh nhất (cú lật lớn nhất) cho khung **11:30**.
+- Chọn Short mạnh nhất (cú lật lớn nhất) cho khung **17:30** (lịch chốt 22/12, xem mục "Lịch mỗi ngày").
 
 ### 2. Mô phỏng
 - Tạo `episodes/epNN/config.json` (mẫu: `episodes/ep01/config.json`). Khoá `GZ` = nhóm bờ tây, `8X` = nhóm bờ đông;

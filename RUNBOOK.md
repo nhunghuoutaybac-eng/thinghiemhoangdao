@@ -7,10 +7,12 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
 
 ## Lịch mỗi ngày
 - Tác vụ chạy buổi tối (khoảng 20:00 giờ VN) và chuẩn bị tập cho **ngày hôm sau**.
-- Lịch (giờ Asia/Bangkok, +07:00), chủ kênh chốt ngày 22/12: **07:30** Short thứ ba, **11:30** video dài (giờ nghỉ trưa),
-  **17:30** Short mạnh nhất (giờ tan tầm), **20:30** Short thứ hai (giờ cao điểm tối). Số liệu 22/12: khung 11:30 tốt nhất (Short 905 lượt),
-  07:00 được 40, 15:00 chỉ 3; video dài 06:00 chỉ 3 lượt. Xem lại sau 7 ngày bằng lượt xem theo giờ đăng;
-  chủ đề và câu mở đầu ảnh hưởng nhiều hơn giờ đăng.
+- Lịch (giờ Asia/Bangkok, +07:00), chốt ngày 23/12: **07:30** Short thứ ba, **09:30** video dài, **11:30** Short mạnh nhất,
+  **17:30** Short thứ hai. Không đăng Short sau 19:00.
+  Số liệu 22–23/12 (Shorts): 07:00 → 40, 07:30 → 1.193, 11:30 → 1.210, 15:00 → 3, 17:30 → 692 sau 2,5 giờ,
+  19:00 → 0, 21:00 → 1 sau 23 giờ. Mốc chuẩn vidIQ cho kênh tiếng Việt: Shorts mạnh nhất 07:00–11:00, yếu sau 19:00;
+  video dài mạnh nhất buổi sáng 06:00–13:00. Video dài (1 và 12 lượt) chưa đủ dữ liệu theo giờ: vấn đề chính là thumbnail/tiêu đề.
+  Xem lại mỗi tuần; chủ đề và câu mở đầu ảnh hưởng nhiều hơn giờ đăng.
 - Chủ kênh phải duyệt bài đăng trong phiên (trả lời "ok") trước khi gọi `vidiq_social_post_publish`.
   Không bao giờ tự đăng khi chưa được duyệt. Nếu chủ kênh chưa trả lời, để bài ở dạng nháp và báo lại.
 

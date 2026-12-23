@@ -25,6 +25,10 @@ GROUPS = {
                saving=0.60, coop=0.55),
 }
 
+# Luật bổ sung theo tập (mặc định tắt để các tập cũ chạy lại y hệt). Tập 3: "feast" -
+# phần dư không cất trữ được ăn tiêu ngay, giúp ăn no hơn nên sinh nhiều con hơn (tối đa +40%).
+RULES = {}
+
 INVENTIONS = [
     # key, tên, điểm cần, nhu cầu kỹ năng thực hành tối thiểu
     ("traps", "Bẫy cá và lưới đan", 40, 0.30),
@@ -77,6 +81,7 @@ class Island:
         self.land_cap = {"W": 520.0, "E": 520.0}
         self.farmland = {"W": 0.0, "E": 0.0}
         self.store = {"W": 0.0, "E": 0.0}
+        self.feast = {"W": 0.0, "E": 0.0}
         self.points = {"W": 0.0, "E": 0.0}
         self.inv = {"W": set(), "E": set()}
         self.contact = None
@@ -179,6 +184,7 @@ class Island:
             eat = min(avail, need)
             surplus = avail - eat
             self.store[s] = surplus * (0.35 + 0.65 * cult["saving"])
+            self.feast[s] = min(0.4, surplus * (1 - cult["saving"]) / need) if (RULES.get("feast") and need) else 0.0
             # giao thương sau khi tiếp xúc
             if self.contact and not self.merged and self.trust > 0.4:
                 pass
@@ -276,7 +282,7 @@ class Island:
                 f.partner = -1
                 continue
             fert = 0.30 * (1.0 if f.age < 35 else 0.45 if f.age < 41 else 0.15)
-            fert *= min(1.15, max(0.15, ratio))
+            fert *= min(1.15, max(0.15, ratio)) * (1 + self.feast.get(s, 0.0))
             if r.random() < fert:
                 births += 1
                 child_c = {}
@@ -464,6 +470,7 @@ class Island:
 def load_config(path):
     """config.json: {"groups": {"GZ": {...}, "8X": {...}}, "n_each": 100}. Khoá GZ = nhóm bờ tây, 8X = nhóm bờ đông."""
     cfg = json.load(open(path))
+    RULES.clear(); RULES.update(cfg.get("rules", {}))
     for g in cfg["groups"].values():
         g["age"] = tuple(g["age"])
     return cfg

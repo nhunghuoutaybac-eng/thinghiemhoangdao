@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "NĂM 83: TIÊU HOANG\nĐÔNG GẦN GẤP ĐÔI", "hook": 0, "hook_vis": 2, "lines": [[33, 35]],
+  "ask": "TIẾT KIỆM HAY TIÊU HOANG?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "NĂM 27: BÃO CUỐN\nKHO TIẾT KIỆM", "hook": 1, "hook_vis": 0, "lines": [[17, 19]],
+  "ask": "BẠN CẤT KHO HAY ĂN LUÔN?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "NĂM 38: LÀNG TIẾT\nKIỆM LẠI ĐÓI HƠN", "hook": 2, "hook_vis": 0, "lines": [[22, 23]],
+  "ask": "AI ĐÚNG, AI SAI?\nBÌNH LUẬN NGAY"}
+]

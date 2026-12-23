@@ -1,0 +1,32 @@
+{
+ "groups": {
+  "GZ": {
+   "name": "người tiết kiệm",
+   "age": [
+    18,
+    40
+   ],
+   "practical": 0.55,
+   "theory": 0.45,
+   "learn": 0.55,
+   "saving": 0.95,
+   "coop": 0.45
+  },
+  "8X": {
+   "name": "người tiêu hoang",
+   "age": [
+    18,
+    40
+   ],
+   "practical": 0.55,
+   "theory": 0.45,
+   "learn": 0.55,
+   "saving": 0.05,
+   "coop": 0.8
+  }
+ },
+ "n_each": 100,
+ "rules": {
+  "feast": true
+ }
+}

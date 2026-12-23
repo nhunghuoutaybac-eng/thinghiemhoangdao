@@ -1,0 +1,239 @@
+{
+ "ts_oldest": {
+  "pid": 22,
+  "year": 0,
+  "side": "W",
+  "sex": "F",
+  "age0": 40,
+  "gz": 1.0,
+  "died": {
+   "year": 21,
+   "age": 61,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 0,
+  "grandkids": 0,
+  "partners": [
+   3
+  ],
+  "parents": null
+ },
+ "hd_oldest": {
+  "pid": 151,
+  "year": 0,
+  "side": "E",
+  "sex": "M",
+  "age0": 40,
+  "gz": 0.0,
+  "died": {
+   "year": 23,
+   "age": 63,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 2,
+  "grandkids": 7,
+  "partners": [
+   192
+  ],
+  "parents": null
+ },
+ "ts_most_kids": {
+  "pid": 4,
+  "year": 0,
+  "side": "W",
+  "sex": "F",
+  "age0": 19,
+  "gz": 1.0,
+  "died": {
+   "year": 59,
+   "age": 78,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 7,
+  "grandkids": 26,
+  "partners": [
+   89
+  ],
+  "parents": null
+ },
+ "hd_most_kids": {
+  "pid": 177,
+  "year": 0,
+  "side": "E",
+  "sex": "M",
+  "age0": 18,
+  "gz": 0.0,
+  "died": {
+   "year": 41,
+   "age": 59,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 10,
+  "grandkids": 34,
+  "partners": [
+   184
+  ],
+  "parents": null
+ },
+ "ts_longest": {
+  "pid": 89,
+  "year": 0,
+  "side": "W",
+  "sex": "M",
+  "age0": 31,
+  "gz": 1.0,
+  "died": {
+   "year": 57,
+   "age": 88,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 7,
+  "grandkids": 26,
+  "partners": [
+   4
+  ],
+  "parents": null
+ },
+ "hd_longest": {
+  "pid": 134,
+  "year": 0,
+  "side": "E",
+  "sex": "F",
+  "age0": 27,
+  "gz": 0.0,
+  "died": {
+   "year": 58,
+   "age": 85,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 2,
+  "grandkids": 13,
+  "partners": [
+   109,
+   125
+  ],
+  "parents": null
+ },
+ "first_baby_W": {
+  "pid": 201,
+  "year": 1,
+  "side": "W",
+  "sex": "F",
+  "age0": 0,
+  "gz": 1.0,
+  "died": {
+   "year": 68,
+   "age": 67,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 10,
+  "grandkids": 18,
+  "partners": [
+   213
+  ],
+  "parents": [
+   6,
+   19
+  ]
+ },
+ "first_baby_E": {
+  "pid": 216,
+  "year": 1,
+  "side": "E",
+  "sex": "F",
+  "age0": 0,
+  "gz": 0.0,
+  "died": {
+   "year": 3,
+   "age": 2,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 0,
+  "grandkids": 0,
+  "partners": [],
+  "parents": [
+   106,
+   139
+  ]
+ },
+ "first_mixed_baby": {
+  "pid": 1199,
+  "year": 61,
+  "side": "W",
+  "sex": "F",
+  "age0": 0,
+  "gz": 0.5,
+  "died": {
+   "year": 63,
+   "age": 2,
+   "cause": "tuổi già/bệnh/đói"
+  },
+  "kids": 0,
+  "grandkids": 0,
+  "partners": [],
+  "parents": [
+   806,
+   818
+  ]
+ },
+ "first_mixed_parents": [
+  {
+   "pid": 806,
+   "year": 43,
+   "side": "W",
+   "sex": "F",
+   "age0": 0,
+   "gz": 1.0,
+   "died": {
+    "year": 70,
+    "age": 27,
+    "cause": "tuổi già/bệnh/đói"
+   },
+   "kids": 5,
+   "grandkids": 19,
+   "partners": [
+    818
+   ],
+   "parents": [
+    427,
+    341
+   ]
+  },
+  {
+   "pid": 818,
+   "year": 43,
+   "side": "E",
+   "sex": "M",
+   "age0": 0,
+   "gz": 0.0,
+   "died": {
+    "year": 89,
+    "age": 46,
+    "cause": "tuổi già/bệnh/đói"
+   },
+   "kids": 11,
+   "grandkids": 28,
+   "partners": [
+    806,
+    1024
+   ],
+   "parents": [
+    484,
+    473
+   ]
+  }
+ ],
+ "founder_kids": {
+  "ts": 254,
+  "hd": 266
+ },
+ "deaths_by_cause_founders": {
+  "ts": {
+   "tuổi già/bệnh/đói": 100
+  },
+  "hd": {
+   "tuổi già/bệnh/đói": 96,
+   "xung đột": 4
+  }
+ }
+}

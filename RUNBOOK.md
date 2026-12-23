@@ -68,7 +68,9 @@ Short 4 3 lượt; 0 bình luận.
   (đã sửa từ tập 2: mọi câu log dùng `GROUPS[...]['name']`). Sim đã tất định (từ tập 2, trao đổi phát minh dùng `sorted`),
   nên cùng seed luôn ra cùng kết quả ở mọi tiến trình.
 - Theo dõi nhân vật có tên: `episodes/ep02/export.py SEED` xuất `run.json` + `chars.json` (năm sinh/mất, số con, số cháu,
-  cha mẹ, nguyên nhân mất). Kiểu nhân vật vẽ sẵn trong `art.person`: `GZ`, `8X`, `TS` (tiền sử), `HD` (hiện đại).
+  cha mẹ, nguyên nhân mất). Kiểu nhân vật vẽ sẵn trong `art.person`: `GZ`, `8X`, `TS` (tiền sử), `HD` (hiện đại), `TK` (tiết kiệm, túi vải), `TH` (tiêu hoang, vòng hoa).
+- Luật bổ sung theo tập: `"rules": {"feast": true}` trong config.json (tập 3). Mặc định tắt nên tập cũ chạy lại y hệt.
+  Đạo cụ mới trong `render/props.py`: `sacks`, `granary` (nhà kho, mức đầy 0–1), `feast` (mâm cỗ), `baby`.
 
 ### 3. Kịch bản
 - **Độ dài: 8–10 phút.** Giọng Ninh Đôn đọc khoảng 3 tiếng/giây (14 ký tự/giây): cần **1.500–1.800 tiếng**
@@ -99,6 +101,9 @@ Short 4 3 lượt; 0 bình luận.
 - **Thumbnail**: viết `episodes/epNN/thumb.json` (mẫu ep01: line1 ≤ 14 ký tự là cú lật, line2 ≤ 26 ký tự, nhãn hai phe,
   kiểu nhân vật `GZ`/`8X`, huy hiệu) rồi chạy `cd render && EP_DIR=../episodes/epNN python3 thumbnail.py`.
   Xem lại ảnh: chữ không bị cắt, nhãn không bị huy hiệu che. Chữ thumbnail khác tiêu đề, bổ sung cho tiêu đề.
+- Shorts (từ tập 3): đọc riêng 3 câu mở đầu Short ("Tôi thả 100 A và 100 B lên cùng một hòn đảo. Năm X, <cú lật>.") bằng một lần gọi
+  giọng đọc `scriptLines` (~14 credit), lưu `hooks.mp3` + `hooks.json` ({"timing": [[i, start, dur]…], "text": […]}); trong shorts.json
+  thêm `"hook": i, "hook_vis": <số câu lấy hình>`. Câu `ask` không dùng tên nhân vật (người xem Short chưa biết họ).
 - Shorts: viết `episodes/epNN/shorts.json` (3 Short, mỗi Short 30–45 giây, câu mở đầu tự đứng được), chạy
   `EP_DIR=../episodes/epNN python3 shorts.py`. Tiêu đề Short tối đa ~20 ký tự mỗi dòng.
 

@@ -328,3 +328,59 @@ def phone(c, x, y, s=1.0, cross=True):
     if cross:
         c.set_source_rgb(0.90, 0.25, 0.25); c.set_line_width(16 * s)
         c.move_to(x - 90 * s, y - 120 * s); c.line_to(x + 90 * s, y + 120 * s); c.stroke()
+
+
+def sacks(c, x, y, n=6, s=1.0):
+    """Kho lương thực: các bao tải xếp chồng hình tháp (tập 3). x,y = giữa chân đống bao."""
+    rows, k = [], n
+    r = 1
+    while k > 0:
+        rows.append(min(r, k)); k -= r; r += 1
+    rows = rows[::-1]
+    bw, bh = 70 * s, 56 * s
+    for i, cnt in enumerate(rows):
+        yy = y - (i + 1) * bh * 0.85
+        for j in range(cnt):
+            xx = x + (j - (cnt - 1) / 2) * bw * 0.95
+            rr(c, xx - bw / 2, yy, bw, bh, 18 * s)
+            fill_stroke(c, (0.86, 0.72, 0.48), 5 * s)
+            c.set_source_rgb(*OUT); c.set_line_width(4 * s)
+            c.move_to(xx - bw * 0.2, yy + bh * 0.25); c.line_to(xx + bw * 0.2, yy + bh * 0.25); c.stroke()
+
+
+def granary(c, x, y, s=1.0, full=1.0):
+    """Nhà kho sàn mái lá; full = 0..1 số bao nhìn thấy trong kho."""
+    for dx in (-90, 90):
+        rr(c, x + dx * s - 8 * s, y - 60 * s, 16 * s, 60 * s, 4 * s); fill_stroke(c, (0.55, 0.38, 0.22), 5 * s)
+    rr(c, x - 120 * s, y - 210 * s, 240 * s, 150 * s, 12 * s); fill_stroke(c, (0.80, 0.60, 0.36), 6 * s)
+    c.move_to(x - 150 * s, y - 205 * s); c.line_to(x, y - 300 * s); c.line_to(x + 150 * s, y - 205 * s); c.close_path()
+    fill_stroke(c, (0.93, 0.80, 0.45), 6 * s)
+    rr(c, x - 95 * s, y - 190 * s, 190 * s, 115 * s, 8 * s); fill_stroke(c, (0.30, 0.22, 0.16), 5 * s)
+    n = int(round(6 * full))
+    if n:
+        sacks(c, x, y - 78 * s, n, 0.62 * s)
+
+
+def feast(c, x, y, s=1.0):
+    """Mâm cỗ: bàn thấp với đĩa cá, trái cây, bình nước (tập 3)."""
+    rr(c, x - 220 * s, y - 40 * s, 440 * s, 40 * s, 10 * s); fill_stroke(c, (0.70, 0.45, 0.25), 6 * s)
+    for dx in (-190, 190):
+        rr(c, x + dx * s - 10 * s, y, 20 * s, 50 * s, 4 * s); fill_stroke(c, (0.55, 0.35, 0.20), 5 * s)
+    for dx, kind in ((-150, "fish"), (-50, "fruit"), (50, "fish"), (150, "fruit")):
+        c.save(); c.scale(1, 0.4); c.arc(x + dx * s, (y - 46 * s) / 0.4, 48 * s, 0, 2 * math.pi); c.restore()
+        fill_stroke(c, (0.97, 0.97, 0.95), 5 * s)
+        if kind == "fish":
+            fish(c, x + dx * s, y - 58 * s, 0.55 * s, (0.98, 0.60, 0.30))
+        else:
+            for k, col in enumerate(((0.95, 0.30, 0.30), (1.0, 0.80, 0.20), (0.45, 0.80, 0.30))):
+                c.arc(x + dx * s + (k - 1) * 22 * s, y - 62 * s - (k == 1) * 14 * s, 15 * s, 0, 2 * math.pi)
+                fill_stroke(c, col, 4 * s)
+
+
+def baby(c, x, y, s=1.0):
+    """Em bé quấn khăn."""
+    rr(c, x - 34 * s, y - 50 * s, 68 * s, 70 * s, 30 * s); fill_stroke(c, (0.98, 0.85, 0.90), 5 * s)
+    c.arc(x, y - 58 * s, 26 * s, 0, 2 * math.pi); fill_stroke(c, (1.0, 0.86, 0.72), 5 * s)
+    c.set_source_rgb(*OUT)
+    for dx in (-9, 9):
+        c.arc(x + dx * s, y - 58 * s, 3.5 * s, 0, 2 * math.pi); c.fill()

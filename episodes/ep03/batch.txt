@@ -1,0 +1,8 @@
+all dead: 0
+8x village extinct: 0  GZ village extinct: 0
+8x lineage >0 at end: 60 median share among those 0.5146585864884543
+mixed marriage happened: 60 merge: 60
+mentor: 0 median yr 0
+8x extinct year median 0
+final pop median 2284.5 min early pop median 231.5
+farming median 51.0

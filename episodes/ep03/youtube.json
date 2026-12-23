@@ -1,0 +1,43 @@
+{
+ "title": "Người tiêu hoang đói trước, nhưng vẫn đông gần gấp đôi | 100 tiết kiệm vs 100 tiêu hoang, 1.000 năm",
+ "description": "Nếu bị thả lên hoang đảo, bạn sẽ cất kho hay ăn luôn? Người tiết kiệm có kho đầy, người tiêu hoang gặp nạn đói trước, vậy mà năm 83 làng tiêu hoang có 713 người, làng tiết kiệm chỉ 407.\n\nTôi thả 100 người tiết kiệm và 100 người tiêu hoang lên hai bờ của cùng một hòn đảo hoang rồi mô phỏng 1.000 năm: kho lương thực, bão, hạn hán, nạn đói, xung đột, đám cưới giữa hai làng và nội chiến. Hai nhóm giống hệt nhau, chỉ khác cách dùng phần dư: cất vào kho hay ăn ngay. Video kể một lần chạy (seed 40, một trong những lần chênh lệch nhất) và tổng kết 60 lần chạy.\n\nBình luận: bạn là Chắt (cất kho) hay Phóng (ăn hết)? Và cặp nào nên lên đảo tập sau?\n\n0:00 Mở đầu\n0:29 Luật chơi\n1:44 Năm 1–15: ai cất, ai ăn\n2:43 Kho đầy và hai cơn bão\n3:34 Chạm mặt và xung đột\n4:22 Chắt, Dành và Phóng\n5:20 Cú lật năm 83\n6:04 Hợp nhất và 1.000 năm\n7:14 Kết quả 60 lần chạy\n\nKết quả 60 lần chạy:\n• Trước khi hợp nhất, làng tiêu hoang gặp nạn đói 44/60 lần, làng tiết kiệm 33/60 lần\n• Năm 50, làng tiêu hoang đông hơn 40/60 lần\n• Năm 1.000, dòng máu tiêu hoang chiếm đa số 35/60 lần (trung vị 51%) – gần như hòa\n• 60/60 lần hai làng hợp nhất, 0 lần có làng bị xóa sổ\n\nLưu ý: đây là mô phỏng giả định trên máy tính, không phải lời khuyên tài chính hay dự đoán thật. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.\n\n#hoangdao #mophong #tietkiem #thinghiemhoangdao",
+ "tags": [
+  "thí nghiệm hoang đảo",
+  "tiết kiệm",
+  "tiêu hoang",
+  "người tiết kiệm và người tiêu hoang",
+  "tiết kiệm tiền",
+  "tài chính cá nhân",
+  "hoang đảo",
+  "mô phỏng 1000 năm",
+  "sẽ ra sao nếu",
+  "100 người trên hoang đảo",
+  "sinh tồn",
+  "nền văn minh",
+  "island simulation",
+  "simulated 1000 years",
+  "savers vs spenders",
+  "kiến thức thú vị"
+ ],
+ "publishAt": "2026-12-24T11:30:00+07:00",
+ "shorts": [
+  {
+   "file": "short3.mp4",
+   "publishAt": "2026-12-24T07:30:00+07:00",
+   "title": "Năm 38: làng tiết kiệm lại đói hơn làng tiêu hoang #shorts #hoangdao",
+   "text": "Kho đầy mà vẫn đói? Theo bạn ai đúng, ai sai?\nTôi thả 100 người tiết kiệm và 100 người tiêu hoang lên cùng một hòn đảo, và năm 38 chính làng tiết kiệm lại đói hơn.\n\nMô phỏng giả định trên máy tính. Giọng đọc và hình minh họa có dùng AI. Bản đầy đủ 8 phút trên kênh Thí Nghiệm Hoang Đảo."
+  },
+  {
+   "file": "short1.mp4",
+   "publishAt": "2026-12-24T17:30:00+07:00",
+   "title": "Năm 83: làng tiêu hoang đông gần gấp đôi làng tiết kiệm #shorts #mophong",
+   "text": "Kho đầy 207 suất, vậy sao làng tiết kiệm lại thua? Bạn chọn tiết kiệm hay tiêu hoang?\nTôi thả 100 người tiết kiệm và 100 người tiêu hoang lên cùng một hòn đảo 1.000 năm.\n\nMô phỏng giả định trên máy tính. Giọng đọc và hình minh họa có dùng AI. Bản đầy đủ 8 phút trên kênh Thí Nghiệm Hoang Đảo."
+  },
+  {
+   "file": "short2.mp4",
+   "publishAt": "2026-12-24T20:30:00+07:00",
+   "title": "Năm 27: bão cuốn đi kho dành dụm của người tiết kiệm #shorts #sinhton",
+   "text": "Bạn sẽ cất kho hay ăn luôn? Bình luận lựa chọn của bạn!\nHai cơn bão trong ba năm, kho của làng tiết kiệm từ 89 suất còn 10.\n\nMô phỏng giả định trên máy tính. Giọng đọc và hình minh họa có dùng AI. Bản đầy đủ 8 phút trên kênh Thí Nghiệm Hoang Đảo."
+  }
+ ]
+}

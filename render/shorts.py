@@ -10,7 +10,11 @@ def L(a, b):  # lines a..b inclusive -> (start,end) in source audio
 
 # shorts.json trong thư mục tập: [{"name": "short1", "title": "DÒNG 1\nDÒNG 2", "lines": [[14, 18]]}, ...]
 # "ask" (tuỳ chọn): câu hỏi kéo bình luận hiện ở 3,5 giây cuối, ví dụ "BẠN ĐỨNG VỀ PHE NÀO?"
-SHORTS = [(s["name"], s["title"], [L(a, b) for a, b in s["lines"]], s.get("ask", "BẠN ĐỨNG VỀ PHE NÀO?\nBÌNH LUẬN NGAY")) for s in json.load(open(os.path.join(R.EP_DIR, "shorts.json")))]
+SHORTS = [(s["name"], s["title"], [L(a, b) for a, b in s["lines"]], s.get("ask", "BẠN ĐỨNG VỀ PHE NÀO?\nBÌNH LUẬN NGAY"),
+           (s["hook"], s.get("hook_vis", 0)) if "hook" in s else None) for s in json.load(open(os.path.join(R.EP_DIR, "shorts.json")))]
+# "hook" (tuỳ chọn, từ tập 3): câu mở đầu riêng cho Short = bối cảnh + cú lật, đọc sẵn trong hooks.mp3,
+# hooks.json = {"timing": [[i, start, dur], ...], "text": [...]}; "hook_vis" = số câu của video dài lấy hình minh họa.
+HOOKS = json.load(open(os.path.join(R.EP_DIR, "hooks.json"))) if os.path.exists(os.path.join(R.EP_DIR, "hooks.json")) else None
 VW, VH = 1080, 1920
 BG = (30, 27, 35)
 
@@ -57,18 +61,29 @@ def ask_layer(text):
     return np.array(L_)
 
 
-def make(name, title, segs, ask=None):
+def make(name, title, segs, ask=None, hook=None):
     fr = R.Framer()
+    hdur, hcaps = 0.0, []
+    if hook:
+        hi, hvis = hook
+        _, hs, hdur = HOOKS["timing"][hi]
+        cs = R.chunks(HOOKS["text"][hi]); wts = [len(c) + 4 for c in cs]; t_ = 0.0
+        for c_, w_ in zip(cs, wts):
+            d_ = hdur * w_ / sum(wts); hcaps.append((t_, t_ + d_, c_.upper())); t_ += d_
+        vis0, visd = TIM[hvis][1], TIM[hvis][2]
     head = header(title)
     asklay = ask_layer(ask) if ask else None
     capc = {}
     # âm thanh
-    parts = []
+    parts, labels, inputs = [], [], ["-i", os.path.join(R.EP_DIR, "voice.mp3")]
+    if hook:
+        inputs += ["-i", os.path.join(R.EP_DIR, "hooks.mp3")]
+        parts.append(f"[1:a]atrim={hs:.3f}:{hs + hdur:.3f},asetpts=PTS-STARTPTS[h]"); labels.append("[h]")
     for i, (a, b) in enumerate(segs):
-        parts.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}]")
-    filt = ";".join(parts) + ";" + "".join(f"[a{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=0:a=1[out]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(R.EP_DIR, "voice.mp3"), "-filter_complex", filt, "-map", "[out]", os.path.join(R.EP_DIR, f"{name}.wav")], check=True)
-    total = sum(b - a for a, b in segs)
+        parts.append(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}]"); labels.append(f"[a{i}]")
+    filt = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(labels)}:v=0:a=1[out]"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", filt, "-map", "[out]", os.path.join(R.EP_DIR, f"{name}.wav")], check=True)
+    total = hdur + sum(b - a for a, b in segs)
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{VW}x{VH}", "-r", "30", "-i", "-",
                           "-i", os.path.join(R.EP_DIR, f"{name}.wav"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                           "-c:a", "aac", "-b:a", "192k", "-shortest", os.path.join(R.EP_DIR, f"{name}.mp4")], stdin=subprocess.PIPE)
@@ -77,18 +92,21 @@ def make(name, title, segs, ask=None):
     n = int(total * 30)
     for k in range(n):
         t = k / 30
-        acc = 0
-        for a, b in segs:
+        acc = hdur
+        if t < hdur:
+            src = vis0 + min(t, visd - 0.05)
+            acc = None
+        for a, b in (segs if acc is not None else []):
             if t < acc + (b - a):
                 src = a + (t - acc); break
             acc += b - a
         else:
-            src = segs[-1][1] - 0.01
+            if acc is not None: src = segs[-1][1] - 0.01
         frame = head.copy()
         hf = fr.shot_frame(src)
         frame[y0:y0 + sh] = cv2.resize(hf, (VW, sh), interpolation=cv2.INTER_AREA)
         cv2.rectangle(frame, (0, y0), (VW - 1, y0 + sh), (20, 15, 20), 6)
-        c = fr.caption_at(src)
+        c = fr.caption_at(src) if t >= hdur else next((x[2] for x in hcaps if x[0] <= t < x[1]), None)
         if c:
             if c not in capc: capc[c] = cap_layer(c)
             R.FW, R.FH = VW, VH
@@ -107,7 +125,7 @@ def make(name, title, segs, ask=None):
 
 
 if __name__ == "__main__":
-    for name, title, segs, ask in SHORTS:
+    for name, title, segs, ask, hook in SHORTS:
         if len(sys.argv) > 1 and name not in sys.argv[1:]:
             continue
-        print(name, round(make(name, title, segs, ask), 1))
+        print(name, round(make(name, title, segs, ask, hook), 1))

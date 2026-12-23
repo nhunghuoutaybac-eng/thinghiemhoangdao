@@ -14,6 +14,8 @@ SKIN = [(1.0, 0.86, 0.72), (0.96, 0.78, 0.62), (0.87, 0.66, 0.48), (0.72, 0.52, 
 HAIR = [(0.12, 0.09, 0.08), (0.22, 0.15, 0.10), (0.35, 0.22, 0.12)]
 GZ_SHIRTS = [(0.30, 0.70, 0.95), (0.98, 0.45, 0.55), (0.55, 0.85, 0.45), (0.70, 0.50, 0.95), (1.0, 0.80, 0.25), (0.25, 0.85, 0.80)]
 TS_FUR = [(0.62, 0.42, 0.24), (0.72, 0.52, 0.30), (0.55, 0.36, 0.20), (0.80, 0.62, 0.38)]
+TK_SHIRTS = [(0.40, 0.55, 0.45), (0.50, 0.50, 0.55), (0.45, 0.40, 0.32), (0.35, 0.45, 0.60)]   # tập 3: người tiết kiệm (màu trầm)
+TH_SHIRTS = [(1.0, 0.35, 0.60), (1.0, 0.78, 0.15), (0.20, 0.85, 0.90), (0.65, 0.40, 1.0), (1.0, 0.50, 0.20)]  # người tiêu hoang (màu rực)
 EX_SHIRTS = [(0.85, 0.50, 0.25), (0.55, 0.45, 0.35), (0.35, 0.50, 0.40), (0.75, 0.30, 0.25), (0.45, 0.40, 0.60), (0.80, 0.70, 0.50)]
 
 
@@ -47,7 +49,8 @@ def fill_stroke(ctx, rgb, lw=LW):
 def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
     """x,y = chân giữa. s = chiều cao đầu (px)."""
     skin = rnd.choice(SKIN)
-    shirt = rnd.choice(GZ_SHIRTS if kind in ("GZ", "HD") else TS_FUR if kind == "TS" else EX_SHIRTS)
+    shirt = rnd.choice(GZ_SHIRTS if kind in ("GZ", "HD") else TS_FUR if kind == "TS" else TK_SHIRTS if kind == "TK"
+                       else TH_SHIRTS if kind == "TH" else EX_SHIRTS)
     glasses = kind == "HD" and rnd.random() < 0.45
     if kind == "TS":
         hat = None
@@ -76,11 +79,25 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
             ctx.fill()
         ctx.set_source_rgb(*OUT); ctx.set_line_width(LW * s / 70)
         ctx.move_to(x - bw * 0.42, by + s * 0.1); ctx.line_to(x + bw * 0.3, by + body_h * 0.55); ctx.stroke()
+    if kind == "TH":
+        # vòng hoa trước ngực (người tiêu hoang)
+        for k in range(7):
+            ang = math.pi * (0.15 + 0.7 * k / 6)
+            fx_, fy_ = x + math.cos(ang) * bw * 0.36, by + s * 0.02 + math.sin(ang) * s * 0.30
+            ctx.arc(fx_, fy_, s * 0.065, 0, 2 * math.pi)
+            fill_stroke(ctx, (1.0, 0.95, 0.35) if k % 2 else (1.0, 0.45, 0.55), LW * s / 120)
     # tay
     for side in (-1, 1):
         ax = x + side * bw * 0.5
         rr(ctx, ax - s * 0.09, by + s * 0.12, s * 0.18, body_h * 0.62, s * 0.09)
         fill_stroke(ctx, shirt, LW * s / 60)
+    if kind == "TK":
+        # túi vải buộc dây bên hông (người tiết kiệm)
+        px_, py_ = x + bw * 0.62, by + body_h * 0.62
+        rr(ctx, px_ - s * 0.16, py_, s * 0.32, s * 0.30, s * 0.12)
+        fill_stroke(ctx, (0.85, 0.70, 0.45), LW * s / 80)
+        ctx.set_source_rgb(*OUT); ctx.set_line_width(LW * s / 90)
+        ctx.move_to(px_ - s * 0.08, py_ + s * 0.05); ctx.line_to(px_ + s * 0.08, py_ + s * 0.05); ctx.stroke()
     # đầu
     hx, hy = x, by - hr * 0.78
     if female and not hat:

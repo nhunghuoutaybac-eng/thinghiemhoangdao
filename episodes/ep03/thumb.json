@@ -1,1 +1,1 @@
-{"line1": "713 vs 407", "line2": "TIÊU HOANG VẪN ĐÔNG HƠN", "left": "100 TIÊU HOANG", "right": "100 TIẾT KIỆM", "left_kind": "TH", "right_kind": "TK", "badge": "1.000 NĂM", "left_bg": [255, 110, 170], "right_bg": [120, 190, 140]}
+{"style": "chart", "line1": "713 vs 407", "line2": "ĂN HẾT VẪN ĐÔNG HƠN", "left": "100 TIÊU HOANG", "right": "100 TIẾT KIỆM", "left_kind": "TH", "right_kind": "TK", "badge": "1.000 NĂM", "left_bg": [255, 110, 170], "right_bg": [120, 190, 140], "left_value": 713, "right_value": 407, "winner": "left"}

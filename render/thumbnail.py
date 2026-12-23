@@ -1,52 +1,141 @@
 """Vẽ thumbnail 1280x720 cho video dài, cùng phong cách hoạt hình của kênh.
 Đọc EP_DIR/thumb.json:
-{"line1": "8X BIẾN MẤT", "line2": "NHƯNG AI CŨNG MANG MÁU HỌ", "left": "GEN Z", "right": "8X",
- "left_kind": "GZ", "right_kind": "8X", "badge": "1.000 NĂM"}
+{"style": "chart", "line1": "713 vs 407", "line2": "TIÊU HOANG VẪN ĐÔNG HƠN", "left": "TIÊU HOANG", "right": "TIẾT KIỆM",
+ "left_kind": "TH", "right_kind": "TK", "badge": "1.000 NĂM", "left_bg": [...], "right_bg": [...],
+ "left_value": 713, "right_value": 407, "winner": "left"}
+Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không giống nhau (tránh bị coi là nội dung lặp lại):
+  classic : hoàng hôn, hai đám đông, chữ lớn phía trên (tập 1, 2)
+  chart   : nền tối, hai cột số liệu cao thấp, nhân vật đứng trên đỉnh cột, chữ bên trái
+  duel    : nền chia chéo hai màu, hai nhân vật cận cảnh rất to, số/chữ lớn ở giữa và đáy
+  spot    : một nhân vật bên thắng cận cảnh bên trái, khối chữ lớn bên phải, nền một màu đậm có tia sáng
+Nếu thumb.json không có "style", tự chọn theo số tập (xoay vòng, không trùng tập trước).
 Quy tắc: line1 tối đa ~14 ký tự (cú lật), line2 tối đa ~26 ký tự; không lặp nguyên tiêu đề.
 Chạy: EP_DIR=../episodes/epNN python3 thumbnail.py  -> EP_DIR/thumbnail.png (và .jpg < 2 MB)
 """
-import os, json, random, math
+import os, json, random, math, re
 import cairocffi as cairo
 from PIL import Image, ImageDraw
 from art import *
 
 EP = os.environ.get('EP_DIR', '.')
 cfg = json.load(open(os.path.join(EP, 'thumb.json')))
+STYLES = ["classic", "classic", "chart", "duel", "spot"]   # tập 1, 2 đã dùng classic
+m = re.search(r'(\d+)', os.path.basename(os.path.normpath(EP)))
+EPN = int(m.group(1)) if m else 1
+style = cfg.get('style') or (STYLES[EPN - 1] if EPN <= len(STYLES) else ["chart", "duel", "spot", "classic"][(EPN - 6) % 4])
+LB = tuple(cfg.get('left_bg', (80, 200, 240))); RB = tuple(cfg.get('right_bg', (250, 140, 60)))
+INK = (30, 22, 22)
+
+
+def rgb1(c):
+    return tuple(v / 255 for v in c)
+
+
+def big(d, text, x, y, size, fill, maxw=W - 80, anchor="mm", stroke=10):
+    f = font(size, "Black")
+    while d.textlength(text, font=f) > maxw and size > 36:
+        size -= 4; f = font(size, "Black")
+    d.text((x + 6, y + 8), text, font=f, fill=INK, anchor=anchor)
+    d.text((x, y), text, font=f, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=INK)
+
+
+def badge(d, b, cx, cy, r=80):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(235, 70, 70), outline=INK, width=7)
+    d.text((cx, cy - 13), b.split(' ')[0], font=font(int(r * 0.55), "Black"), fill=(255, 255, 255), anchor="mm")
+    d.text((cx, cy + 30), ' '.join(b.split(' ')[1:]), font=font(int(r * 0.33), "Black"), fill=(255, 255, 255), anchor="mm")
+
+
+def rays(c, cx, cy, col, n=18, alpha=0.18):
+    c.set_source_rgba(*col, alpha)
+    for k in range(n):
+        a0 = 2 * math.pi * k / n; a1 = a0 + math.pi / n
+        c.move_to(cx, cy); c.line_to(cx + 2000 * math.cos(a0), cy + 2000 * math.sin(a0))
+        c.line_to(cx + 2000 * math.cos(a1), cy + 2000 * math.sin(a1)); c.close_path(); c.fill()
+
 
 s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
 c = cairo.Context(s)
-# nền: trời hoàng hôn + biển + đảo
-sky(c, (0.98, 0.62, 0.35), (1.0, 0.86, 0.55))
-sun(c, 640, 330, 120)
-sea(c, 420)
-c.move_to(80, 720); c.curve_to(250, 430, 1030, 430, 1200, 720); c.close_path()
-fill_stroke(c, (0.96, 0.84, 0.58))
-from props import palm
-# vạch chia hai phe
-c.set_source_rgba(0.16, 0.12, 0.13, 0.9); c.set_line_width(8)
-c.move_to(640, 470); c.line_to(640, 720); c.stroke()
-crowd(c, 150, 600, 540, 700, 26, 86, random.Random(3), cfg.get('left_kind', 'GZ'), "smile", 0.2)
-crowd(c, 690, 1140, 540, 700, 26, 86, random.Random(4), cfg.get('right_kind', '8X'), "sad", 0.5)
-img = to_pil(s)
-d = ImageDraw.Draw(img)
+lk, rk = cfg.get('left_kind', 'GZ'), cfg.get('right_kind', '8X')
+win = cfg.get('winner', 'left')
 
-def big(text, y, size, fill):
-    f = font(size, "Black")
-    while d.textlength(text, font=f) > W - 80 and size > 40:
-        size -= 4; f = font(size, "Black")
-    d.text((W / 2 + 6, y + 8), text, font=f, fill=(30, 22, 22), anchor="mm")
-    d.text((W / 2, y), text, font=f, fill=fill, anchor="mm", stroke_width=10, stroke_fill=(30, 22, 22))
+if style == "classic":
+    sky(c, (0.98, 0.62, 0.35), (1.0, 0.86, 0.55)); sun(c, 640, 330, 120); sea(c, 420)
+    c.move_to(80, 720); c.curve_to(250, 430, 1030, 430, 1200, 720); c.close_path()
+    fill_stroke(c, (0.96, 0.84, 0.58))
+    c.set_source_rgba(0.16, 0.12, 0.13, 0.9); c.set_line_width(8)
+    c.move_to(640, 470); c.line_to(640, 720); c.stroke()
+    crowd(c, 150, 600, 540, 700, 26, 86, random.Random(3), lk, "smile", 0.2)
+    crowd(c, 690, 1140, 540, 700, 26, 86, random.Random(4), rk, "sad", 0.5)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], W / 2, 95, 118, (255, 214, 64))
+    big(d, cfg['line2'], W / 2, 215, 64, (255, 255, 255))
+    tag(img, cfg.get('left', 'NHÓM A'), 330, 500, 50, bg=LB, angle=-5)
+    tag(img, cfg.get('right', 'NHÓM B'), 915, 500, 50, bg=RB, angle=5)
+    badge(d, cfg.get('badge', '1.000 NĂM'), 1175, 365)
 
-big(cfg['line1'], 95, 118, (255, 214, 64))
-big(cfg['line2'], 215, 64, (255, 255, 255))
-tag(img, cfg.get('left', 'NHÓM A'), 330, 500, 50, bg=tuple(cfg.get('left_bg', (80, 200, 240))), angle=-5)
-tag(img, cfg.get('right', 'NHÓM B'), 915, 500, 50, bg=tuple(cfg.get('right_bg', (250, 140, 60))), angle=5)
-# huy hiệu năm
-b = cfg.get('badge', '1.000 NĂM')
-d.ellipse([1095, 285, 1255, 445], fill=(235, 70, 70), outline=(30, 22, 22), width=7)
-d.text((1175, 352), b.split(' ')[0], font=font(44, "Black"), fill=(255, 255, 255), anchor="mm")
-d.text((1175, 395), ' '.join(b.split(' ')[1:]), font=font(26, "Black"), fill=(255, 255, 255), anchor="mm")
+elif style == "chart":
+    # nền tối xanh tím, lưới mờ, hai cột so sánh
+    c.set_source_rgb(0.13, 0.12, 0.22); c.paint()
+    rays(c, 940, 120, (1, 1, 1), 16, 0.05)
+    c.set_source_rgba(1, 1, 1, 0.06); c.set_line_width(2)
+    for y in range(140, 700, 70):
+        c.move_to(560, y); c.line_to(1260, y); c.stroke()
+    lv, rv = float(cfg.get('left_value', 2)), float(cfg.get('right_value', 1))
+    top, base = 260, 660
+    hmax = base - top
+    hl, hr = hmax * lv / max(lv, rv), hmax * rv / max(lv, rv)
+    for x, h, col in ((760, hl, LB), (1080, hr, RB)):
+        rr(c, x - 115, base - h, 230, h + 40, 22); fill_stroke(c, rgb1(col), 8)
+    # nhân vật trên đỉnh cột
+    person(c, 760, base - hl + 6, 110, random.Random(9), lk, "smile" if win == "left" else "sad", None)
+    person(c, 1080, base - hr + 6, 110, random.Random(14), rk, "sad" if win == "left" else "smile", None)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    for x, h, v in ((760, hl, lv), (1080, hr, rv)):
+        yv = base - h + 120 if h > 260 else base - h + 80
+        big(d, f"{int(v)}", x, min(yv + 40, base - 30), 92, (255, 255, 255), maxw=220, stroke=8)
+    # khối chữ bên trái
+    l1 = cfg.get('chart_line1', cfg['line1'])
+    words = cfg['line2'].split()
+    half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 290, 255, 92, (255, 214, 64), maxw=520, stroke=9)
+    big(d, ' '.join(words[half:]), 290, 365, 92, (255, 214, 64), maxw=520, stroke=9)
+    tag(img, cfg.get('left', 'NHÓM A'), 290, 505, 46, bg=LB, angle=-4)
+    tag(img, "vs  " + cfg.get('right', 'NHÓM B'), 290, 600, 40, bg=RB, angle=3)
+    badge(d, cfg.get('badge', '1.000 NĂM'), 120, 110, 72)
+
+elif style == "duel":
+    # nền chia chéo hai màu, tia sáng ở giữa
+    c.set_source_rgb(*rgb1(LB)); c.paint()
+    c.move_to(760, 0); c.line_to(W, 0); c.line_to(W, H); c.line_to(520, H); c.close_path()
+    c.set_source_rgb(*rgb1(RB)); c.fill()
+    rays(c, 640, 360, (1, 1, 1), 20, 0.12)
+    c.set_source_rgb(*rgb1(INK)); c.set_line_width(14)
+    c.move_to(760, 0); c.line_to(520, H); c.stroke()
+    person(c, 270, 820, 330, random.Random(5), lk, "smile" if win == "left" else "sad", None)
+    person(c, 1010, 820, 330, random.Random(6), rk, "sad" if win == "left" else "smile", None)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], W / 2, 510, 140, (255, 230, 70), stroke=12)
+    d.rounded_rectangle([0, 600, W, H], 0, fill=INK)
+    d.text((W / 2, 660), cfg['line2'], font=font(58, "Black"), fill=(255, 255, 255), anchor="mm")
+    tag(img, cfg.get('left', 'NHÓM A'), 270, 70, 48, bg=(255, 255, 255), angle=-4)
+    tag(img, cfg.get('right', 'NHÓM B'), 1010, 70, 48, bg=(255, 255, 255), angle=4)
+    badge(d, cfg.get('badge', '1.000 NĂM'), 640, 120, 70)
+
+else:  # spot
+    c.set_source_rgb(0.95, 0.30, 0.35); c.paint()
+    rays(c, 300, 420, (1, 0.9, 0.5), 22, 0.22)
+    c.arc(300, 470, 250, 0, 2 * math.pi); c.set_source_rgba(1, 0.95, 0.6, 0.35); c.fill()
+    wk, wcol = (lk, LB) if win == "left" else (rk, RB)
+    person(c, 300, 780, 300, random.Random(21), wk, "smile", None)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], 900, 210, 120, (255, 230, 70), maxw=700, stroke=11)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 900, 360, 70, (255, 255, 255), maxw=700)
+    big(d, ' '.join(words[half:]), 900, 450, 70, (255, 255, 255), maxw=700)
+    tag(img, cfg.get('left', 'NHÓM A') + "  vs  " + cfg.get('right', 'NHÓM B'), 880, 590, 32, bg=wcol, angle=-3)
+    badge(d, cfg.get('badge', '1.000 NĂM'), 1185, 95, 70)
+
 out = os.path.join(EP, 'thumbnail.png')
 img.save(out)
 img.save(os.path.join(EP, 'thumbnail.jpg'), quality=90)
-print('saved', out)
+print('saved', out, 'style', style)

@@ -101,6 +101,12 @@ Short 4 3 lượt; 0 bình luận.
 - **Thumbnail**: viết `episodes/epNN/thumb.json` (mẫu ep01: line1 ≤ 14 ký tự là cú lật, line2 ≤ 26 ký tự, nhãn hai phe,
   kiểu nhân vật `GZ`/`8X`, huy hiệu) rồi chạy `cd render && EP_DIR=../episodes/epNN python3 thumbnail.py`.
   Xem lại ảnh: chữ không bị cắt, nhãn không bị huy hiệu che. Chữ thumbnail khác tiêu đề, bổ sung cho tiêu đề.
+- **Thumbnail phải đổi phong cách mỗi tập** (chủ kênh yêu cầu 23/12, tránh bị coi là nội dung lặp lại): đặt `"style"` trong thumb.json,
+  KHÁC tập liền trước (xem `style` trong thumb.json tập trước; tập 1–2 = `classic`, tập 3 = `chart`). Các bố cục có sẵn trong
+  `render/thumbnail.py`: `classic` (hoàng hôn, hai đám đông), `chart` (hai cột số liệu, cần `left_value`/`right_value`),
+  `duel` (nền chéo hai màu, hai nhân vật cận cảnh), `spot` (một nhân vật bên thắng + khối chữ). `winner`: "left"/"right".
+  Đổi cả màu nền, vị trí chữ và chữ chính giữa các tập; khi đã dùng hết 4 bố cục, thêm bố cục mới vào thumbnail.py
+  (ví dụ bản đồ đảo, cảnh thiên tai) thay vì quay lại bản cũ ngay. Không dùng ảnh AI hay hình kênh khác.
 - Shorts (từ tập 3): đọc riêng 3 câu mở đầu Short ("Tôi thả 100 A và 100 B lên cùng một hòn đảo. Năm X, <cú lật>.") bằng một lần gọi
   giọng đọc `scriptLines` (~14 credit), lưu `hooks.mp3` + `hooks.json` ({"timing": [[i, start, dur]…], "text": […]}); trong shorts.json
   thêm `"hook": i, "hook_vis": <số câu lấy hình>`. Câu `ask` không dùng tên nhân vật (người xem Short chưa biết họ).

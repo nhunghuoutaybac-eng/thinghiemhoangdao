@@ -13,8 +13,9 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
   19:00 → 0, 21:00 → 1 sau 23 giờ. Mốc chuẩn vidIQ cho kênh tiếng Việt: Shorts mạnh nhất 07:00–11:00, yếu sau 19:00;
   video dài mạnh nhất buổi sáng 06:00–13:00. Video dài (1 và 12 lượt) chưa đủ dữ liệu theo giờ: vấn đề chính là thumbnail/tiêu đề.
   Xem lại mỗi tuần; chủ đề và câu mở đầu ảnh hưởng nhiều hơn giờ đăng.
-- Chủ kênh phải duyệt bài đăng trong phiên (trả lời "ok") trước khi gọi `vidiq_social_post_publish`.
-  Không bao giờ tự đăng khi chưa được duyệt. Nếu chủ kênh chưa trả lời, để bài ở dạng nháp và báo lại.
+- **Tự đăng hoàn toàn (chủ kênh chốt 23/12, kể cả khi chủ kênh không vào được):** không chờ "ok". Mỗi tối tự sản xuất,
+  qua cổng tự kiểm tra (xem bước 6) rồi gọi `vidiq_social_post_publish` ngay, sau đó báo kết quả kèm link.
+  Video nào không qua kiểm tra mà không sửa được thì giữ ở dạng nháp và nói rõ ở câu đầu tin báo.
 
 ## Nguyên tắc nội dung (bắt buộc)
 1. **Mỗi tập phải khác các tập trước ở ít nhất một yếu tố**: cặp đối đầu, bối cảnh đảo, hoặc luật chơi mới.
@@ -118,14 +119,17 @@ Short 4 3 lượt; 0 bình luận.
 - Tải file lên vidIQ: `vidiq_video_upload` với `localFile` rồi chạy lệnh nó trả về. Nếu storage.googleapis.com bị chặn,
   mở `vidiq_file_upload` và nhờ chủ kênh chọn file (gửi file cho họ trước bằng SendUserFile).
 - Tạo 4 bản nháp `vidiq_social_post_draft_create` (1 video dài + 3 Shorts), mô tả video dài có mốc chương lấy từ
-  `timing.json`. Trình bày bảng giờ/tiêu đề, **chờ chủ kênh duyệt**, rồi `vidiq_social_post_publish` lần lượt,
-  kiểm tra `vidiq_social_post_status`. Gặp `verification_required`: gửi link cho chủ kênh, chờ "xong", gọi lại.
+  `timing.json`. **Cổng tự kiểm tra trước khi đăng:** video dài ≥ 8 phút có tiếng; Short 30–45 giây có tiếng và câu mở đầu đúng;
+  contact sheet sạch; số liệu tiêu đề/mô tả/thumbnail khớp run.json/batch; mô tả có "mô phỏng giả định" + "có dùng AI";
+  không vi phạm Nguyên tắc 2. Qua cổng thì `vidiq_social_post_publish` ngay (không chờ duyệt), kiểm tra
+  `vidiq_social_post_status`, rồi `vidiq_user_videos` (private/unlisted, 5 credit) xác nhận `scheduledPublishAt` đúng giờ —
+  cập nhật một bản nháp có thể xóa giờ đăng, luôn gửi lại `publishAt` + `privacyStatus` khi sửa. Gặp `verification_required`:
+  giữ nháp, gửi link cho chủ kênh (việc duy nhất cần chủ kênh), lần sau gọi lại. Từ chối tùy chọn phụ đề/cắt khoảng lặng trả phí.
   Gặp `uploadLimitExceeded`: dừng, giữ nháp, báo đăng lại sau 24 giờ.
 - Thumbnail (cách nhanh, đã dùng tập 2): `vidiq_upload_image` (lấy uploadUrl, PUT file, gọi lại với transferId) → truyền imageId
   vào `thumbnailImageId` của bản nháp video dài; YouTube nhận thumbnail ngay khi đăng, không tốn 5 credit.
-- Thumbnail: sau khi video dài được lên lịch, gửi `thumbnail.jpg` cho chủ kênh (SendUserFile) và đề nghị đặt bằng
-  `vidiq_update_video_thumbnail` trong cùng tin xin duyệt; chỉ đặt khi chủ kênh đồng ý. Nếu YouTube báo kênh chưa xác minh,
-  nhắc chủ kênh vào youtube.com/verify hoặc tự tải ảnh trong Studio.
+- Thumbnail: không cần `vidiq_update_video_thumbnail` (tập 3 đã xác nhận YouTube nhận ảnh qua `thumbnailImageId`).
+  Gửi `thumbnail.jpg` trong tin báo kết quả. Nếu YouTube báo kênh chưa xác minh, nhắc chủ kênh vào youtube.com/verify.
 - Nhắc chủ kênh gắn "Video liên quan" (Studio → Nội dung → Shorts → Chi tiết → Video liên quan → chọn tập mới → Lưu).
 
 - Tải file: nếu assets.vidiq.com / storage.googleapis.com bị chặn, vẫn dựng `silent.mp4` đủ hình từ `timing.json`

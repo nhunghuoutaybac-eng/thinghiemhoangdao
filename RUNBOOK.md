@@ -69,8 +69,9 @@ Short 4 3 lượt; 0 bình luận.
   (đã sửa từ tập 2: mọi câu log dùng `GROUPS[...]['name']`). Sim đã tất định (từ tập 2, trao đổi phát minh dùng `sorted`),
   nên cùng seed luôn ra cùng kết quả ở mọi tiến trình.
 - Theo dõi nhân vật có tên: `episodes/ep02/export.py SEED` xuất `run.json` + `chars.json` (năm sinh/mất, số con, số cháu,
-  cha mẹ, nguyên nhân mất). Kiểu nhân vật vẽ sẵn trong `art.person`: `GZ`, `8X`, `TS` (tiền sử), `HD` (hiện đại), `TK` (tiết kiệm, túi vải), `TH` (tiêu hoang, vòng hoa).
-- Luật bổ sung theo tập: `"rules": {"feast": true}` trong config.json (tập 3). Mặc định tắt nên tập cũ chạy lại y hệt.
+  cha mẹ, nguyên nhân mất). Kiểu nhân vật vẽ sẵn trong `art.person`: `GZ`, `8X`, `TS` (tiền sử), `HD` (hiện đại), `TK` (tiết kiệm, túi vải), `TH` (tiêu hoang, vòng hoa), `HN` (hướng nội, tai nghe), `HG` (hướng ngoại, giơ tay vẫy).
+- Luật bổ sung theo tập: `"rules": {"feast": true}` trong config.json (tập 3); `"rules": {"social": true}` + chỉ số nhóm `mingle` 0–1 (tập 4: ghép đôi, thám hiểm, dịch lây, tập trung nghiên cứu; log `epidemic` ghi số người mất mỗi làng). Mặc định tắt nên tập cũ chạy lại y hệt.
+- Thống kê 60 seed nhanh có số liệu từng bờ: `episodes/ep04/quick.py` (Pool 4, ~5 phút, chạy nền).
   Đạo cụ mới trong `render/props.py`: `sacks`, `granary` (nhà kho, mức đầy 0–1), `feast` (mâm cỗ), `baby`.
 
 ### 3. Kịch bản
@@ -103,14 +104,15 @@ Short 4 3 lượt; 0 bình luận.
   kiểu nhân vật `GZ`/`8X`, huy hiệu) rồi chạy `cd render && EP_DIR=../episodes/epNN python3 thumbnail.py`.
   Xem lại ảnh: chữ không bị cắt, nhãn không bị huy hiệu che. Chữ thumbnail khác tiêu đề, bổ sung cho tiêu đề.
 - **Thumbnail phải đổi phong cách mỗi tập** (chủ kênh yêu cầu 23/12, tránh bị coi là nội dung lặp lại): đặt `"style"` trong thumb.json,
-  KHÁC tập liền trước (xem `style` trong thumb.json tập trước; tập 1–2 = `classic`, tập 3 = `chart`). Các bố cục có sẵn trong
+  KHÁC tập liền trước (xem `style` trong thumb.json tập trước; tập 1–2 = `classic`, tập 3 = `chart`, tập 4 = `duel`; tập 5 nên dùng `spot`, rồi thêm bố cục mới). Các bố cục có sẵn trong
   `render/thumbnail.py`: `classic` (hoàng hôn, hai đám đông), `chart` (hai cột số liệu, cần `left_value`/`right_value`),
   `duel` (nền chéo hai màu, hai nhân vật cận cảnh), `spot` (một nhân vật bên thắng + khối chữ). `winner`: "left"/"right".
   Đổi cả màu nền, vị trí chữ và chữ chính giữa các tập; khi đã dùng hết 4 bố cục, thêm bố cục mới vào thumbnail.py
   (ví dụ bản đồ đảo, cảnh thiên tai) thay vì quay lại bản cũ ngay. Không dùng ảnh AI hay hình kênh khác.
 - Shorts (từ tập 3): đọc riêng 3 câu mở đầu Short ("Tôi thả 100 A và 100 B lên cùng một hòn đảo. Năm X, <cú lật>.") bằng một lần gọi
   giọng đọc `scriptLines` (~14 credit), lưu `hooks.mp3` + `hooks.json` ({"timing": [[i, start, dur]…], "text": […]}); trong shorts.json
-  thêm `"hook": i, "hook_vis": <số câu lấy hình>`. Câu `ask` không dùng tên nhân vật (người xem Short chưa biết họ).
+  thêm `"hook": i, "hook_vis": <số câu lấy hình>`. Câu `ask` dòng đầu ≤ 20 ký tự (26 ký tự bị tràn khung ở tập 4). Câu `ask` không dùng tên nhân vật (người xem Short chưa biết họ).
+- Tải lên: `vidiq_video_upload localFile` trả lệnh dài; có thể chạy phần lõi (POST resumable lấy location rồi PUT file) bằng script riêng, như tập 4, rồi gọi lại với uploadId.
 - Shorts: viết `episodes/epNN/shorts.json` (3 Short, mỗi Short 30–45 giây, câu mở đầu tự đứng được), chạy
   `EP_DIR=../episodes/epNN python3 shorts.py`. Tiêu đề Short tối đa ~20 ký tự mỗi dòng.
 

@@ -16,6 +16,8 @@ GZ_SHIRTS = [(0.30, 0.70, 0.95), (0.98, 0.45, 0.55), (0.55, 0.85, 0.45), (0.70, 
 TS_FUR = [(0.62, 0.42, 0.24), (0.72, 0.52, 0.30), (0.55, 0.36, 0.20), (0.80, 0.62, 0.38)]
 TK_SHIRTS = [(0.40, 0.55, 0.45), (0.50, 0.50, 0.55), (0.45, 0.40, 0.32), (0.35, 0.45, 0.60)]   # tập 3: người tiết kiệm (màu trầm)
 TH_SHIRTS = [(1.0, 0.35, 0.60), (1.0, 0.78, 0.15), (0.20, 0.85, 0.90), (0.65, 0.40, 1.0), (1.0, 0.50, 0.20)]  # người tiêu hoang (màu rực)
+HN_SHIRTS = [(0.30, 0.42, 0.62), (0.42, 0.40, 0.58), (0.28, 0.52, 0.55), (0.50, 0.55, 0.65)]   # tập 4: người hướng nội (xanh trầm, tai nghe)
+HG_SHIRTS = [(1.0, 0.55, 0.15), (1.0, 0.82, 0.20), (0.95, 0.35, 0.45), (0.40, 0.85, 0.40), (1.0, 0.45, 0.75)]  # người hướng ngoại (rực, vẫy tay)
 EX_SHIRTS = [(0.85, 0.50, 0.25), (0.55, 0.45, 0.35), (0.35, 0.50, 0.40), (0.75, 0.30, 0.25), (0.45, 0.40, 0.60), (0.80, 0.70, 0.50)]
 
 
@@ -50,7 +52,7 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
     """x,y = chân giữa. s = chiều cao đầu (px)."""
     skin = rnd.choice(SKIN)
     shirt = rnd.choice(GZ_SHIRTS if kind in ("GZ", "HD") else TS_FUR if kind == "TS" else TK_SHIRTS if kind == "TK"
-                       else TH_SHIRTS if kind == "TH" else EX_SHIRTS)
+                       else TH_SHIRTS if kind == "TH" else HN_SHIRTS if kind == "HN" else HG_SHIRTS if kind == "HG" else EX_SHIRTS)
     glasses = kind == "HD" and rnd.random() < 0.45
     if kind == "TS":
         hat = None
@@ -89,6 +91,17 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
     # tay
     for side in (-1, 1):
         ax = x + side * bw * 0.5
+        if kind == "HG" and side == 1:
+            # tay giơ lên vẫy chào (người hướng ngoại)
+            ctx.save(); ctx.translate(ax, by + s * 0.2); ctx.rotate(0.55)
+            rr(ctx, -s * 0.09, -body_h * 0.72, s * 0.18, body_h * 0.75, s * 0.09)
+            fill_stroke(ctx, shirt, LW * s / 60)
+            ctx.arc(0, -body_h * 0.74, s * 0.12, 0, 2 * math.pi)
+            fill_stroke(ctx, skin, LW * s / 80); ctx.restore()
+            continue
+            ctx.arc(ax, by - body_h * 0.5, s * 0.12, 0, 2 * math.pi)
+            fill_stroke(ctx, skin, LW * s / 80)
+            continue
         rr(ctx, ax - s * 0.09, by + s * 0.12, s * 0.18, body_h * 0.62, s * 0.09)
         fill_stroke(ctx, shirt, LW * s / 60)
     if kind == "TK":
@@ -121,6 +134,13 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
             tx_, ty_ = hx + math.cos(ang) * hr * 1.35, hy + math.sin(ang) * hr * 1.35
             ctx.move_to(bx_ - hr * 0.16, by_); ctx.line_to(tx_, ty_); ctx.line_to(bx_ + hr * 0.16, by_); ctx.close_path()
         fill_stroke(ctx, hair, LW * s / 80)
+    if kind == "HN":
+        # tai nghe chụp tai (người hướng nội)
+        ctx.new_path(); ctx.set_source_rgb(*OUT); ctx.set_line_width(LW * s / 45)
+        ctx.arc(hx, hy, hr * 1.08, math.pi * 1.08, math.pi * 1.92); ctx.stroke()
+        for dx in (-1, 1):
+            rr(ctx, hx + dx * hr * 1.0 - hr * 0.2, hy - hr * 0.25, hr * 0.4, hr * 0.55, hr * 0.16)
+            fill_stroke(ctx, (0.25, 0.28, 0.35), LW * s / 80)
     # mắt
     ex = hr * 0.36
     ctx.set_source_rgb(*OUT)

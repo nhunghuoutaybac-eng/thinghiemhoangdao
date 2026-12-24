@@ -1,0 +1,44 @@
+{
+ "title": "Hướng ngoại dẫn trước 30 năm, rồi 4 trận dịch lật ngược tất cả | 100 hướng nội vs 100 hướng ngoại",
+ "description": "Bạn hướng nội hay hướng ngoại? Nếu bị thả lên hoang đảo, bạn chọn làng nào? Người hướng ngoại kết đôi nhanh hơn, sinh nhiều con hơn và dẫn trước suốt 30 năm (205 vs 178 người), vậy mà năm 58, khi hai làng hợp nhất, 53% dòng máu trên đảo lại là của người hướng nội.\n\nTôi thả 100 người hướng nội và 100 người hướng ngoại lên hai bờ của cùng một hòn đảo hoang rồi mô phỏng 1.000 năm: kết đôi, phát minh, bão, hạn hán, dịch bệnh, xung đột và hợp nhất. Hai nhóm giống hệt nhau về tuổi, tay nghề và hiểu biết; chỉ khác độ hướng ngoại: thích tụ tập thì ghép đôi nhanh, gặp làng bên kia sớm, nhưng dịch lây mạnh hơn; thích yên tĩnh thì ghép đôi chậm hơn nhưng phát minh nhanh hơn. Video kể một lần chạy (seed 6) và tổng kết 60 lần chạy.\n\nBình luận: bạn sống ở làng của Lặng (hướng nội) hay làng của Rộn (hướng ngoại)? Và cặp nào nên lên đảo tập sau?\n\n0:00 Mở đầu\n0:34 Luật chơi\n1:34 30 năm đầu: hướng ngoại dẫn trước\n2:43 Trận dịch năm 32\n3:42 Năm 45: năm tồi tệ nhất\n4:45 Hợp nhất năm 58\n5:12 Lặng và Nắng\n5:50 1.000 năm\n6:48 Kết quả 60 lần chạy\n\nKết quả 60 lần chạy:\n• 60/60 lần người hướng nội tự phát minh nhiều hơn trước khi hợp nhất (trung vị 6 vs 3)\n• 48/50 lần có dịch trước khi hợp nhất, làng hướng ngoại mất nhiều người hơn\n• 10 lần không có dịch trước khi hợp nhất: dòng máu hướng ngoại chiếm đa số 7/10 lần\n• Năm 1.000, dòng máu hướng nội chiếm đa số 42/60 lần (trung vị 54%)\n• 60/60 lần hai làng hợp nhất, 0 lần có làng bị xóa sổ\n\nLưu ý: đây là mô phỏng giả định trên máy tính, không phải nghiên cứu tâm lý hay dự đoán thật về tính cách con người. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.\n\n#hoangdao #mophong #huongnoi #thinghiemhoangdao",
+ "tags": [
+  "thí nghiệm hoang đảo",
+  "hướng nội",
+  "hướng ngoại",
+  "hướng nội và hướng ngoại",
+  "người hướng nội",
+  "introvert",
+  "tâm lý học",
+  "giao tiếp",
+  "hoang đảo",
+  "mô phỏng 1000 năm",
+  "sẽ ra sao nếu",
+  "100 người trên hoang đảo",
+  "sinh tồn",
+  "nền văn minh",
+  "island simulation",
+  "introverts vs extroverts",
+  "kiến thức thú vị"
+ ],
+ "publishAt": "2026-12-25T09:30:00+07:00",
+ "shorts": [
+  {
+   "file": "short3.mp4",
+   "publishAt": "2026-12-25T07:30:00+07:00",
+   "title": "Năm 13: người hướng nội đã có 3 phát minh, hướng ngoại mới có 1 #shorts #hoangdao",
+   "text": "Ít tụ tập thì làm được gì? Bạn hướng nội hay hướng ngoại?\nTôi thả 100 người hướng nội và 100 người hướng ngoại lên cùng một hòn đảo, và cả 5 phát minh đầu tiên trên đảo đều do người hướng nội nghĩ ra.\n\nMô phỏng giả định trên máy tính. Giọng đọc và hình minh họa có dùng AI. Bản đầy đủ 8 phút trên kênh Thí Nghiệm Hoang Đảo."
+  },
+  {
+   "file": "short1.mp4",
+   "publishAt": "2026-12-25T11:30:00+07:00",
+   "title": "Năm 32: một trận dịch xóa sạch 30 năm dẫn trước của người hướng ngoại #shorts #mophong",
+   "text": "Dẫn trước 205 vs 178, vậy mà vẫn thua? Bạn đứng về phe hướng nội hay hướng ngoại?\nTôi thả 100 người hướng nội và 100 người hướng ngoại lên cùng một hòn đảo 1.000 năm.\n\nMô phỏng giả định trên máy tính. Giọng đọc và hình minh họa có dùng AI. Bản đầy đủ 8 phút trên kênh Thí Nghiệm Hoang Đảo."
+  },
+  {
+   "file": "short2.mp4",
+   "publishAt": "2026-12-25T17:30:00+07:00",
+   "title": "Năm 45: đói, dịch, xung đột – làng hướng ngoại từ 174 còn 126 người #shorts #sinhton",
+   "text": "Nếu là bạn, bạn chọn sống ở làng nào? Bình luận lựa chọn của bạn!\nHạn hán, dịch bệnh và xung đột ập đến cùng một năm trên hòn đảo của 100 người hướng nội và 100 người hướng ngoại.\n\nMô phỏng giả định trên máy tính. Giọng đọc và hình minh họa có dùng AI. Bản đầy đủ 8 phút trên kênh Thí Nghiệm Hoang Đảo."
+  }
+ ]
+}

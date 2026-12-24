@@ -27,6 +27,9 @@ GROUPS = {
 
 # Luật bổ sung theo tập (mặc định tắt để các tập cũ chạy lại y hệt). Tập 3: "feast" -
 # phần dư không cất trữ được ăn tiêu ngay, giúp ăn no hơn nên sinh nhiều con hơn (tối đa +40%).
+# Tập 4: "social" - chỉ số 'mingle' (0..1, độ hướng ngoại, di truyền như văn hóa):
+#   ghép đôi nhanh hơn, đi thám hiểm gặp làng kia sớm hơn, nhưng dịch bệnh lây mạnh hơn
+#   (hệ số 0,4 + 1,2 x mingle) và ít thời gian tập trung nghiên cứu (0,7 + 0,6 x (1 - mingle)).
 RULES = {}
 
 INVENTIONS = [
@@ -93,6 +96,8 @@ class Island:
             c = GROUPS[g]
             for i in range(n_each):
                 cult = {k: c[k] for k in ("practical", "theory", "learn", "saving", "coop")}
+                if RULES.get("social"):
+                    cult["mingle"] = c.get("mingle", 0.5)
                 self.add(P(self.next(), "F" if i % 2 else "M", self.r.randint(*c["age"]),
                            1.0 if g == "GZ" else 0.0, dict(cult), side=side))
         self.pair_up()
@@ -131,6 +136,8 @@ class Island:
                         continue
                     cross = m.side != f.side
                     if cross and not self.merged and r.random() > 0.25:
+                        continue
+                    if RULES.get("social") and r.random() > 0.3 + 0.7 * (f.culture.get("mingle", 0.5) + m.culture.get("mingle", 0.5)) / 2:
                         continue
                     m.partner, f.partner = f.pid, m.pid
                     if cross:
@@ -195,7 +202,8 @@ class Island:
                 mem = 1.0
             else:
                 mem = 0.996
-            self.points[s] = self.points[s] * mem + n * cult["theory"] * (0.4 + cult["learn"]) * 0.12 * min(ratio, 1.2)
+            focus = (0.7 + 0.6 * (1 - self.mingle(pop))) if RULES.get("social") else 1.0
+            self.points[s] = self.points[s] * mem + n * cult["theory"] * (0.4 + cult["learn"]) * 0.12 * min(ratio, 1.2) * focus
             for key, name, cost, need_prac in INVENTIONS:
                 if key not in inv and self.points[s] >= cost and cult["practical"] >= need_prac:
                     inv.add(key)
@@ -220,6 +228,9 @@ class Island:
             return "Cả đảo"
         gz, ex = self.lineage(s)
         return f"Làng {GROUPS['GZ']['name']} (bờ tây)" if s == "W" else f"Làng {GROUPS['8X']['name']} (bờ đông)"
+
+    def mingle(self, pop):
+        return sum(p.culture.get("mingle", 0.5) for p in pop) / max(1, len(pop))
 
     def avg_culture(self, pop):
         keys = ("practical", "theory", "learn", "saving", "coop")
@@ -257,6 +268,10 @@ class Island:
         hunger = max(0.0, 1 - ratio)
         deaths = 0
         epi = disaster.get("epidemic", 0) * (0.45 if "herbal" in inv else 1.0)
+        if RULES.get("social") and epi:
+            epi *= 0.4 + 1.2 * self.mingle(pop)
+            self.epi_hit = getattr(self, "epi_hit", {})
+            self.epi_hit.setdefault(self.year, {})[s] = len(pop)
         for p in pop:
             p.age += 1
             if p.age < 5:
@@ -273,6 +288,8 @@ class Island:
                     o = self.by_id.get(p.partner)
                     if o:
                         o.partner = -1
+        if RULES.get("social") and epi:
+            self.log("epidemic", f"Năm có dịch, {self.side_name(s)} mất {deaths}/{len(pop)} người", side=s, deaths=deaths, pop=len(pop))
         # sinh
         births = 0
         women = [p for p in self.alive(s) if p.sex == "F" and 16 <= p.age <= 45 and p.partner >= 0]
@@ -321,6 +338,8 @@ class Island:
             return
         if self.contact is None:
             explore = 0.02 + 0.03 * ("boats" in self.inv["W"] or "boats" in self.inv["E"]) + (len(W) + len(E)) / 6000
+            if RULES.get("social"):
+                explore += 0.03 * (self.mingle(W) + self.mingle(E)) / 2
             if r.random() < explore:
                 self.contact = self.year
                 self.log("milestone", "Hai nhóm chạm mặt nhau lần đầu tiên trong rừng giữa đảo")

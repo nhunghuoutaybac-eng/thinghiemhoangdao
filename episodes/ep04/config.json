@@ -1,0 +1,8 @@
+{
+ "groups": {
+  "GZ": {"name": "người hướng nội", "age": [18, 40], "practical": 0.55, "theory": 0.5, "learn": 0.55, "saving": 0.5, "coop": 0.4, "mingle": 0.15},
+  "8X": {"name": "người hướng ngoại", "age": [18, 40], "practical": 0.55, "theory": 0.5, "learn": 0.55, "saving": 0.5, "coop": 0.85, "mingle": 0.9}
+ },
+ "n_each": 100,
+ "rules": {"feast": false, "social": true}
+}

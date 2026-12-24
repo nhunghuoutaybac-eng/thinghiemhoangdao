@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "NĂM 32: 1 TRẬN DỊCH\nLẬT NGƯỢC 30 NĂM", "hook": 0, "hook_vis": 15, "lines": [[19, 20], [31, 31]],
+  "ask": "BẠN THEO PHE NÀO?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "NĂM 45: ĐÓI, DỊCH\nVÀ XUNG ĐỘT", "hook": 1, "hook_vis": 28, "lines": [[24, 26]],
+  "ask": "BẠN CHỌN LÀNG NÀO?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "NĂM 13: HƯỚNG NỘI\nPHÁT MINH GẤP 3", "hook": 2, "hook_vis": 5, "lines": [[11, 13]],
+  "ask": "BẠN NỘI HAY NGOẠI?\nBÌNH LUẬN NGAY"}
+]

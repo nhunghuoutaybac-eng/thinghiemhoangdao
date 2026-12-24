@@ -1,0 +1,8 @@
+merge n 60 median 68.0 contact med 10.5
+y30 W/E med 192.0 178.0 E>W y30 19
+pre-merge W/E med 322.5 265.0 E>W pre 21
+epi deaths W/E total 2006 3251
+inventions pre-merge W/E med 6.0 3.0 W>E 60
+extrovert share median 0.4606690247094215 majority 18
+extinct []
+final med 2289.0 first birth W/E 1.0 1.0

@@ -8,6 +8,8 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
   chart   : nền tối, hai cột số liệu cao thấp, nhân vật đứng trên đỉnh cột, chữ bên trái
   duel    : nền chia chéo hai màu, hai nhân vật cận cảnh rất to, số/chữ lớn ở giữa và đáy
   spot    : một nhân vật bên thắng cận cảnh bên trái, khối chữ lớn bên phải, nền một màu đậm có tia sáng
+  you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
+            (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
 Nếu thumb.json không có "style", tự chọn theo số tập (xoay vòng, không trùng tập trước).
 Quy tắc: line1 tối đa ~14 ký tự (cú lật), line2 tối đa ~26 ký tự; không lặp nguyên tiêu đề.
 Chạy: EP_DIR=../episodes/epNN python3 thumbnail.py  -> EP_DIR/thumbnail.png (và .jpg < 2 MB)
@@ -120,6 +122,26 @@ elif style == "duel":
     tag(img, cfg.get('left', 'NHÓM A'), 270, 70, 48, bg=(255, 255, 255), angle=-4)
     tag(img, cfg.get('right', 'NHÓM B'), 1010, 70, 48, bg=(255, 255, 255), angle=4)
     badge(d, cfg.get('badge', '1.000 NĂM'), 640, 120, 70)
+
+elif style == "you":
+    c.set_source_rgb(0.10, 0.13, 0.24); c.paint()
+    rnd = random.Random(9)
+    for i in range(84):
+        r_, col = divmod(i, 14)
+        x = 40 + col * 92; y = 130 + r_ * 110
+        c.set_source_rgba(1.0, 0.80, 0.15, 0.55); c.arc(x, y - 34, 28, 0, 2 * math.pi); c.fill()
+        person(c, x, y, 34, rnd, 'HD', 'smile', None)
+    c.set_source_rgba(0.10, 0.13, 0.24, 0.55); c.rectangle(0, 0, W, H); c.fill()
+    c.arc(330, 380, 270, 0, 2 * math.pi); c.set_source_rgba(1.0, 0.85, 0.3, 0.35); c.fill()
+    person(c, 330, 760, 300, random.Random(7), 'HD', 'smile', None)
+    c.set_source_rgb(1.0, 0.80, 0.15); c.set_line_width(14); c.arc(330, 300, 230, 0, 2 * math.pi); c.stroke()
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    tag(img, cfg.get('you_label', 'BẠN'), 330, 70, 64, bg=(255, 200, 40), angle=-4)
+    big(d, cfg['line1'], 920, 250, 150, (255, 214, 64), maxw=640, stroke=12)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 920, 420, 66, (255, 255, 255), maxw=640)
+    big(d, ' '.join(words[half:]), 920, 505, 66, (255, 255, 255), maxw=640)
+    badge(d, cfg.get('badge', '1.000 NĂM'), 1180, 640, 72)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

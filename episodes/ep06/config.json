@@ -1,0 +1,8 @@
+{
+ "groups": {
+  "GZ": {"name": "trại tây", "age": [18, 45], "practical": 0.35, "theory": 0.7, "learn": 0.65, "saving": 0.45, "coop": 0.6},
+  "8X": {"name": "trại đông", "age": [18, 45], "practical": 0.35, "theory": 0.7, "learn": 0.65, "saving": 0.45, "coop": 0.6}
+ },
+ "n_each": 50,
+ "rules": {}
+}

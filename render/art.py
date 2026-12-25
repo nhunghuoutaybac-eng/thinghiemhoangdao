@@ -18,6 +18,8 @@ TK_SHIRTS = [(0.40, 0.55, 0.45), (0.50, 0.50, 0.55), (0.45, 0.40, 0.32), (0.35, 
 TH_SHIRTS = [(1.0, 0.35, 0.60), (1.0, 0.78, 0.15), (0.20, 0.85, 0.90), (0.65, 0.40, 1.0), (1.0, 0.50, 0.20)]  # người tiêu hoang (màu rực)
 HN_SHIRTS = [(0.30, 0.42, 0.62), (0.42, 0.40, 0.58), (0.28, 0.52, 0.55), (0.50, 0.55, 0.65)]   # tập 4: người hướng nội (xanh trầm, tai nghe)
 HG_SHIRTS = [(1.0, 0.55, 0.15), (1.0, 0.82, 0.20), (0.95, 0.35, 0.45), (0.40, 0.85, 0.40), (1.0, 0.45, 0.75)]  # người hướng ngoại (rực, vẫy tay)
+ND_SHIRTS = [(0.55, 0.40, 0.25), (0.35, 0.50, 0.30), (0.62, 0.50, 0.32), (0.40, 0.36, 0.28)]   # nông dân: áo nâu đất
+VP_SHIRTS = [(0.95, 0.96, 0.98), (0.72, 0.84, 0.96), (0.86, 0.90, 0.95)]   # dân văn phòng: sơ mi
 EX_SHIRTS = [(0.85, 0.50, 0.25), (0.55, 0.45, 0.35), (0.35, 0.50, 0.40), (0.75, 0.30, 0.25), (0.45, 0.40, 0.60), (0.80, 0.70, 0.50)]
 
 
@@ -52,8 +54,13 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
     """x,y = chân giữa. s = chiều cao đầu (px)."""
     skin = rnd.choice(SKIN)
     shirt = rnd.choice(GZ_SHIRTS if kind in ("GZ", "HD") else TS_FUR if kind == "TS" else TK_SHIRTS if kind == "TK"
-                       else TH_SHIRTS if kind == "TH" else HN_SHIRTS if kind == "HN" else HG_SHIRTS if kind == "HG" else EX_SHIRTS)
+                       else TH_SHIRTS if kind == "TH" else HN_SHIRTS if kind == "HN" else HG_SHIRTS if kind == "HG" else ND_SHIRTS if kind == "ND"
+                       else VP_SHIRTS if kind == "VP" else EX_SHIRTS)
     glasses = kind == "HD" and rnd.random() < 0.45
+    if kind == "VP":
+        glasses = True
+    if kind == "ND":
+        hat = "non"
     if kind == "TS":
         hat = None
     pants = rnd.choice([(0.20, 0.25, 0.40), (0.30, 0.28, 0.25), (0.15, 0.30, 0.35)])
@@ -104,6 +111,16 @@ def person(ctx, x, y, s, rnd, kind="GZ", mood="smile", hat=None):
             continue
         rr(ctx, ax - s * 0.09, by + s * 0.12, s * 0.18, body_h * 0.62, s * 0.09)
         fill_stroke(ctx, shirt, LW * s / 60)
+    if kind == "VP":
+        # cà vạt (dân văn phòng)
+        ctx.new_path()
+        ctx.move_to(x, by + s * 0.04); ctx.line_to(x - s * 0.08, by + s * 0.16); ctx.line_to(x, by + body_h * 0.62)
+        ctx.line_to(x + s * 0.08, by + s * 0.16); ctx.close_path()
+        fill_stroke(ctx, (0.80, 0.22, 0.25), LW * s / 100)
+    if kind == "ND":
+        # khăn rằn quàng cổ (nông dân)
+        rr(ctx, x - bw * 0.42, by - s * 0.02, bw * 0.84, s * 0.16, s * 0.07)
+        fill_stroke(ctx, (0.85, 0.30, 0.25), LW * s / 100)
     if kind == "TK":
         # túi vải buộc dây bên hông (người tiết kiệm)
         px_, py_ = x + bw * 0.62, by + body_h * 0.62

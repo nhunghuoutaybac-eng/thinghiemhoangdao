@@ -1,0 +1,28 @@
+Bạn sẽ theo nông dân hay dân văn phòng nếu bị thả lên hoang đảo? Nông dân mang sẵn nghề trồng khoai, đan lưới, phơi khô và suốt 61 năm chưa từng thiếu ăn; dân văn phòng chỉ mang theo chữ viết, đói tới 19 năm, vậy mà năm 61 làng văn phòng có 202 người, làng nông dân chỉ 130.
+
+Tôi thả 100 nông dân và 100 dân văn phòng lên hai bờ của cùng một hòn đảo hoang rồi mô phỏng 1.000 năm: phát minh, bão, hạn hán, dịch bệnh, xung đột, dạy nghề và hợp nhất. Luật mới của tập này: mỗi nhóm mang theo kiến thức từ đất liền. Nông dân giỏi tay nghề nhưng học chậm; dân văn phòng vụng về nhưng học rất nhanh. Video kể một lần chạy (seed 8) và tổng kết 60 lần chạy.
+
+Bình luận: bạn chọn đi theo nông dân hay dân văn phòng? Và cặp nào nên lên đảo tập sau?
+
+0:00 Mở đầu
+0:28 Luật chơi
+1:31 Những năm đầu
+2:23 Bão và xung đột năm 10–12
+3:05 Dân văn phòng học nghề
+4:07 Dạy và học, em bé Hòa
+4:57 Vì sao văn phòng vượt lên
+5:54 Hợp nhất năm 62
+6:02 1.000 năm
+7:01 Kết quả 60 lần chạy
+
+Kết quả 60 lần chạy:
+• 60/60 lần dân văn phòng tự phát minh nhiều hơn trước khi hợp nhất (trung vị 6 vs 1)
+• 33/60 lần dân văn phòng tự nghĩ ra cách trồng trọt (trung vị năm 29)
+• Trước khi hợp nhất, làng văn phòng gặp nạn đói 35/60 lần, làng nông dân 24/60 lần
+• Năm 30, làng nông dân đông hơn 44/60 lần
+• Năm 1.000, dòng máu nông dân chiếm đa số 40/60 lần (trung vị dòng máu văn phòng 49%); lần chạy trong video (61% văn phòng) là lần văn phòng thắng đậm nhất
+• 60/60 lần hai làng hợp nhất, 0 lần có làng bị xóa sổ
+
+Lưu ý: đây là mô phỏng giả định trên máy tính, không phải nghiên cứu về nghề nghiệp hay dự đoán thật về con người. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.
+
+#hoangdao #mophong #nongdan #thinghiemhoangdao

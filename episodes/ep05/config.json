@@ -1,0 +1,8 @@
+{
+ "groups": {
+  "GZ": {"name": "nông dân", "age": [20, 45], "practical": 0.8, "theory": 0.35, "learn": 0.45, "saving": 0.6, "coop": 0.6, "start_inv": ["traps", "smoking", "farming"]},
+  "8X": {"name": "dân văn phòng", "age": [20, 45], "practical": 0.35, "theory": 0.7, "learn": 0.7, "saving": 0.45, "coop": 0.6, "start_inv": ["writing", "calendar"]}
+ },
+ "n_each": 100,
+ "rules": {"feast": false, "social": false, "know": true}
+}

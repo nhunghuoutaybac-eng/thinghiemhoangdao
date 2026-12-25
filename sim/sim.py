@@ -30,6 +30,8 @@ GROUPS = {
 # Tập 4: "social" - chỉ số 'mingle' (0..1, độ hướng ngoại, di truyền như văn hóa):
 #   ghép đôi nhanh hơn, đi thám hiểm gặp làng kia sớm hơn, nhưng dịch bệnh lây mạnh hơn
 #   (hệ số 0,4 + 1,2 x mingle) và ít thời gian tập trung nghiên cứu (0,7 + 0,6 x (1 - mingle)).
+# Tập 5: "know" - mỗi nhóm mang theo kiến thức nghề từ đất liền (danh sách 'start_inv' trong config nhóm):
+#   các phát minh đó có ngay từ năm 0 (vẫn cần đủ kỹ năng thực hành tối thiểu để dùng).
 RULES = {}
 
 INVENTIONS = [
@@ -100,6 +102,12 @@ class Island:
                     cult["mingle"] = c.get("mingle", 0.5)
                 self.add(P(self.next(), "F" if i % 2 else "M", self.r.randint(*c["age"]),
                            1.0 if g == "GZ" else 0.0, dict(cult), side=side))
+        self.start_inv = {}
+        if RULES.get("know"):
+            for g, side in (("GZ", "W"), ("8X", "E")):
+                ks = [k for k, name, cost, np_ in INVENTIONS if k in GROUPS[g].get("start_inv", []) and GROUPS[g]["practical"] >= np_]
+                self.inv[side].update(ks)
+                self.start_inv[side] = ks
         self.pair_up()
 
     def next(self):
@@ -478,6 +486,10 @@ class Island:
 
     def run(self):
         self.log("start", f"100 {GROUPS['GZ']['name']} đổ bộ bờ tây, 100 {GROUPS['8X']['name']} đổ bộ bờ đông")
+        names = {k: n for k, n, c, q in INVENTIONS}
+        for side, ks in self.start_inv.items():
+            if ks:
+                self.log("knowhow", f"{self.side_name(side)} mang theo kiến thức: " + ", ".join(names[k] for k in ks), side=side, keys=ks)
         for _ in range(self.years):
             self.step()
             if not self.alive():

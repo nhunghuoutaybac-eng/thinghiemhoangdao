@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "NĂM 61: ĐÓI 19 NĂM\nVẪN ĐÔNG GẤP RƯỠI", "hook": 0, "hook_vis": 33, "lines": [[29, 30]],
+  "ask": "BẠN CHỌN PHE NÀO?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "NĂM 16: TỪ 152\nCÒN 96 NGƯỜI", "hook": 1, "hook_vis": 11, "lines": [[14, 15], [17, 17]],
+  "ask": "BẠN CỨU LÀNG NÀO?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "NĂM 22: VĂN PHÒNG\nPHÁT MINH 4 vs 0", "hook": 2, "hook_vis": 12, "lines": [[18, 19]],
+  "ask": "BẠN CHỌN AI?\nBÌNH LUẬN NGAY"}
+]

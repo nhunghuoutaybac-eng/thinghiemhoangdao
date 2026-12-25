@@ -37,3 +37,9 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Kém nhất: Short 11:30 "Năm 32: một trận dịch xóa sạch…" chỉ 79 lượt sau ~8,5 giờ (thấp nhất trong mọi khung 11:30 từ trước tới nay) và video dài 09:30 tập 4: 0 lượt sau ~10,5 giờ. Nghi chữ "dịch" (chủ đề bệnh dịch) trong tiêu đề/câu mở đầu bị hạn chế phân phối.
 - Điều chỉnh tập 5: tránh chữ "dịch/bệnh" trong tiêu đề và câu mở đầu Short; chọn cặp có lượng tìm VN trực tiếp ("dân văn phòng" 88K); Short mạnh nhất (năm 61: đông gấp rưỡi) mở bằng con số so sánh, không nhắc bệnh dịch. Video dài vẫn gần 0 lượt: cần chủ kênh gắn "Video liên quan" cho Shorts.
 
+## Ghi chú 25/12 (tối, chủ kênh trực tiếp)
+- Chủ kênh chốt: bỏ khung "100 người / hoang đảo", chuyển sang định dạng rộng "Sẽ ra sao nếu bạn…" có mô phỏng (giữ tên kênh); từ nay KHÔNG lên lịch trước trên YouTube, đến giờ mới đăng (tác vụ "Đăng video đúng giờ", 07:30/09:30/11:30/12:30/17:30, đọc episodes/pending.json).
+- Thí nghiệm 07 "Kể bí mật cho 1 người" (rumor.py seed 18, 8:24): bản nháp vidIQ d23bec36…, dự kiến tự đăng 26/12 12:30. Credit: 98 giọng đọc + 14 câu tóm tắt. Tập mẫu ep06 (100 người cuối cùng) chưa đăng.
+- Tập 5 (4 video ngày 26/12) đã được lên lịch trên YouTube từ trước khi có quy định mới, giữ nguyên.
+- Credit cả tối 25/12: 156 (tập 5) + 30 tra cứu đổi hướng + 15 phân tích đối thủ + 112 tập mẫu ep06 + 112 thí nghiệm 07 = 425.
+

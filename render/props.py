@@ -5,8 +5,9 @@ from art import *
 
 import os
 EP_DIR = os.environ.get('EP_DIR', '.')
-DATA = json.load(open(os.path.join(EP_DIR, 'run.json')))
-STATS = DATA['stats']
+_RUN = os.path.join(EP_DIR, 'run.json')
+DATA = json.load(open(_RUN)) if os.path.exists(_RUN) else {}
+STATS = DATA.get('stats', [])   # thí nghiệm không phải hoang đảo (ví dụ tập 7) không có 'stats'
 # màu chấm dân cư trên bản đồ (shots.py của tập có thể đổi: import props; props.COLW = ...)
 COLW, COLE = (0.30, 0.70, 0.95), (0.98, 0.55, 0.25)
 

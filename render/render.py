@@ -57,7 +57,7 @@ def cal_layer(year):
     d.rounded_rectangle([8, 10, w + 8, h + 10], 24, fill=OUT + (255,))
     d.rounded_rectangle([0, 0, w, h], 24, fill=(255, 255, 255, 255), outline=OUT + (255,), width=7)
     d.rounded_rectangle([0, 0, w, int(68 * SC / 1.5 * 1.5)], 24, fill=(235, 70, 70, 255), outline=OUT + (255,), width=7)
-    d.text((w / 2, 34 * SC / 1.5 * 1.5), "NĂM", font=font(int(38 * SC / 1.5 * 1.5 / 1.2), "Black"), fill=(255, 255, 255), anchor="mm")
+    d.text((w / 2, 34 * SC / 1.5 * 1.5), getattr(SH, "CAL_LABEL", "NĂM"), font=font(int(38 * SC / 1.5 * 1.5 / 1.2), "Black"), fill=(255, 255, 255), anchor="mm")
     ys = str(year)
     fs = int({1: 130, 2: 120, 3: 95, 4: 72}[len(ys)] * SC / 1.5 * 1.5 / 1.2)
     d.text((w / 2, h / 2 + 40), ys, font=font(fs, "Black"), fill=OUT, anchor="mm")

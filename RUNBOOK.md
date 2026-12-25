@@ -13,9 +13,24 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
   19:00 → 0, 21:00 → 1 sau 23 giờ. Mốc chuẩn vidIQ cho kênh tiếng Việt: Shorts mạnh nhất 07:00–11:00, yếu sau 19:00;
   video dài mạnh nhất buổi sáng 06:00–13:00. Video dài (1 và 12 lượt) chưa đủ dữ liệu theo giờ: vấn đề chính là thumbnail/tiêu đề.
   Xem lại mỗi tuần; chủ đề và câu mở đầu ảnh hưởng nhiều hơn giờ đăng.
-- **Tự đăng hoàn toàn (chủ kênh chốt 23/12, kể cả khi chủ kênh không vào được):** không chờ "ok". Mỗi tối tự sản xuất,
-  qua cổng tự kiểm tra (xem bước 6) rồi gọi `vidiq_social_post_publish` ngay, sau đó báo kết quả kèm link.
+- **Tự đăng hoàn toàn (chủ kênh chốt 23/12, kể cả khi chủ kênh không vào được):** không chờ "ok".
+- **Đến giờ mới đăng, KHÔNG lên lịch trước trên YouTube (chủ kênh chốt 25/12):** lần chạy tối chỉ tạo bản nháp vidIQ
+  (privacyStatus public, KHÔNG publishAt) và ghi vào `episodes/pending.json` ({id, postId, publicationId, planned, title, status:"draft"}).
+  Tác vụ "Đăng video đúng giờ – Thí Nghiệm Hoang Đảo" chạy 07:30, 09:30, 11:30, 12:30, 17:30 (giờ VN), đăng các mục đến giờ,
+  cập nhật status "published" + url, ghi LOG. Muốn thêm khung giờ mới thì phải sửa giờ chạy của tác vụ đó.
   Video nào không qua kiểm tra mà không sửa được thì giữ ở dạng nháp và nói rõ ở câu đầu tin báo.
+
+## Định dạng mới từ 26/12: "Sẽ ra sao nếu bạn…" (chủ kênh chốt 25/12)
+- Bỏ khung "thả 100 A và 100 B lên đảo"; chủ đề RỘNG, đời thường, ngôi thứ hai "bạn": bản thân/thói quen, may mắn/xác suất,
+  lan truyền/mạng lưới, tiền và lựa chọn (chỉ minh họa, không khuyên đầu tư), giả tưởng có số liệu. Tên kênh giữ nguyên:
+  "Thí Nghiệm" là thương hiệu, "Hoang Đảo" là phòng thí nghiệm ("Hôm nay, hòn đảo của chúng ta là một ngôi trường…").
+- Mỗi tập = một mô hình mô phỏng đơn giản, luật chơi nói rõ trong video, 1 lần chạy chính + 60 lần chạy + vài biến thể (đổi 1 tham số).
+  Mẫu: `episodes/ep07` (rumor.py: kể bí mật cho 1 người; script.py; shots.py có `school()`, `bubble()`, `CAL_LABEL = "NGÀY"`).
+  Tập mẫu khác (chưa đăng): `episodes/ep06` (100 người cuối cùng, theo dõi dòng máu của "bạn").
+- Tiêu đề kiểu: "Sẽ Ra Sao Nếu Bạn Kể Một BÍ MẬT Cho Đúng 1 Người?" + cú lật có số; viết hoa 1–3 từ khóa. Phân tích: `episodes/pivot-analysis-2026-12-25.md`.
+- Ý tưởng tiếp theo: mỗi ngày giỏi hơn 1%; giúp đỡ mọi người có thiệt không; may mắn hơn 1%; sống lại một ngày 1.000 lần;
+  bỏ ống 50 nghìn mỗi ngày; bất tử; xuyên không với kiến thức hiện đại. Tránh chữ "dịch/bệnh" trong tiêu đề, câu mở đầu Short.
+- `render.py` hỗ trợ `CAL_LABEL` trong shots.py (thẻ "NGÀY"/"NĂM"); `props.py` không bắt buộc run.json có 'stats'.
 
 ## Nguyên tắc nội dung (bắt buộc)
 1. **Mỗi tập phải khác các tập trước ở ít nhất một yếu tố**: cặp đối đầu, bối cảnh đảo, hoặc luật chơi mới.

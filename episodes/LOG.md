@@ -52,3 +52,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 2026-12-26 15:36 (+07): Đã đăng lại Short "Năm 61: nông dân chưa từng đói, vậy mà dân văn phòng đông gấp rưỡi" — https://www.youtube.com/watch?v=ACfzkBdVkT4
 - Chờ tác vụ đăng đúng giờ: Short "Năm 22…" 17:30 hôm nay; Short "Năm 16…" 07:30 ngày 27/12 (trong pending.json).
 - Bài học: lần chạy tối phải giữ file mp4 (hoặc ghi uploadId) để đăng lại được; sau khi đăng nên kiểm tra video còn trên kênh bằng vidiq_user_videos.
+- 2026-12-26 17:32 (+07): Đã đăng Short "Năm 22: dân văn phòng tự nghĩ ra 4 phát minh, nông dân chưa thêm được cái nào" — https://www.youtube.com/watch?v=whO08oouJ7Q

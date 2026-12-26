@@ -8,6 +8,7 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
   chart   : nền tối, hai cột số liệu cao thấp, nhân vật đứng trên đỉnh cột, chữ bên trái
   duel    : nền chia chéo hai màu, hai nhân vật cận cảnh rất to, số/chữ lớn ở giữa và đáy
   spot    : một nhân vật bên thắng cận cảnh bên trái, khối chữ lớn bên phải, nền một màu đậm có tia sáng
+  curve   : nền kem cam, đường trình độ thật từ run.json lên đỉnh rồi rơi, nhân vật đội vương miện trên đỉnh (tập 8; dùng line1, line2, badge, peak_label)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
 Nếu thumb.json không có "style", tự chọn theo số tập (xoay vòng, không trùng tập trước).
@@ -142,6 +143,41 @@ elif style == "you":
     big(d, ' '.join(words[:half]), 920, 420, 66, (255, 255, 255), maxw=640)
     big(d, ' '.join(words[half:]), 920, 505, 66, (255, 255, 255), maxw=640)
     badge(d, cfg.get('badge', '1.000 NĂM'), 1180, 640, 72)
+
+elif style == "curve":
+    # nền kem cam sáng, đường trình độ thật (run.json) lên đỉnh rồi rơi về chỗ cũ, nhân vật đội vương miện trên đỉnh
+    run = json.load(open(os.path.join(EP, 'run.json')))
+    ys = [h['s'] for h in run['you']]
+    sky(c, (1.0, 0.86, 0.55), (1.0, 0.95, 0.82))
+    rays(c, 860, 230, (1, 1, 1), 20, 0.16)
+    gx0, gx1, gy0, gy1 = 470, 1240, 330, 650
+    top = max(ys) * 1.05
+    px = lambda d: gx0 + (gx1 - gx0) * d / len(ys)
+    py = lambda v: gy1 - (gy1 - gy0) * (v - 60) / (top - 60)
+    c.move_to(px(0), py(100))
+    for i, v in enumerate(ys): c.line_to(px(i + 1), py(v))
+    c.line_to(px(len(ys)), gy1 + 80); c.line_to(px(0), gy1 + 80); c.close_path()
+    c.set_source_rgba(0.95, 0.45, 0.25, 0.25); c.fill()
+    c.set_source_rgb(*rgb1(INK)); c.set_line_width(22); c.move_to(px(0), py(100))
+    for i, v in enumerate(ys): c.line_to(px(i + 1), py(v))
+    c.stroke()
+    c.set_source_rgb(0.92, 0.30, 0.30); c.set_line_width(12); c.move_to(px(0), py(100))
+    for i, v in enumerate(ys): c.line_to(px(i + 1), py(v))
+    c.stroke()
+    pk = ys.index(max(ys))
+    kx, ky = px(pk + 1), py(ys[pk])
+    person(c, kx, ky - 8, 95, random.Random(7), 'GZ', 'smile', None)
+    c.save(); c.translate(kx, ky - 8 - 214); c.scale(0.95, 0.95)
+    c.move_to(-40, 20); c.line_to(-46, -24); c.line_to(-20, 0); c.line_to(0, -34); c.line_to(20, 0); c.line_to(46, -24); c.line_to(40, 20); c.close_path()
+    fill_stroke(c, (1.0, 0.80, 0.15), 6); c.restore()
+    person(c, px(len(ys)) - 70, py(100) - 8, 95, random.Random(7), 'GZ', 'sad', None)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], 250, 150, 104, (255, 214, 64), maxw=470, stroke=11)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 250, 300, 70, (255, 255, 255), maxw=470)
+    big(d, ' '.join(words[half:]), 250, 385, 70, (255, 255, 255), maxw=470)
+    tag(img, cfg.get('peak_label', 'ĐỈNH'), int(kx) - 215, int(ky) - 150, 40, bg=(255, 255, 255), angle=-4)
+    badge(d, cfg.get('badge', 'NGÀY 365'), 150, 590, 82)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

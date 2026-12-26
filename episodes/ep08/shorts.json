@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "NGÀY 68: ĐỨNG NHẤT\nNGÀY 351: VỀ LẠI 100", "hook": 0, "hook_vis": 15, "lines": [[25, 26], [29, 29]],
+  "ask": "BẠN TRỤ ĐƯỢC KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "CÙNG BẮT ĐẦU\nGẦN 23 LẦN vs 1 LẦN", "hook": 1, "hook_vis": 2, "lines": [[32, 32], [21, 21]],
+  "ask": "BẠN GIỐNG AI HƠN?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "GIỎI HƠN 1%/NGÀY\n33/60 LẦN VỀ LẠI 100", "hook": 2, "hook_vis": 36, "lines": [[41, 42]],
+  "ask": "BẠN SẼ LUYỆN GÌ?\nBÌNH LUẬN NGAY"}
+]

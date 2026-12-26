@@ -1,0 +1,29 @@
+Nếu bắt đầu thử thách giỏi hơn 1% mỗi ngày từ ngày mai, bạn sẽ luyện kỹ năng gì, và bạn nghĩ mình trụ được bao lâu?
+
+Người ta nói mỗi ngày tiến bộ 1%, sau một năm bạn giỏi gấp 37,8 lần. Thí Nghiệm Hoang Đảo đưa câu nói đó vào máy tính, có thêm động lực, những ngày lười, ốm và bận. Kết quả: ngày 68 bạn đứng nhất thị trấn 1.000 người, ngày 206 bạn bỏ cuộc, và ngày 351 bạn quay về đúng 100 điểm. Còn Linh, người bắt đầu giống hệt bạn, cuối năm giỏi gấp gần 23 lần.
+
+Luật chơi: ngày tập +1%, ngày nghỉ −1% (không tụt dưới mức ban đầu). Ngày đầu 95% khả năng bạn tập; tập đủ 7 ngày liền và mỗi lần tiến bộ thêm 10% thì động lực tăng; nghỉ vì lười, nhất là nghỉ 2 ngày liền, thì động lực giảm; mỗi ngày 1/40 khả năng ốm/bận phải nghỉ 1–4 ngày; động lực dưới 20% là bỏ cuộc. Video kể một lần chạy và tổng kết 60 lần chạy.
+
+0:00 Mở đầu
+0:24 Luật chơi
+1:54 Những ngày đầu
+2:38 Đứng nhất thị trấn
+2:57 Linh vượt lên
+3:33 Ngày 171
+4:45 Bỏ cuộc rồi sụp đổ
+5:23 Còn Linh thì sao?
+5:55 Kết quả 60 lần chạy
+6:50 Vì sao không ai đạt 37,8 lần
+7:26 Luật không nghỉ 2 ngày liền
+7:59 Tóm lại
+
+Kết quả 60 lần chạy:
+• 45/60 lần bạn bỏ cuộc (trung vị ngày 130)
+• 39/60 lần từng đứng nhất thị trấn (trung vị ngày 80), nhưng chỉ 21/60 lần còn đứng nhất cuối năm
+• 33/60 lần sau một năm quay về đúng 100 điểm – trung vị: không giỏi hơn chút nào
+• 15 lần không bỏ cuộc: gấp 13,9 đến 27,4 lần; không lần nào đạt 37,8 lần
+• Thêm một luật "không bao giờ nghỉ 2 ngày liền": bỏ cuộc 45 → 18 lần, đứng nhất cuối năm 21 → 46 lần, trung vị gấp hơn 17 lần
+
+Lưu ý: đây là mô phỏng giả định trên máy tính với luật chơi đơn giản, không phải nghiên cứu khoa học thật. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.
+
+#sẽrasaonếu #phattrienbanthan #thinghiemhoangdao #mophong

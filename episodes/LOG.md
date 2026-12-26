@@ -44,3 +44,11 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Credit cả tối 25/12: 156 (tập 5) + 30 tra cứu đổi hướng + 15 phân tích đối thủ + 112 tập mẫu ep06 + 112 thí nghiệm 07 = 425.
 
 - 2026-12-26 12:32 (+07): Đã đăng "Sẽ Ra Sao Nếu Bạn Kể Một BÍ MẬT Cho Đúng 1 Người? 10 Ngày Sau, 102 Người Biết" (ep07-long, dự kiến 12:30) — https://www.youtube.com/watch?v=uAEQ9_PkAd8
+
+## Sự cố tập 5 (26/12, chủ kênh báo trực tiếp)
+- Cả 4 video tập 5 (lên lịch trên YouTube tối 25/12, vidIQ báo "completed") KHÔNG có trên kênh lúc 15:20: không công khai, không riêng tư, ID cũ (qKnRAGDXusA, e7YBED6mkNA, GaOecD19cB0, Rr-7NkWeX9Q) không đọc được – có vẻ đã bị xóa. Nguyên nhân chưa rõ.
+- Chủ kênh chọn "đăng lại theo khung giờ". Dựng lại từ repo (file mp4 cũ không còn; cần `pip install cairocffi`), tải lên lại, bản nháp mới:
+- 2026-12-26 15:35 (+07): Đã đăng lại video dài "Nông dân chưa từng đói, vậy mà dân văn phòng lại đông hơn…" — https://www.youtube.com/watch?v=gnDcwRIJDo4
+- 2026-12-26 15:36 (+07): Đã đăng lại Short "Năm 61: nông dân chưa từng đói, vậy mà dân văn phòng đông gấp rưỡi" — https://www.youtube.com/watch?v=ACfzkBdVkT4
+- Chờ tác vụ đăng đúng giờ: Short "Năm 22…" 17:30 hôm nay; Short "Năm 16…" 07:30 ngày 27/12 (trong pending.json).
+- Bài học: lần chạy tối phải giữ file mp4 (hoặc ghi uploadId) để đăng lại được; sau khi đăng nên kiểm tra video còn trên kênh bằng vidiq_user_videos.

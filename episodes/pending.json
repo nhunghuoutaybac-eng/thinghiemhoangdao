@@ -43,8 +43,46 @@
   "id": "ep05-short2-redo",
   "postId": "1aca271e-c55e-4a90-b537-3dd769491392",
   "publicationId": "e51275f8-8963-4da6-b244-7def74113fbb",
-  "planned": "2026-12-27T07:30:00+07:00",
+  "planned": "2026-12-27T12:30:00+07:00",
   "title": "Năm 16: làng văn phòng từ 152 người chỉ còn 96 #shorts #sinhton",
-  "status": "draft"
+  "status": "draft",
+  "note": "Dời từ 07:30 sang 12:30 (26/12 tối) để không trùng Short tập 8"
+ },
+ {
+  "id": "ep08-short3",
+  "postId": "6e478ddb-586b-48a5-a525-63b893f72ebe",
+  "publicationId": "d65b1cdf-662f-4a13-8fda-c78d6a1102a3",
+  "planned": "2026-12-27T07:30:00+07:00",
+  "title": "Giỏi hơn 1% mỗi ngày? 33/60 lần bạn về lại đúng vạch xuất phát #shorts #phattrienbanthan",
+  "status": "draft",
+  "uploadId": "eb4840d9-5c5f-4ac4-a5ef-961634259dd9"
+ },
+ {
+  "id": "ep08-long",
+  "postId": "73426c9b-5837-4180-8dfc-151eb7af4d4b",
+  "publicationId": "7f6e2c5f-238b-4eb6-b34c-e864e437c8f8",
+  "planned": "2026-12-27T09:30:00+07:00",
+  "title": "Sẽ Ra Sao Nếu Mỗi Ngày Bạn GIỎI HƠN 1%? Ngày 68 Đứng Nhất, Ngày 351 Về Lại Vạch Xuất Phát",
+  "status": "draft",
+  "uploadId": "103291fe-347f-4bef-9b6a-ce90bf5d6b70",
+  "thumbnailImageId": "4d9d07fe-ece8-46b9-a7b6-8545200b7603"
+ },
+ {
+  "id": "ep08-short1",
+  "postId": "937b8950-9874-436d-9c98-c22eade33583",
+  "publicationId": "c3e817dd-ec65-48be-92b5-955f66495d97",
+  "planned": "2026-12-27T11:30:00+07:00",
+  "title": "Ngày 68 đứng nhất thị trấn 1.000 người, ngày 351 về lại vạch xuất phát #shorts #mophong",
+  "status": "draft",
+  "uploadId": "ef8c3d0a-0883-4074-93f9-c05c4b5658d8"
+ },
+ {
+  "id": "ep08-short2",
+  "postId": "d63e3e6c-fd62-44bf-afaf-31dcbf677c0f",
+  "publicationId": "cd8c2ffc-3ddf-476e-91ed-7e12a414dbda",
+  "planned": "2026-12-27T17:30:00+07:00",
+  "title": "Cùng giỏi hơn 1% mỗi ngày: 1 năm sau, người gấp gần 23 lần, người về lại 100 điểm #shorts",
+  "status": "draft",
+  "uploadId": "569abc94-ca25-4f16-a0d7-d783cd164037"
  }
 ]

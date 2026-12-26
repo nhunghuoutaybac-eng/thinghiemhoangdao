@@ -21,11 +21,13 @@ phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng
   Video nào không qua kiểm tra mà không sửa được thì giữ ở dạng nháp và nói rõ ở câu đầu tin báo.
 
 ## Định dạng mới từ 26/12: "Sẽ ra sao nếu bạn…" (chủ kênh chốt 25/12)
+- Mỗi tập định dạng mới vẫn phải có 3 Short theo lịch (tập 7 không có Short: video dài 0 lượt sau 7,5 giờ).
 - Bỏ khung "thả 100 A và 100 B lên đảo"; chủ đề RỘNG, đời thường, ngôi thứ hai "bạn": bản thân/thói quen, may mắn/xác suất,
   lan truyền/mạng lưới, tiền và lựa chọn (chỉ minh họa, không khuyên đầu tư), giả tưởng có số liệu. Tên kênh giữ nguyên:
   "Thí Nghiệm" là thương hiệu, "Hoang Đảo" là phòng thí nghiệm ("Hôm nay, hòn đảo của chúng ta là một ngôi trường…").
 - Mỗi tập = một mô hình mô phỏng đơn giản, luật chơi nói rõ trong video, 1 lần chạy chính + 60 lần chạy + vài biến thể (đổi 1 tham số).
   Mẫu: `episodes/ep07` (rumor.py: kể bí mật cho 1 người; script.py; shots.py có `school()`, `bubble()`, `CAL_LABEL = "NGÀY"`).
+  Tập 8 `episodes/ep08` (habit.py: thói quen + động lực, có đủ 3 Short, hooks.json; shots.py có `graph()` biểu đồ theo ngày, `town()` lưới xếp hạng 1.000 người, `meter()` đồng hồ động lực, `strip()` dải ngày tập/nghỉ).
   Tập mẫu khác (chưa đăng): `episodes/ep06` (100 người cuối cùng, theo dõi dòng máu của "bạn").
 - Tiêu đề kiểu: "Sẽ Ra Sao Nếu Bạn Kể Một BÍ MẬT Cho Đúng 1 Người?" + cú lật có số; viết hoa 1–3 từ khóa. Phân tích: `episodes/pivot-analysis-2026-12-25.md`.
 - Ý tưởng tiếp theo: mỗi ngày giỏi hơn 1%; giúp đỡ mọi người có thiệt không; may mắn hơn 1%; sống lại một ngày 1.000 lần;
@@ -121,7 +123,7 @@ Short 4 3 lượt; 0 bình luận.
   kiểu nhân vật `GZ`/`8X`, huy hiệu) rồi chạy `cd render && EP_DIR=../episodes/epNN python3 thumbnail.py`.
   Xem lại ảnh: chữ không bị cắt, nhãn không bị huy hiệu che. Chữ thumbnail khác tiêu đề, bổ sung cho tiêu đề.
 - **Thumbnail phải đổi phong cách mỗi tập** (chủ kênh yêu cầu 23/12, tránh bị coi là nội dung lặp lại): đặt `"style"` trong thumb.json,
-  KHÁC tập liền trước (xem `style` trong thumb.json tập trước; tập 1–2 = `classic`, tập 3 = `chart`, tập 4 = `duel`, tập 5 = `spot`; tập 6 phải thêm bố cục MỚI vào thumbnail.py (ví dụ `map` bản đồ đảo hoặc `disaster`), không quay lại bố cục cũ ngay). Các bố cục có sẵn trong
+  KHÁC tập liền trước (xem `style` trong thumb.json tập trước; tập 1–2 = `classic`, tập 3 = `chart`, tập 4 = `duel`, tập 5 = `spot`, tập 6–7 = `you`, tập 8 = `curve` (đường trình độ thật lên đỉnh rồi rơi, nền kem cam); tập 6 phải thêm bố cục MỚI vào thumbnail.py (ví dụ `map` bản đồ đảo hoặc `disaster`), không quay lại bố cục cũ ngay). Các bố cục có sẵn trong
   `render/thumbnail.py`: `classic` (hoàng hôn, hai đám đông), `chart` (hai cột số liệu, cần `left_value`/`right_value`),
   `duel` (nền chéo hai màu, hai nhân vật cận cảnh), `spot` (một nhân vật bên thắng + khối chữ). `winner`: "left"/"right".
   Đổi cả màu nền, vị trí chữ và chữ chính giữa các tập; khi đã dùng hết 4 bố cục, thêm bố cục mới vào thumbnail.py

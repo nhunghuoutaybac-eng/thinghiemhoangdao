@@ -43,3 +43,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Tập 5 (4 video ngày 26/12) đã được lên lịch trên YouTube từ trước khi có quy định mới, giữ nguyên.
 - Credit cả tối 25/12: 156 (tập 5) + 30 tra cứu đổi hướng + 15 phân tích đối thủ + 112 tập mẫu ep06 + 112 thí nghiệm 07 = 425.
 
+- 2026-12-26 12:32 (+07): Đã đăng "Sẽ Ra Sao Nếu Bạn Kể Một BÍ MẬT Cho Đúng 1 Người? 10 Ngày Sau, 102 Người Biết" (ep07-long, dự kiến 12:30) — https://www.youtube.com/watch?v=uAEQ9_PkAd8

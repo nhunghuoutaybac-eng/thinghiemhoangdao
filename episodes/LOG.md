@@ -68,3 +68,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 2026-12-27T09:32:17+07:00 — Sẽ Ra Sao Nếu Mỗi Ngày Bạn GIỎI HƠN 1%? Ngày 68 Đứng Nhất, Ngày 351 Về Lại Vạch Xuất Phát — https://www.youtube.com/watch?v=WHsdyijrlkc
 - 2026-12-27T11:32:20+07:00 — Ngày 68 đứng nhất thị trấn 1.000 người, ngày 351 về lại vạch xuất phát #shorts #mophong — https://www.youtube.com/watch?v=Ldw-thc2kIg
 - 2026-12-27T12:32:12+07:00 — Năm 16: làng văn phòng từ 152 người chỉ còn 96 #shorts #sinhton — https://www.youtube.com/watch?v=-WkAO2xDTH0
+- 2026-12-27T17:32:21+07:00 — Cùng giỏi hơn 1% mỗi ngày: 1 năm sau, người gấp gần 23 lần, người về lại 100 điểm #shorts — https://www.youtube.com/watch?v=XhK8v_OADqY

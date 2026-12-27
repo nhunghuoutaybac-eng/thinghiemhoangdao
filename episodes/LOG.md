@@ -65,3 +65,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Short tập 5 "Năm 16…" (ep05-short2-redo) dời từ 07:30 sang 12:30 ngày 27/12 để không đăng 2 Short cùng phút.
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 151.
 - 2026-12-27T07:32:24+07:00 — Giỏi hơn 1% mỗi ngày? 33/60 lần bạn về lại đúng vạch xuất phát #shorts #phattrienbanthan — https://www.youtube.com/watch?v=sZ8y8rlsJM8
+- 2026-12-27T09:32:17+07:00 — Sẽ Ra Sao Nếu Mỗi Ngày Bạn GIỎI HƠN 1%? Ngày 68 Đứng Nhất, Ngày 351 Về Lại Vạch Xuất Phát — https://www.youtube.com/watch?v=WHsdyijrlkc

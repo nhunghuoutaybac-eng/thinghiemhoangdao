@@ -64,3 +64,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 4 bản nháp vidIQ (public, không publishAt, category 27, containsSyntheticMedia true, đều ready) trong pending.json: 07:30 Short 3 (33/60 lần về lại vạch xuất phát), 09:30 video dài (8:53, thumbnail curve), 11:30 Short 1 mạnh nhất (ngày 68 đứng nhất → ngày 351 về lại), 17:30 Short 2 (gần 23 lần vs 1 lần). Có ghi uploadId để đăng lại được nếu video mất.
 - Short tập 5 "Năm 16…" (ep05-short2-redo) dời từ 07:30 sang 12:30 ngày 27/12 để không đăng 2 Short cùng phút.
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 151.
+- 2026-12-27T07:32:24+07:00 — Giỏi hơn 1% mỗi ngày? 33/60 lần bạn về lại đúng vạch xuất phát #shorts #phattrienbanthan — https://www.youtube.com/watch?v=sZ8y8rlsJM8

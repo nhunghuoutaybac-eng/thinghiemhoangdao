@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "TỐT VỚI TẤT CẢ\nHẠNG 99 → HẠNG 4", "hook": 0, "hook_vis": 22, "lines": [[30, 30], [35, 35]],
+  "ask": "BẠN LÀM ĐƯỢC KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "NGÀY 90: GIÀU NHẤT\nCUỐI NĂM: HẠNG 64", "hook": 1, "hook_vis": 21, "lines": [[24, 24], [26, 26]],
+  "ask": "BẠN TIN KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "SỐNG ÍCH KỶ?\n59/60 LẦN NỬA DƯỚI", "hook": 2, "hook_vis": 43, "lines": [[41, 42]],
+  "ask": "BẠN CHỌN KIỂU NÀO?\nBÌNH LUẬN NGAY"}
+]

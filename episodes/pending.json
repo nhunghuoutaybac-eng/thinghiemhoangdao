@@ -94,5 +94,42 @@
   "uploadId": "569abc94-ca25-4f16-a0d7-d783cd164037",
   "publishedAt": "2026-12-27T17:32:21+07:00",
   "url": "https://www.youtube.com/watch?v=XhK8v_OADqY"
+ },
+ {
+  "id": "ep09-short3",
+  "postId": "f55e06cc-4243-4860-82a8-72a91dd72b10",
+  "publicationId": "6da1cdd7-5ec2-4209-bf35-84a0a237ba55",
+  "planned": "2026-12-28T07:30:00+07:00",
+  "title": "Sống ích kỷ: tháng đầu hạng 14, cuối năm 59/60 lần rơi xuống nửa dưới #shorts",
+  "status": "draft",
+  "uploadId": "9e081b34-2b55-4a17-84af-f47819402bd4"
+ },
+ {
+  "id": "ep09-long",
+  "postId": "9c794cf1-2d0b-4e24-b65d-c67b265436e3",
+  "publicationId": "30c55c2e-825f-490b-bd31-af1ccc7d0ec6",
+  "planned": "2026-12-28T09:30:00+07:00",
+  "title": "Sẽ Ra Sao Nếu Bạn TỐT VỚI TẤT CẢ Mọi Người? Ngày 123 Gần Nghèo Nhất, Cuối Năm Hạng 4",
+  "status": "draft",
+  "uploadId": "5d72c6cb-7ec4-4099-bb99-31cb4bacb8bb",
+  "thumbnailImageId": "5b0734ac-f033-48be-add9-e0d8128317e5"
+ },
+ {
+  "id": "ep09-short1",
+  "postId": "c12c14e1-9613-45a2-aad3-9f881a7d78a5",
+  "publicationId": "d5433433-6158-448a-8400-f09acca4c37f",
+  "planned": "2026-12-28T11:30:00+07:00",
+  "title": "Tốt với tất cả mọi người: ngày 123 hạng 99/101, cuối năm hạng 4 #shorts #mophong",
+  "status": "draft",
+  "uploadId": "a6267a1a-766e-46e1-b48f-47d1446ba588"
+ },
+ {
+  "id": "ep09-short2",
+  "postId": "e8652969-890e-4c19-bd9f-a47c1dff3e6e",
+  "publicationId": "60c8b83e-58db-4662-947d-8fbd1ab6f15e",
+  "planned": "2026-12-28T17:30:00+07:00",
+  "title": "Ngày 90 người ích kỷ giàu nhất thị trấn, cuối năm tụt xuống hạng 64 #shorts",
+  "status": "draft",
+  "uploadId": "f5a7c194-ca7d-4ec1-aece-d0a1377a2c04"
  }
 ]

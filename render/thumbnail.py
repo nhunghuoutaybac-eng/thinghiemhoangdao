@@ -9,6 +9,7 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
   duel    : nền chia chéo hai màu, hai nhân vật cận cảnh rất to, số/chữ lớn ở giữa và đáy
   spot    : một nhân vật bên thắng cận cảnh bên trái, khối chữ lớn bên phải, nền một màu đậm có tia sáng
   curve   : nền kem cam, đường trình độ thật từ run.json lên đỉnh rồi rơi, nhân vật đội vương miện trên đỉnh (tập 8; dùng line1, line2, badge, peak_label)
+  split   : trước/sau – nửa trái xám xanh nhân vật buồn + số lớn (left_big), nửa phải xanh lá bục vàng + vương miện (right_big), dải chữ đáy line2 (tập 9)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
 Nếu thumb.json không có "style", tự chọn theo số tập (xoay vòng, không trùng tập trước).
@@ -178,6 +179,29 @@ elif style == "curve":
     big(d, ' '.join(words[half:]), 250, 385, 70, (255, 255, 255), maxw=470)
     tag(img, cfg.get('peak_label', 'ĐỈNH'), int(kx) - 215, int(ky) - 150, 40, bg=(255, 255, 255), angle=-4)
     badge(d, cfg.get('badge', 'NGÀY 365'), 150, 590, 82)
+
+elif style == "split":
+    # trước/sau: nửa trái xám xanh (lúc tệ nhất, nhân vật buồn ở đáy), nửa phải xanh lá (cuối năm, nhân vật trên bục + vương miện)
+    c.set_source_rgb(0.36, 0.42, 0.55); c.paint()
+    c.move_to(700, 0); c.line_to(W, 0); c.line_to(W, H); c.line_to(580, H); c.close_path()
+    c.set_source_rgb(0.30, 0.72, 0.42); c.fill()
+    rays(c, 980, 330, (1, 1, 0.7), 20, 0.16)
+    c.set_source_rgb(*rgb1(INK)); c.set_line_width(14); c.move_to(700, 0); c.line_to(580, H); c.stroke()
+    rr(c, 840, 470, 280, 160, 18); fill_stroke(c, (1.0, 0.80, 0.15), 8)
+    person(c, 330, 640, 100, random.Random(7), 'GZ', 'sad', None)
+    person(c, 980, 478, 150, random.Random(7), 'GZ', 'smile', None)
+    c.save(); c.translate(980, 478 - 335); c.scale(1.3, 1.3)
+    c.move_to(-40, 20); c.line_to(-46, -24); c.line_to(-20, 0); c.line_to(0, -34); c.line_to(20, 0); c.line_to(46, -24); c.line_to(40, 20); c.close_path()
+    fill_stroke(c, (1.0, 0.80, 0.15), 6); c.restore()
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg.get('left_big', '#99'), 320, 215, 150, (255, 255, 255), maxw=480, stroke=11)
+    big(d, cfg.get('right_big', '#4'), 980, 555, 120, (255, 255, 255), maxw=260, stroke=9)
+    tag(img, cfg.get('left', 'TRƯỚC'), 300, 90, 50, bg=(255, 255, 255), angle=-4)
+    tag(img, cfg.get('right', 'SAU'), 1000, 70, 50, bg=(255, 214, 64), angle=4)
+    big(d, cfg['line1'], 320, 345, 82, (255, 214, 64), maxw=560, stroke=9)
+    d.rectangle([0, 640, W, H], fill=INK)
+    d.text((W / 2, 680), cfg['line2'], font=font(52, "Black"), fill=(255, 255, 255), anchor="mm")
+    badge(d, cfg.get('badge', '1 NĂM'), 1185, 300, 70)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

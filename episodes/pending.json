@@ -112,9 +112,11 @@
   "publicationId": "30c55c2e-825f-490b-bd31-af1ccc7d0ec6",
   "planned": "2026-12-28T09:30:00+07:00",
   "title": "Sẽ Ra Sao Nếu Bạn TỐT VỚI TẤT CẢ Mọi Người? Ngày 123 Gần Nghèo Nhất, Cuối Năm Hạng 4",
-  "status": "draft",
+  "status": "published",
   "uploadId": "5d72c6cb-7ec4-4099-bb99-31cb4bacb8bb",
-  "thumbnailImageId": "5b0734ac-f033-48be-add9-e0d8128317e5"
+  "thumbnailImageId": "5b0734ac-f033-48be-add9-e0d8128317e5",
+  "publishedAt": "2026-12-28T09:32:15+07:00",
+  "url": "https://www.youtube.com/watch?v=YMdlJ5Lfx_4"
  },
  {
   "id": "ep09-short1",

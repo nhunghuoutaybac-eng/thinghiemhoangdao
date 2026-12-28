@@ -85,3 +85,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 151 (số dư sau: ~3.563).
 - 2026-12-28 07:32 (+07) — Sống ích kỷ: tháng đầu hạng 14, cuối năm 59/60 lần rơi xuống nửa dưới #shorts — https://www.youtube.com/watch?v=3FTU3ilROvk
 - 2026-12-28 09:32 (+07) — Sẽ Ra Sao Nếu Bạn TỐT VỚI TẤT CẢ Mọi Người? Ngày 123 Gần Nghèo Nhất, Cuối Năm Hạng 4 — https://www.youtube.com/watch?v=YMdlJ5Lfx_4
+- 2026-12-28 11:32 (+07) — Tốt với tất cả mọi người: ngày 123 hạng 99/101, cuối năm hạng 4 #shorts #mophong — https://www.youtube.com/watch?v=LNO0Jxv0pYw

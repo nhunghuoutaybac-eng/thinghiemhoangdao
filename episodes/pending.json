@@ -139,5 +139,42 @@
   "uploadId": "f5a7c194-ca7d-4ec1-aece-d0a1377a2c04",
   "publishedAt": "2026-12-28T17:32:19+07:00",
   "url": "https://www.youtube.com/watch?v=Tck_KHpcu6E"
+ },
+ {
+  "id": "ep10-short3",
+  "postId": "3e1f80cb-5087-4d31-8ec6-18082d55b5f2",
+  "publicationId": "96a7e1b3-56a8-45ac-aea4-e4b11c4f4cd4",
+  "planned": "2026-12-29T07:30:00+07:00",
+  "title": "May mắn hơn mọi người 1%? 35/60 lần cuối năm bạn nghèo hơn lúc đầu #shorts",
+  "status": "draft",
+  "uploadId": "3f4ea0e0-4892-402e-87cc-1863aa1338c5"
+ },
+ {
+  "id": "ep10-long",
+  "postId": "a06c3503-1254-431f-8d3f-e15317528183",
+  "publicationId": "70e80c69-bed8-4e51-aec7-159ee11dd1f1",
+  "planned": "2026-12-29T09:30:00+07:00",
+  "title": "Sẽ Ra Sao Nếu Bạn MAY MẮN Hơn Mọi Người 1%? Thắng Nhiều Hơn Thua, 100 Đồng Còn 26",
+  "status": "draft",
+  "uploadId": "f06d216e-5733-48f2-a4a1-9eacfa7bf431",
+  "thumbnailImageId": "9ff7ac0e-ed75-4574-b4be-ff0b3f5d7d1c"
+ },
+ {
+  "id": "ep10-short1",
+  "postId": "ec2eb25d-e094-4740-b181-90ca51951df6",
+  "publicationId": "0346246b-7afa-4fef-ae7f-4eadacb3e735",
+  "planned": "2026-12-29T11:30:00+07:00",
+  "title": "May mắn hơn 1%: ngày 163 gấp đôi tiền, cuối năm 100 đồng còn 26 #shorts #mophong",
+  "status": "draft",
+  "uploadId": "d9026f51-3dd2-4b29-b281-266908aa318d"
+ },
+ {
+  "id": "ep10-short2",
+  "postId": "5a1fcb11-981d-49a2-a12e-78bc624716e8",
+  "publicationId": "9ad52ee5-2581-4618-9014-20588be6eb4a",
+  "planned": "2026-12-29T17:30:00+07:00",
+  "title": "Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi #shorts",
+  "status": "draft",
+  "uploadId": "11173f4f-60fe-43de-8fa8-1074706485c6"
  }
 ]

@@ -9,6 +9,7 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
   duel    : nền chia chéo hai màu, hai nhân vật cận cảnh rất to, số/chữ lớn ở giữa và đáy
   spot    : một nhân vật bên thắng cận cảnh bên trái, khối chữ lớn bên phải, nền một màu đậm có tia sáng
   curve   : nền kem cam, đường trình độ thật từ run.json lên đỉnh rồi rơi, nhân vật đội vương miện trên đỉnh (tập 8; dùng line1, line2, badge, peak_label)
+  coin    : nền tím có tia sáng, đồng xu vàng khổng lồ ghi % (coin), nhân vật buồn bên vài đồng xu, chữ lớn bên phải (tập 10; line1, line2, badge, tag)
   split   : trước/sau – nửa trái xám xanh nhân vật buồn + số lớn (left_big), nửa phải xanh lá bục vàng + vương miện (right_big), dải chữ đáy line2 (tập 9)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
@@ -202,6 +203,26 @@ elif style == "split":
     d.rectangle([0, 640, W, H], fill=INK)
     d.text((W / 2, 680), cfg['line2'], font=font(52, "Black"), fill=(255, 255, 255), anchor="mm")
     badge(d, cfg.get('badge', '1 NĂM'), 1185, 300, 70)
+
+elif style == "coin":
+    # nền tím đậm có tia sáng, đồng xu vàng khổng lồ ghi % bên trái, nhân vật buồn ngồi cạnh vài đồng xu lẻ, chữ lớn bên phải (tập 10)
+    c.set_source_rgb(0.24, 0.14, 0.38); c.paint()
+    rays(c, 330, 330, (1, 0.85, 0.4), 22, 0.14)
+    for k, (x, y, r) in enumerate(((120, 600, 34), (560, 640, 26), (90, 150, 22), (610, 90, 18))):
+        c.arc(x, y, r, 0, 2 * math.pi); fill_stroke(c, (1.0, 0.80, 0.15), 5)
+    c.arc(330, 320, 230, 0, 2 * math.pi); fill_stroke(c, (1.0, 0.80, 0.15), 12)
+    c.arc(330, 320, 180, 0, 2 * math.pi); c.set_source_rgba(0.55, 0.35, 0.05, 0.55); c.set_line_width(8); c.stroke()
+    person(c, 560, 712, 120, random.Random(7), 'GZ', 'sad', None)
+    for k in range(3):
+        c.arc(470 + k * 26, 690 - k * 4, 16, 0, 2 * math.pi); fill_stroke(c, (1.0, 0.80, 0.15), 4)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    d.text((330, 320), cfg.get('coin', '51%'), font=font(150, "Black"), fill=(120, 70, 10), anchor="mm")
+    big(d, cfg['line1'], 960, 230, 150, (255, 214, 64), maxw=560, stroke=11)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 960, 400, 74, (255, 255, 255), maxw=560)
+    big(d, ' '.join(words[half:]), 960, 490, 74, (255, 255, 255), maxw=560)
+    tag(img, cfg.get('tag', 'BẠN'), 900, 75, 40, bg=(255, 255, 255), angle=-3)
+    badge(d, cfg.get('badge', '1 NĂM'), 1170, 620, 72)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

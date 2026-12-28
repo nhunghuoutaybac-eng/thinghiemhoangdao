@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "MAY MẮN HƠN 1%\n203 ĐỒNG → 26 ĐỒNG", "hook": 0, "hook_vis": 18, "lines": [[20, 20], [23, 23]],
+  "ask": "BẠN CÓ TIN KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "AI CŨNG 100 ĐỒNG\n73/101 NGHÈO ĐI", "hook": 1, "hook_vis": 34, "lines": [[25, 26], [29, 29]],
+  "ask": "CÔNG BẰNG KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "MAY MẮN HƠN 1%?\n35/60 LẦN NGHÈO ĐI", "hook": 2, "hook_vis": 37, "lines": [[38, 39], [42, 42]],
+  "ask": "MAY MẮN HAY NỖ LỰC?\nBÌNH LUẬN NGAY"}
+]

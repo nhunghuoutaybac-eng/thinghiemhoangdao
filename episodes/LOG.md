@@ -87,3 +87,18 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 2026-12-28 09:32 (+07) — Sẽ Ra Sao Nếu Bạn TỐT VỚI TẤT CẢ Mọi Người? Ngày 123 Gần Nghèo Nhất, Cuối Năm Hạng 4 — https://www.youtube.com/watch?v=YMdlJ5Lfx_4
 - 2026-12-28 11:32 (+07) — Tốt với tất cả mọi người: ngày 123 hạng 99/101, cuối năm hạng 4 #shorts #mophong — https://www.youtube.com/watch?v=LNO0Jxv0pYw
 - 2026-12-28 17:32 (+07) — Ngày 90 người ích kỷ giàu nhất thị trấn, cuối năm tụt xuống hạng 64 #shorts — https://www.youtube.com/watch?v=Tck_KHpcu6E
+
+## Bài học ngày 28/12 (vidiq_user_videos lúc ~19:55, lượt xem theo giờ đăng)
+- Tốt nhất: Short 07:32 tập 9 "Sống ích kỷ: tháng đầu hạng 14, cuối năm 59/60 lần…" 1.242 lượt / 1 bình luận sau ~12,4 giờ; Short 17:32 "Ngày 90 người ích kỷ giàu nhất…" 707 lượt chỉ sau ~2,4 giờ (nhịp nhanh nhất); Short 11:32 tập 8 lên 1.901 lượt sau ~32 giờ.
+- Kém nhất: video dài 09:32 tập 9 (8:43, thumbnail split) 1 lượt sau ~10,4 giờ; video dài tập 8 tổng 8 lượt; Short 11:32 tập 9 841 lượt sau ~8,4 giờ (thấp hơn Short 11:32 tập 8 ở cùng tuổi).
+- Điều chỉnh tập 10: chủ đề có từ khóa VN rất lớn ("làm giàu" 870K, "người giàu càng giàu"); tiêu đề dài chứa con số đối lập ngắn ("100 Đồng Còn 26"); Short mạnh nhất (11:30) mở bằng "ngày 163 gấp đôi → cuối năm còn 26 đồng", ask không tên nhân vật.
+
+## Ghi chú 28/12 (tối, tập 10 – tự động)
+- Thí nghiệm 10 "Sẽ ra sao nếu bạn MAY MẮN hơn mọi người 1%?" (luck.py: trò tung xu công bằng kiểu yard-sale, 101 người, cược 10% số xu người nghèo hơn, bạn thắng 51%; seed 41). Yếu tố mới: may mắn/xác suất, dồn tiền về nhóm nhỏ. Kết quả chính: ngày 163 bạn 203 đồng (hạng 16) → cuối năm 26 đồng, hạng 62, thắng 183/thua 180; 73/101 người nghèo đi. 60 lần: 35/60 bạn nghèo hơn lúc đầu, 15/60 thắng nhiều hơn thua mà vẫn nghèo, trung vị hạng ~41; 55% → hạng 7; 60% → 39/60 giàu nhất; 10 năm → top 10 giữ >92%.
+- Thumbnail style mới `coin` (nền tím, đồng xu vàng "51%", "100 → 26"); đã thêm vào render/thumbnail.py.
+- 4 bản nháp vidIQ (public, không publishAt, category 27, containsSyntheticMedia true, đều ready true), có uploadId trong pending.json:
+  07:30 Short 3 "May mắn hơn mọi người 1%? 35/60 lần cuối năm bạn nghèo hơn lúc đầu" (34,0 giây);
+  09:30 video dài "Sẽ Ra Sao Nếu Bạn MAY MẮN Hơn Mọi Người 1%? Thắng Nhiều Hơn Thua, 100 Đồng Còn 26" (9:00, thumbnail coin);
+  11:30 Short 1 mạnh nhất "May mắn hơn 1%: ngày 163 gấp đôi tiền, cuối năm 100 đồng còn 26" (36,7 giây);
+  17:30 Short 2 "Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi" (42,2 giây).
+- Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 15 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 146 (số dư sau: ~3.539).

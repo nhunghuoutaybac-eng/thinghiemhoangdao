@@ -1,0 +1,28 @@
+Bạn nghĩ thành công đến từ may mắn hay từ nỗ lực? Nếu được may mắn hơn mọi người 1%, bạn có giàu nhất không?
+
+Thí Nghiệm Hoang Đảo đưa câu hỏi đó vào máy tính: một thị trấn 101 người, ai cũng bắt đầu với 100 đồng xu và chơi tung đồng xu hoàn toàn công bằng, riêng bạn thắng 51%. Kết quả: ngày 163 bạn có 203 đồng, gấp đôi lúc đầu. Nhưng cuối năm bạn thắng 183 ván, thua 180 ván, mà 100 đồng chỉ còn 26 đồng. Và 73/101 người nghèo hơn lúc bắt đầu.
+
+Luật chơi: mỗi ngày mọi người được ghép đôi ngẫu nhiên và tung 1 đồng xu; tiền cược = 10% số xu của người nghèo hơn trong cặp; ai thắng lấy tiền cược. Mọi người thắng 50%, bạn thắng 51%. Tổng số xu không đổi (10.100 đồng). Video kể một lần chạy và tổng kết 60 lần chạy.
+
+0:00 Mở đầu
+0:29 Luật chơi
+1:44 Tháng đầu: bạn thua nhiều hơn thắng
+2:40 Bạn leo lên: ngày 163 gấp đôi
+3:24 Sụp đổ
+4:09 Vì sao thắng nhiều hơn thua vẫn nghèo đi
+5:18 Cuối năm: ai giàu nhất?
+6:29 Kết quả 60 lần chạy
+7:17 Nếu may mắn 50% / 55% / 60% / 10 năm
+8:04 Tóm lại
+
+Kết quả 60 lần chạy (bạn thắng 51%):
+• 35/60 lần cuối năm bạn còn ít hơn 100 đồng ban đầu; trung vị khoảng 65 đồng
+• 15/60 lần bạn thắng nhiều ván hơn thua mà vẫn nghèo hơn lúc đầu
+• Chỉ 2/60 lần bạn giàu nhất thị trấn, 9/60 lần lọt top 10; trung vị khoảng hạng 41/101
+• Trung vị 69/101 người nghèo đi; 10 người giàu nhất giữ 43% số xu, 50 người nghèo nhất giữ chưa tới 7%
+• Nếu bạn chỉ thắng 50%: trung vị hạng 57, 46/60 lần nghèo đi. Thắng 55%: trung vị hạng 7, 4/60 lần nghèo đi. Thắng 60%: 39/60 lần giàu nhất
+• Chơi 10 năm (51%): trung vị bạn còn khoảng 16 đồng; 10 người giàu nhất giữ hơn 92% số xu; 78/101 người còn chưa tới 10 đồng
+
+Lưu ý: đây là mô phỏng giả định trên máy tính với luật chơi đơn giản, không phải nghiên cứu khoa học thật và không phải lời khuyên tài chính hay đầu tư. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.
+
+#sẽrasaonếu #mayman #thinghiemhoangdao #mophong

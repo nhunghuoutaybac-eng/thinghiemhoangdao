@@ -83,3 +83,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   11:30 Short 1 mạnh nhất "Tốt với tất cả mọi người: ngày 123 hạng 99/101, cuối năm hạng 4" (35,6 giây);
   17:30 Short 2 "Ngày 90 người ích kỷ giàu nhất thị trấn, cuối năm tụt xuống hạng 64" (33,0 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 151 (số dư sau: ~3.563).
+- 2026-12-28 07:32 (+07) — Sống ích kỷ: tháng đầu hạng 14, cuối năm 59/60 lần rơi xuống nửa dưới #shorts — https://www.youtube.com/watch?v=3FTU3ilROvk

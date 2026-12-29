@@ -105,3 +105,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 2026-12-29T07:32:18+07:00 — ep10-short3 — May mắn hơn mọi người 1%? 35/60 lần cuối năm bạn nghèo hơn lúc đầu #shorts — https://www.youtube.com/watch?v=Gcw8f1hVbPM
 - 2026-12-29T09:32:30+07:00 — ep10-long — Sẽ Ra Sao Nếu Bạn MAY MẮN Hơn Mọi Người 1%? Thắng Nhiều Hơn Thua, 100 Đồng Còn 26 — https://www.youtube.com/watch?v=msbg-WDuwE8
 - 2026-12-29T11:32:27+07:00 — ep10-short1 — May mắn hơn 1%: ngày 163 gấp đôi tiền, cuối năm 100 đồng còn 26 #shorts #mophong — https://www.youtube.com/watch?v=UisGLsX2GH4
+- 2026-12-29T17:32:09+07:00 — ep10-short2 — Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi #shorts — https://www.youtube.com/watch?v=GtK7D0i1NBE

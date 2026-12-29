@@ -102,3 +102,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   11:30 Short 1 mạnh nhất "May mắn hơn 1%: ngày 163 gấp đôi tiền, cuối năm 100 đồng còn 26" (36,7 giây);
   17:30 Short 2 "Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi" (42,2 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 15 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 146 (số dư sau: ~3.539).
+- 2026-12-29T07:32:18+07:00 — ep10-short3 — May mắn hơn mọi người 1%? 35/60 lần cuối năm bạn nghèo hơn lúc đầu #shorts — https://www.youtube.com/watch?v=Gcw8f1hVbPM

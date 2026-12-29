@@ -103,3 +103,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   17:30 Short 2 "Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi" (42,2 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 15 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 146 (số dư sau: ~3.539).
 - 2026-12-29T07:32:18+07:00 — ep10-short3 — May mắn hơn mọi người 1%? 35/60 lần cuối năm bạn nghèo hơn lúc đầu #shorts — https://www.youtube.com/watch?v=Gcw8f1hVbPM
+- 2026-12-29T09:32:30+07:00 — ep10-long — Sẽ Ra Sao Nếu Bạn MAY MẮN Hơn Mọi Người 1%? Thắng Nhiều Hơn Thua, 100 Đồng Còn 26 — https://www.youtube.com/watch?v=msbg-WDuwE8

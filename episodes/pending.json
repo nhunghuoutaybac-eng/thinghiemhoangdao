@@ -157,9 +157,11 @@
   "publicationId": "70e80c69-bed8-4e51-aec7-159ee11dd1f1",
   "planned": "2026-12-29T09:30:00+07:00",
   "title": "Sẽ Ra Sao Nếu Bạn MAY MẮN Hơn Mọi Người 1%? Thắng Nhiều Hơn Thua, 100 Đồng Còn 26",
-  "status": "draft",
+  "status": "published",
   "uploadId": "f06d216e-5733-48f2-a4a1-9eacfa7bf431",
-  "thumbnailImageId": "9ff7ac0e-ed75-4574-b4be-ff0b3f5d7d1c"
+  "thumbnailImageId": "9ff7ac0e-ed75-4574-b4be-ff0b3f5d7d1c",
+  "publishedAt": "2026-12-29T09:32:30+07:00",
+  "url": "https://www.youtube.com/watch?v=msbg-WDuwE8"
  },
  {
   "id": "ep10-short1",

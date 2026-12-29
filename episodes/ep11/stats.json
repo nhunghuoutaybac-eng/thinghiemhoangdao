@@ -1,0 +1,104 @@
+{
+ "pop_base": 83.0,
+ "pop_you": 113.0,
+ "more": 59,
+ "less": 1,
+ "hunger_base": 22.0,
+ "hunger_you": 2.5,
+ "hunger_base_total": 1461,
+ "hunger_you_total": 230,
+ "child_base": 22.0,
+ "child_you": 16.5,
+ "base_below100": 55,
+ "you_below100": 9,
+ "nuoc50_year": 6.0,
+ "nuoc_y2": 0.0305,
+ "mt_y2": 0.3225,
+ "mayin_fail_med": 1.5,
+ "mayin_fail_ge5": 10,
+ "hoanh_pop": 106.5,
+ "hoanh_hunger": 7.0,
+ "xenke_pop": 108.5,
+ "xenke_hunger": 3.0,
+ "abl": {
+  "None": {
+   "pop": 113.0,
+   "hunger": 2.5,
+   "child": 16.5,
+   "mt3": 0.4115,
+   "nuoc5": 0.413
+  },
+  "nuoc": {
+   "pop": 108.5,
+   "hunger": 3.0,
+   "child": 20.0,
+   "mt3": 0.388,
+   "nuoc5": 0.0
+  },
+  "xaphong": {
+   "pop": 109.5,
+   "hunger": 0.5,
+   "child": 18.0,
+   "mt3": 0.471,
+   "nuoc5": 0.4205
+  },
+  "phan": {
+   "pop": 112.0,
+   "hunger": 2.0,
+   "child": 17.0,
+   "mt3": 0.354,
+   "nuoc5": 0.364
+  },
+  "luan": {
+   "pop": 109.5,
+   "hunger": 2.0,
+   "child": 18.0,
+   "mt3": 0.3525,
+   "nuoc5": 0.3545
+  },
+  "kho": {
+   "pop": 111.0,
+   "hunger": 1.5,
+   "child": 17.0,
+   "mt3": 0.476,
+   "nuoc5": 0.466
+  },
+  "guong": {
+   "pop": 110.0,
+   "hunger": 4.0,
+   "child": 17.0,
+   "mt3": 0.3985,
+   "nuoc5": 0.322
+  },
+  "xe": {
+   "pop": 110.0,
+   "hunger": 4.0,
+   "child": 18.5,
+   "mt3": 0.34299999999999997,
+   "nuoc5": 0.3745
+  },
+  "labàn": {
+   "pop": 96.5,
+   "hunger": 13.0,
+   "child": 20.0,
+   "mt3": 0.22,
+   "nuoc5": 0.124
+  },
+  "pin": {
+   "pop": 103.5,
+   "hunger": 7.5,
+   "child": 18.0,
+   "mt3": 0.293,
+   "nuoc5": 0.217
+  },
+  "mayin": {
+   "pop": 113.5,
+   "hunger": 2.5,
+   "child": 17.5,
+   "mt3": 0.4115,
+   "nuoc5": 0.3955
+  }
+ },
+ "no_laban_lower": 52,
+ "no_mayin_lower": 27
+}

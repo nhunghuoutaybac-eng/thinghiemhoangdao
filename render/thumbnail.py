@@ -10,6 +10,8 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
   spot    : một nhân vật bên thắng cận cảnh bên trái, khối chữ lớn bên phải, nền một màu đậm có tia sáng
   curve   : nền kem cam, đường trình độ thật từ run.json lên đỉnh rồi rơi, nhân vật đội vương miện trên đỉnh (tập 8; dùng line1, line2, badge, peak_label)
   coin    : nền tím có tia sáng, đồng xu vàng khổng lồ ghi % (coin), nhân vật buồn bên vài đồng xu, chữ lớn bên phải (tập 10; line1, line2, badge, tag)
+  portal  : nền đêm xanh lục, cổng xuyên không xoáy nhiều màu bên trái, nhân vật hiện đại bước ra, bát nước + cây kim la bàn khổng lồ
+            bên phải dưới, chữ lớn bên phải (tập 11; line1, line2, badge, tag)
   split   : trước/sau – nửa trái xám xanh nhân vật buồn + số lớn (left_big), nửa phải xanh lá bục vàng + vương miện (right_big), dải chữ đáy line2 (tập 9)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
@@ -223,6 +225,39 @@ elif style == "coin":
     big(d, ' '.join(words[half:]), 960, 490, 74, (255, 255, 255), maxw=560)
     tag(img, cfg.get('tag', 'BẠN'), 900, 75, 40, bg=(255, 255, 255), angle=-3)
     badge(d, cfg.get('badge', '1 NĂM'), 1170, 620, 72)
+
+elif style == "portal":
+    # nền đêm xanh lục, cổng xuyên không xoáy bên trái, nhân vật hiện đại bước ra, bát nước có cây kim la bàn khổng lồ (tập 11)
+    c.set_source_rgb(0.07, 0.20, 0.20); c.paint()
+    rays(c, 330, 330, (0.6, 1, 0.9), 24, 0.10)
+    for k, col in enumerate(((0.55, 0.35, 0.95), (0.25, 0.75, 1.0), (0.35, 0.95, 0.75), (1.0, 0.85, 0.30), (1.0, 1.0, 0.85))):
+        r = 280 - k * 52
+        c.save(); c.translate(330, 330); c.rotate(k * 0.5); c.scale(1.0, 1.08)
+        c.arc(0, 0, r, 0, 2 * math.pi); c.restore(); fill_stroke(c, col, 7)
+    c.set_source_rgba(1, 1, 1, 0.8); c.set_line_width(6)
+    for k in range(6):
+        a = k * math.pi / 3
+        c.arc(330, 330, 120 + 25 * k, a, a + 1.2); c.stroke()
+    person(c, 330, 715, 175, random.Random(5), 'HD', 'smile', None)
+    # bát nước + lá + kim
+    c.save(); c.translate(1000, 620); c.scale(1.15, 1.15)
+    c.save(); c.scale(1, 0.45); c.arc(0, 0, 150, 0, 6.2832); c.restore(); fill_stroke(c, (0.75, 0.55, 0.35), 6)
+    c.save(); c.scale(1, 0.4); c.arc(0, -10, 125, 0, 6.2832); c.restore(); fill_stroke(c, (0.55, 0.80, 0.95), 5)
+    c.move_to(-150, 0); c.curve_to(-120, 90, 120, 90, 150, 0); fill_stroke(c, (0.75, 0.55, 0.35), 6)
+    c.save(); c.translate(0, -14); c.rotate(-0.35); c.scale(1.6, 0.6)
+    c.move_to(0, 38); c.curve_to(-38, 10, -30, -38, 0, -46); c.curve_to(30, -38, 38, 10, 0, 38); c.close_path(); c.restore()
+    fill_stroke(c, (0.35, 0.75, 0.35), 5)
+    c.save(); c.translate(0, -18); c.rotate(-0.35)
+    c.set_line_width(12); c.set_source_rgb(0.90, 0.20, 0.20); c.move_to(0, 0); c.line_to(120, 0); c.stroke()
+    c.set_source_rgb(0.80, 0.82, 0.88); c.move_to(0, 0); c.line_to(-120, 0); c.stroke()
+    c.restore(); c.restore()
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], 930, 200, 120, (255, 214, 64), maxw=620, stroke=11)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 930, 335, 78, (255, 255, 255), maxw=600)
+    big(d, ' '.join(words[half:]), 930, 430, 78, (255, 255, 255), maxw=600)
+    tag(img, cfg.get('tag', 'BẠN'), 900, 70, 38, bg=(255, 255, 255), angle=-3)
+    badge(d, cfg.get('badge', '20 NĂM'), 110, 620, 72)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

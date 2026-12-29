@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "XUYÊN KHÔNG LÀNG CỔ\nCÂY KIM CỨU LÀNG", "hook": 0, "hook_vis": 15, "lines": [[17, 18], [20, 20]],
+  "ask": "BẠN SẼ LÀM GÌ?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "MÁY IN 13 LẦN HỎNG\n7 NĂM, 0 HẠT LÚA", "hook": 1, "hook_vis": 29, "lines": [[29, 30], [32, 32]],
+  "ask": "ĐÁNG ĐỂ LÀM KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "XUYÊN KHÔNG LÀNG CỔ\nCHẾT ĐÓI: 14 vs 0", "hook": 2, "hook_vis": 25, "lines": [[26, 26], [34, 34]],
+  "ask": "BẠN MANG THEO GÌ?\nBÌNH LUẬN NGAY"}
+]

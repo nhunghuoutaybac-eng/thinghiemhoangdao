@@ -106,3 +106,19 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 2026-12-29T09:32:30+07:00 — ep10-long — Sẽ Ra Sao Nếu Bạn MAY MẮN Hơn Mọi Người 1%? Thắng Nhiều Hơn Thua, 100 Đồng Còn 26 — https://www.youtube.com/watch?v=msbg-WDuwE8
 - 2026-12-29T11:32:27+07:00 — ep10-short1 — May mắn hơn 1%: ngày 163 gấp đôi tiền, cuối năm 100 đồng còn 26 #shorts #mophong — https://www.youtube.com/watch?v=UisGLsX2GH4
 - 2026-12-29T17:32:09+07:00 — ep10-short2 — Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi #shorts — https://www.youtube.com/watch?v=GtK7D0i1NBE
+
+## Bài học ngày 29/12 (vidiq_user_videos lúc ~19:55, lượt xem theo giờ đăng)
+- Tốt nhất: Short 17:32 tập 10 "Ai cũng bắt đầu 100 đồng, chơi công bằng: 1 năm sau 73/101 người nghèo đi" 658 lượt / 2 thích chỉ sau ~2,4 giờ; Short 07:32 tập 9 "Sống ích kỷ…" lên 1.541; Short 11:32 tập 8 lên 2.231; video dài tập 8 lên 50 lượt.
+- Kém nhất: Short 11:32 tập 10 "May mắn hơn 1%: ngày 163 gấp đôi tiền…" chỉ 37 lượt sau ~8,4 giờ (khung mạnh nhất mà thấp nhất từ trước tới nay); Short 07:32 tập 10 "May mắn hơn mọi người 1%?…" 233 lượt sau ~12,4 giờ; video dài tập 10 (9:01, thumbnail coin) 2 lượt sau ~10,4 giờ.
+- Điều chỉnh tập 11: bỏ hẳn chữ "1%" (lặp tập 8 và tập 10, có thể bị coi là lặp lại); chủ đề mới có lượng tìm VN rất lớn ("xuyên không" 5,47M); Short mở bằng bối cảnh rõ + đối chứng có số ("làng kia 14 người chết đói, làng của bạn 0"), tiêu đề Short bắt đầu bằng "Xuyên không…" thay vì "bạn may mắn".
+
+## Ghi chú 29/12 (tối, tập 11 – tự động)
+- Thí nghiệm 11 "Sẽ ra sao nếu bạn XUYÊN KHÔNG về làng cổ với kiến thức hiện đại?" (xuyen.py: làng cổ tưởng tượng 100 người, 10 thứ hiện đại có tháng công / người phụ / tỉ lệ thành công, dân làng chỉ dùng nếu tin bạn; niềm tin tăng khi thấy kỳ diệu hoặc lợi ích tận mắt, giảm khi thất bại, lan qua bạn bè; mùa màng giống hệt ở làng đối chứng không có bạn; seed 44, 20 năm). Yếu tố mới: xuyên không, niềm tin/lan truyền, làng đối chứng, thử bỏ từng thứ (ablate.py).
+- Kết quả chính: 3 năm đầu gần như không ai làm theo (xà phòng hỏng 9 lần, tháng 30 chỉ 1 người); tháng 34–35 la bàn từ kim khâu: điểm tin tưởng ~8 → 27; năm 6 mất mùa: làng không có bạn 14 người chết đói, làng có bạn 0; máy in 13 lần hỏng, tháng 52 → 137; sau 20 năm 136 vs 73 người, chết đói 0 vs 33. 60 lần: 59/60 làng có bạn đông hơn, trung vị 113 vs 83; bỏ máy in vẫn ~113, bỏ la bàn ~97 (chết đói trung vị 3 → 13, 52/60 lần nhỏ hơn); máy in trước ~107.
+- Thumbnail style mới `portal` (nền đêm xanh lục, cổng xuyên không xoáy, nhân vật hiện đại, bát nước + kim la bàn; "CÂY KIM KHÂU / ĐỔI CẢ LÀNG CỔ"); đã thêm vào render/thumbnail.py.
+- 4 bản nháp vidIQ (public, không publishAt, category 27, containsSyntheticMedia true, đều ready true), có uploadId trong pending.json:
+  07:30 Short 3 "Xuyên không về làng cổ: năm hạn hán, làng kia 14 người chết đói, làng của bạn 0" (36,4 giây);
+  09:30 video dài "Sẽ Ra Sao Nếu Bạn XUYÊN KHÔNG Về Làng Cổ Với Kiến Thức Hiện Đại? Thứ Cứu Cả Làng Là Cây Kim Khâu" (8:28, thumbnail portal);
+  11:30 Short 1 mạnh nhất "Xuyên không về làng cổ: 3 năm không ai nghe bạn, cho tới khi bạn làm 1 cây kim khâu" (36,8 giây);
+  17:30 Short 2 "Xuyên không làm máy in: 13 lần thất bại, hơn 7 năm, không thêm 1 hạt lúa" (40,7 giây).
+- Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: ~3.251).

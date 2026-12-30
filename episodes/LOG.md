@@ -124,3 +124,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: ~3.251).
 - 30/12 07:32 đã đăng: "Xuyên không về làng cổ: năm hạn hán, làng kia 14 người chết đói, làng của bạn 0 #shorts" – https://www.youtube.com/watch?v=XfgDII7lcz8
 - 30/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn XUYÊN KHÔNG Về Làng Cổ Với Kiến Thức Hiện Đại? Thứ Cứu Cả Làng Là Cây Kim Khâu" – https://www.youtube.com/watch?v=kBVo0MBGjPA
+- 30/12 11:32 đã đăng: "Xuyên không về làng cổ: 3 năm không ai nghe bạn, cho tới khi bạn làm 1 cây kim khâu #shorts" – https://www.youtube.com/watch?v=eEik04EMpY8

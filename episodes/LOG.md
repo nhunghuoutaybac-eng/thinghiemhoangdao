@@ -122,3 +122,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   11:30 Short 1 mạnh nhất "Xuyên không về làng cổ: 3 năm không ai nghe bạn, cho tới khi bạn làm 1 cây kim khâu" (36,8 giây);
   17:30 Short 2 "Xuyên không làm máy in: 13 lần thất bại, hơn 7 năm, không thêm 1 hạt lúa" (40,7 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: ~3.251).
+- 30/12 07:32 đã đăng: "Xuyên không về làng cổ: năm hạn hán, làng kia 14 người chết đói, làng của bạn 0 #shorts" – https://www.youtube.com/watch?v=XfgDII7lcz8

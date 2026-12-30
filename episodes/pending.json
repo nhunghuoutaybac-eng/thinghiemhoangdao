@@ -229,5 +229,42 @@
   "uploadId": "997debc0-7050-4a53-b7f7-4e2c6742b557",
   "publishedAt": "2026-12-30T17:32:23+07:00",
   "url": "https://www.youtube.com/watch?v=mWNHivXCc2k"
+ },
+ {
+  "id": "ep12-short3",
+  "postId": "8c4eb00c-2f14-46e6-9148-18df0da6de26",
+  "publicationId": "dbd81b7a-63cf-487c-ba2e-3e90f3eb8e04",
+  "planned": "2026-12-31T07:30:00+07:00",
+  "title": "Trúng số 10 tỷ? 47/60 lần bạn trắng tay trước năm thứ 10 #shorts",
+  "status": "draft",
+  "uploadId": "defb8359-f77a-4624-bcf1-336cb12191fa"
+ },
+ {
+  "id": "ep12-long",
+  "postId": "409f2029-e91a-49e4-a3fb-0a3cd6e17e07",
+  "publicationId": "d6aa85ae-d51d-43c4-b643-1851696690d3",
+  "planned": "2026-12-31T09:30:00+07:00",
+  "title": "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất",
+  "status": "draft",
+  "uploadId": "0c63c0a7-bf9b-4a57-b877-38946cf11658",
+  "thumbnailImageId": "56784149-582e-4e88-97fa-a06087f6dbf1"
+ },
+ {
+  "id": "ep12-short1",
+  "postId": "09f400f7-3436-4e8d-b546-3cbede3145b6",
+  "publicationId": "c82ed5c0-deb8-47ff-8398-cde25fde4f8d",
+  "planned": "2026-12-31T11:30:00+07:00",
+  "title": "Giàu nhất thị trấn 6 năm nhờ trúng số 10 tỷ, năm thứ 8 thành người nghèo nhất #shorts",
+  "status": "draft",
+  "uploadId": "dec05d4e-7574-4422-b5c2-bd53389960eb"
+ },
+ {
+  "id": "ep12-short2",
+  "postId": "d97f8d45-7e27-4ea3-ac1a-360d59862dc5",
+  "publicationId": "7ee423ba-9882-4879-b57e-3c1c0d60090c",
+  "planned": "2026-12-31T17:30:00+07:00",
+  "title": "229 lần bị hỏi vay sau khi trúng số: cho đi 5,7 tỷ, nhận lại 1,6 tỷ #shorts",
+  "status": "draft",
+  "uploadId": "c98f0d29-1312-4a80-90c5-2b72f5932364"
  }
 ]

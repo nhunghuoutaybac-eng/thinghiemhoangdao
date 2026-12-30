@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "TRÚNG SỐ 10 TỶ\nNĂM 8: NGHÈO NHẤT", "hook": 0, "hook_vis": 1, "lines": [[30, 31], [35, 35]],
+  "ask": "BẠN SẼ LÀM GÌ?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "229 LẦN BỊ HỎI VAY\nCHO 5,7 → VỀ 1,6 TỶ", "hook": 1, "hook_vis": 18, "lines": [[14, 15], [17, 17]],
+  "ask": "BẠN CÓ CHO VAY?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "TRÚNG SỐ 10 TỶ\n47/60 LẦN TRẮNG TAY", "hook": 2, "hook_vis": 38, "lines": [[39, 39], [44, 45]],
+  "ask": "BẠN GIỮ ĐƯỢC KHÔNG?\nBÌNH LUẬN NGAY"}
+]

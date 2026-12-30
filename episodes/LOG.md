@@ -126,3 +126,20 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 30/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn XUYÊN KHÔNG Về Làng Cổ Với Kiến Thức Hiện Đại? Thứ Cứu Cả Làng Là Cây Kim Khâu" – https://www.youtube.com/watch?v=kBVo0MBGjPA
 - 30/12 11:32 đã đăng: "Xuyên không về làng cổ: 3 năm không ai nghe bạn, cho tới khi bạn làm 1 cây kim khâu #shorts" – https://www.youtube.com/watch?v=eEik04EMpY8
 - 30/12 17:32 đã đăng: "Xuyên không làm máy in: 13 lần thất bại, hơn 7 năm, không thêm 1 hạt lúa #shorts" – https://www.youtube.com/watch?v=mWNHivXCc2k
+
+## Bài học ngày 30/12 (vidiq_user_videos lúc ~19:55, lượt xem theo giờ đăng)
+- Tốt nhất: Short 17:32 tập 11 "Xuyên không làm máy in: 13 lần thất bại…" 333 lượt / 3 thích sau ~2,3 giờ; Short 17:32 tập 10 "Ai cũng bắt đầu 100 đồng…" lên 968; Short 07:32 tập 9 "Sống ích kỷ…" lên 1.625.
+- Kém nhất: Short 11:32 tập 11 "Xuyên không về làng cổ: 3 năm không ai nghe bạn…" chỉ 1 lượt sau ~8,3 giờ; Short 07:32 tập 11 78 lượt sau ~12,3 giờ; video dài 09:32 tập 11 (8:29, thumbnail portal) 0 lượt sau ~10,3 giờ. Hai ngày liền Short 11:30 gần như không được phân phối (tập 10: 78 lượt sau ~32 giờ).
+- Điều chỉnh tập 12: 3 tiêu đề Short mở đầu bằng 3 cụm khác nhau ("Trúng số 10 tỷ?…", "Giàu nhất thị trấn 6 năm…", "229 lần bị hỏi vay…"), không lặp cụm đầu như 3 Short "Xuyên không…" của tập 11; chủ đề tiền có lượng tìm VN "trúng số" 249K; Short mạnh nhất vẫn ở 11:30 theo lịch chốt, theo dõi thêm 1 ngày, nếu khung 11:30 tiếp tục gần 0 thì cân nhắc đề xuất chủ kênh đổi lịch.
+
+## Ghi chú 30/12 (tối, tập 12 – tự động)
+- Thí nghiệm 12 "Sẽ ra sao nếu bạn TRÚNG SỐ 10 tỷ?" (jackpot.py: thị trấn 100 người + bạn, 120 tháng; 3 lỗ rò: chi tiêu theo thói quen tăng nhanh giảm chậm, tin lan → hỏi vay (25% được trả), góp vốn làm ăn (15% x2,5 / 25% hòa / 60% mất); nghỉ việc khi >3 tỷ tiền mặt; seed 44). Yếu tố mới: tiền thưởng bất ngờ, thói quen chi tiêu, lan truyền + hỏi vay, biến thể giữ bí mật / 1 tỷ / 50 tỷ / luật giữ gốc.
+- Kết quả chính: tháng 1 có 10,1 tỷ (gấp >30 lần người thứ 2); tháng 14 tiêu ~105 tr/tháng; 229 lần bị hỏi vay, cho 5,7 tỷ, trả lại 1,6 tỷ; làm ăn 2,1 → 2,3 tỷ (lãi); bán nhà tháng 50, bán xe tháng 89; tháng 73 lần cuối đứng đầu, tháng 96 nghèo nhất; cuối năm 10 còn 12 tr, chị Lan (họ hàng, để dành 15%) giàu nhất 1,1 tỷ. 60 lần: 47/60 trắng tay (<80 tr) trước năm 10, trung vị tháng 95; 59/60 mất vị trí giàu nhất; 43/60 nghèo nhất cuối cùng; giữ bí mật 19/60; trúng 1 tỷ 60/60 (34 tháng); 50 tỷ 12/60; luật giữ gốc 0/60, trung vị còn 8,6 tỷ.
+- Thumbnail style mới `ticket` (nền xanh lá tiền, vé số khổng lồ, mũi tên đỏ, "10 TỶ → 12 TR / CÒN LẠI SAU 10 NĂM", huy hiệu 47/60); đã thêm vào render/thumbnail.py.
+- 4 bản nháp vidIQ (public, không publishAt, category 27, containsSyntheticMedia true, đều ready true), có uploadId trong pending.json:
+  07:30 Short 3 "Trúng số 10 tỷ? 47/60 lần bạn trắng tay trước năm thứ 10" (41,1 giây);
+  09:30 video dài "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất" (8:24, thumbnail ticket);
+  11:30 Short 1 mạnh nhất "Giàu nhất thị trấn 6 năm nhờ trúng số 10 tỷ, năm thứ 8 thành người nghèo nhất" (42,9 giây);
+  17:30 Short 2 "229 lần bị hỏi vay sau khi trúng số: cho đi 5,7 tỷ, nhận lại 1,6 tỷ" (36,5 giây).
+- Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: ~3.090).
+- Ghi chú kỹ thuật: cần `pip install --break-system-packages cairocffi` trước khi dựng; tải lên bằng script POST resumable + PUT (như tập 4).

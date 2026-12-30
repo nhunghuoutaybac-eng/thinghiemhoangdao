@@ -1,0 +1,34 @@
+Nếu trúng số 10 tỷ, việc đầu tiên bạn làm là gì? Và 10 năm sau bạn còn bao nhiêu?
+
+Thí Nghiệm Hoang Đảo đưa câu hỏi đó vào máy tính: một thị trấn tưởng tượng 100 người và bạn, ai cũng đi làm lương 7–20 triệu. Tháng 1 bạn trúng số 10 tỷ. Kết quả lần chạy chính: suốt 6 năm bạn giàu nhất thị trấn, tháng 96 (năm thứ 8) bạn là người nghèo nhất trong 101 người, và sau 10 năm chỉ còn 12 triệu. Người giàu nhất lúc đó là chị Lan, một người họ hàng làm công ăn lương, từng vay bạn 179 triệu.
+
+Luật chơi (đơn vị triệu đồng, mỗi bước 1 tháng, 120 tháng):
+• Chi tiêu theo thói quen: muốn tiêu 10 + 1% tài sản mỗi tháng; thói quen tăng nhanh, giảm rất chậm. Mua xe 1 tỷ, nhà 2,5 tỷ; bán gấp chỉ được 85%.
+• Tin trúng số lan qua bạn bè (ban đầu 8 người thân biết); người biết chuyện có thể hỏi vay; chỉ 25% món vay được trả lại.
+• Người quen rủ góp vốn: 15% vụ lãi gấp rưỡi, 25% hòa vốn, 60% mất trắng.
+• Tiền mặt trên 3 tỷ thì có thể nghỉ việc; dưới 300 triệu thì đi làm lại (lương 10 triệu).
+
+Lần chạy chính (seed 44): tháng 14 tiêu gần 105 triệu/tháng (gấp hơn 10 lần ngày trước); 229 lần bị hỏi vay, cho đi khoảng 5,7 tỷ, được trả lại khoảng 1,6 tỷ; 6 vụ làm ăn góp 2,1 tỷ, nhận về 2,3 tỷ; tiêu xài hằng tháng tổng khoảng 6,5 tỷ; bán nhà tháng 50, bán xe tháng 89.
+
+0:00 Mở đầu
+0:24 Luật chơi
+1:40 Năm đầu: xe, nhà, nghỉ việc
+2:18 Tin trúng số lan đi: 229 lần bị hỏi vay
+3:17 Góp vốn làm ăn
+3:49 Hết tiền mặt, bán nhà
+4:32 Tụt dốc: từ giàu nhất đến nghèo nhất
+5:22 10 tỷ đã đi đâu?
+6:02 Kết quả 60 lần chạy
+6:49 Nếu giữ bí mật / trúng 1 tỷ / 50 tỷ / giữ gốc
+7:36 Tóm lại
+
+Kết quả 60 lần chạy (trúng 10 tỷ):
+• 47/60 lần bạn còn ít hơn 80 triệu (nghèo hơn lúc chưa trúng) trước khi hết năm thứ 10; trung vị tháng 95
+• 59/60 lần mất vị trí giàu nhất; 43/60 lần sau 10 năm là người nghèo nhất
+• 60/60 lần nghỉ việc, 50/60 lần phải bán nhà; trung vị tiêu khoảng 6,2 tỷ, cho vay khoảng 4,4 tỷ; chỉ 12/60 lần làm ăn có lãi
+• Giữ bí mật (2 người thân biết): 19/60 lần trắng tay. Trúng 1 tỷ: 60/60 lần tiêu hết, trung vị 34 tháng. Trúng 50 tỷ: 12/60 lần trắng tay
+• Luật "giữ gốc" (không nghỉ việc, không mua nhà xe, chỉ tiêu thêm tiền lãi, chỉ giúp người thân, không góp vốn): 0/60 lần trắng tay, trung vị còn khoảng 8,6 tỷ sau 10 năm
+
+Lưu ý: đây là mô phỏng giả định trên máy tính với luật chơi đơn giản và các con số do kênh đặt ra, không phải số liệu thật về người trúng số, không phải lời khuyên tài chính hay đầu tư, và không khuyến khích mua vé số. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.
+
+#sẽrasaonếu #trungso #thinghiemhoangdao #mophong

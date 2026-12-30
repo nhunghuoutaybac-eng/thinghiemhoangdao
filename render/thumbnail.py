@@ -12,6 +12,8 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
   coin    : nền tím có tia sáng, đồng xu vàng khổng lồ ghi % (coin), nhân vật buồn bên vài đồng xu, chữ lớn bên phải (tập 10; line1, line2, badge, tag)
   portal  : nền đêm xanh lục, cổng xuyên không xoáy nhiều màu bên trái, nhân vật hiện đại bước ra, bát nước + cây kim la bàn khổng lồ
             bên phải dưới, chữ lớn bên phải (tập 11; line1, line2, badge, tag)
+  ticket  : nền xanh lá tiền có tia sáng, tiền giấy bay, tờ vé số khổng lồ nghiêng bên trái + mũi tên đỏ chúc xuống, nhân vật buồn
+            cầm vài tờ tiền, chữ lớn bên phải (tập 12; line1, line2, badge, tag)
   split   : trước/sau – nửa trái xám xanh nhân vật buồn + số lớn (left_big), nửa phải xanh lá bục vàng + vương miện (right_big), dải chữ đáy line2 (tập 9)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
@@ -225,6 +227,40 @@ elif style == "coin":
     big(d, ' '.join(words[half:]), 960, 490, 74, (255, 255, 255), maxw=560)
     tag(img, cfg.get('tag', 'BẠN'), 900, 75, 40, bg=(255, 255, 255), angle=-3)
     badge(d, cfg.get('badge', '1 NĂM'), 1170, 620, 72)
+
+elif style == "ticket":
+    # nền xanh lá tiền, tiền giấy bay, vé số khổng lồ nghiêng, mũi tên đỏ chúc xuống, nhân vật buồn (tập 12)
+    c.set_source_rgb(0.10, 0.42, 0.24); c.paint()
+    rays(c, 300, 300, (0.85, 1, 0.6), 22, 0.12)
+    def bill(x, y, a, s_=1.0):
+        c.save(); c.translate(x, y); c.rotate(a); c.scale(s_, s_)
+        rr(c, -70, -36, 140, 72, 8); fill_stroke(c, (0.55, 0.85, 0.50), 4)
+        c.arc(0, 0, 18, 0, 2 * math.pi); c.set_source_rgba(0.15, 0.40, 0.20, 0.8); c.set_line_width(4); c.stroke()
+        c.restore()
+    for x, y, a, s_ in ((90, 90, 0.4, 0.8), (560, 70, -0.5, 0.7), (640, 620, 0.3, 0.9), (60, 420, -0.2, 0.7), (520, 300, 0.7, 0.6)):
+        bill(x, y, a, s_)
+    c.save(); c.translate(300, 215); c.rotate(-0.14)
+    rr(c, -250, -140, 500, 280, 22); fill_stroke(c, (1.0, 0.90, 0.45), 9)
+    c.set_source_rgb(0.85, 0.25, 0.25); c.set_line_width(6); c.set_dash([14, 12]); c.move_to(140, -140); c.line_to(140, 140); c.stroke(); c.set_dash([])
+    c.restore()
+    # mũi tên đỏ chúc xuống
+    c.save(); c.translate(590, 380); c.rotate(0.35)
+    c.move_to(-28, -150); c.line_to(28, -150); c.line_to(28, 40); c.line_to(70, 40); c.line_to(0, 140); c.line_to(-70, 40); c.line_to(-28, 40); c.close_path()
+    fill_stroke(c, (0.92, 0.25, 0.25), 7); c.restore()
+    person(c, 330, 718, 120, random.Random(7), 'VP', 'sad', None)
+    bill(470, 650, -0.3, 0.6)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    tl = Image.new("RGBA", (500, 280), (0, 0, 0, 0)); td = ImageDraw.Draw(tl)
+    td.text((40, 40), "VÉ SỐ", font=font(58, "Black"), fill=(190, 40, 40))
+    td.text((40, 120), "10 TỶ", font=font(118, "Black"), fill=(70, 45, 20))
+    tl = tl.rotate(8, resample=Image.BICUBIC, expand=True)
+    img.paste(tl, (300 - tl.width // 2, 215 - tl.height // 2), tl); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], 960, 230, 118, (255, 222, 70), maxw=600, stroke=11)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 960, 370, 80, (255, 255, 255), maxw=580)
+    big(d, ' '.join(words[half:]), 960, 465, 80, (255, 255, 255), maxw=580)
+    tag(img, cfg.get('tag', 'BẠN'), 930, 80, 42, bg=(255, 255, 255), angle=-3)
+    badge(d, cfg.get('badge', '10 NĂM'), 1160, 625, 78)
 
 elif style == "portal":
     # nền đêm xanh lục, cổng xuyên không xoáy bên trái, nhân vật hiện đại bước ra, bát nước có cây kim la bàn khổng lồ (tập 11)

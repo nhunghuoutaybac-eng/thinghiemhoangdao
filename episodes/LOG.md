@@ -125,3 +125,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 30/12 07:32 đã đăng: "Xuyên không về làng cổ: năm hạn hán, làng kia 14 người chết đói, làng của bạn 0 #shorts" – https://www.youtube.com/watch?v=XfgDII7lcz8
 - 30/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn XUYÊN KHÔNG Về Làng Cổ Với Kiến Thức Hiện Đại? Thứ Cứu Cả Làng Là Cây Kim Khâu" – https://www.youtube.com/watch?v=kBVo0MBGjPA
 - 30/12 11:32 đã đăng: "Xuyên không về làng cổ: 3 năm không ai nghe bạn, cho tới khi bạn làm 1 cây kim khâu #shorts" – https://www.youtube.com/watch?v=eEik04EMpY8
+- 30/12 17:32 đã đăng: "Xuyên không làm máy in: 13 lần thất bại, hơn 7 năm, không thêm 1 hạt lúa #shorts" – https://www.youtube.com/watch?v=mWNHivXCc2k

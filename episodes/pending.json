@@ -247,9 +247,11 @@
   "publicationId": "d6aa85ae-d51d-43c4-b643-1851696690d3",
   "planned": "2026-12-31T09:30:00+07:00",
   "title": "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất",
-  "status": "draft",
+  "status": "published",
   "uploadId": "0c63c0a7-bf9b-4a57-b877-38946cf11658",
-  "thumbnailImageId": "56784149-582e-4e88-97fa-a06087f6dbf1"
+  "thumbnailImageId": "56784149-582e-4e88-97fa-a06087f6dbf1",
+  "publishedAt": "2026-12-31T09:32:21+07:00",
+  "url": "https://www.youtube.com/watch?v=TcV2ReIsXi8"
  },
  {
   "id": "ep12-short1",

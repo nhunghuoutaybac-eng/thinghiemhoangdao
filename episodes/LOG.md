@@ -144,3 +144,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: ~3.090).
 - Ghi chú kỹ thuật: cần `pip install --break-system-packages cairocffi` trước khi dựng; tải lên bằng script POST resumable + PUT (như tập 4).
 - 31/12 07:32 đã đăng: "Trúng số 10 tỷ? 47/60 lần bạn trắng tay trước năm thứ 10 #shorts" – https://www.youtube.com/watch?v=B3z6MSd0Eso
+- 31/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất" – https://www.youtube.com/watch?v=TcV2ReIsXi8

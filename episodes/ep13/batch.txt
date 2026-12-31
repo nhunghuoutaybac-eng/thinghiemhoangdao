@@ -1,0 +1,20 @@
+main kept med 3.0 mean 3.17 dist {0: 0, 1: 0, 2: 8, 3: 34, 4: 18, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 9.0 first_drop 2.0
+gradual kept med 4.5 mean 4.42 dist {0: 0, 1: 0, 2: 0, 3: 12, 4: 18, 5: 23, 6: 7, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 285.5 first_drop 70.0
+ex kept med 1.0 mean 0.82 dist {0: 11, 1: 49, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 999.0 first_drop 999.0
+ex_en kept med 1.0 mean 1.25 dist {0: 0, 1: 45, 2: 15, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 95.5 first_drop 95.5
+hard3 kept med 2.0 mean 1.53 dist {0: 0, 1: 29, 2: 30, 3: 1, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 21.0 first_drop 21.0
+ex_en_read kept med 2.0 mean 1.9 dist {0: 0, 1: 11, 2: 44, 3: 5, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 39.5 first_drop 39.5
+k1 kept med 1.0 mean 0.95 dist {0: 3, 1: 57, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 999.0 first_drop 999.0
+k2 kept med 2.0 mean 1.62 dist {0: 0, 1: 23, 2: 37, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 999.0 first_drop 999.0
+k3 kept med 2.0 mean 2.1 dist {0: 0, 1: 6, 2: 42, 3: 12, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 57.0 first_drop 57.0
+k5 kept med 3.0 mean 2.65 dist {0: 0, 1: 2, 2: 21, 3: 33, 4: 4, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0} half_day med 34.5 first_drop 7.5
+town 1 {'mean': 0.96, 'all_kept': 0.96, 'zero': 0.041}
+town 2 {'mean': 1.603, 'all_kept': 0.607, 'zero': 0.004}
+town 3 {'mean': 2.028, 'all_kept': 0.195, 'zero': 0.001}
+town 4 {'mean': 2.344, 'all_kept': 0.028, 'zero': 0.0}
+town 5 {'mean': 2.576, 'all_kept': 0.002, 'zero': 0.0}
+town 6 {'mean': 2.758, 'all_kept': 0.0, 'zero': 0.0}
+town 7 {'mean': 2.924, 'all_kept': 0.0, 'zero': 0.0}
+town 8 {'mean': 3.04, 'all_kept': 0.0, 'zero': 0.0}
+town 9 {'mean': 3.136, 'all_kept': 0.0, 'zero': 0.0}
+town 10 {'mean': 3.213, 'all_kept': 0.0, 'zero': 0.0}

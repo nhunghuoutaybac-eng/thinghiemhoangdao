@@ -14,6 +14,8 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
             bên phải dưới, chữ lớn bên phải (tập 11; line1, line2, badge, tag)
   ticket  : nền xanh lá tiền có tia sáng, tiền giấy bay, tờ vé số khổng lồ nghiêng bên trái + mũi tên đỏ chúc xuống, nhân vật buồn
             cầm vài tờ tiền, chữ lớn bên phải (tập 12; line1, line2, badge, tag)
+  checklist: nền xanh đêm năm mới (confetti, pháo hoa), tờ danh sách khổng lồ nghiêng bên trái – đa số dòng gạch đỏ, vài dấu tick (kept),
+            quả tạ gạch chéo, chữ lớn bên phải (tập 13; line1, line2, badge, tag, items, kept)
   split   : trước/sau – nửa trái xám xanh nhân vật buồn + số lớn (left_big), nửa phải xanh lá bục vàng + vương miện (right_big), dải chữ đáy line2 (tập 9)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
@@ -294,6 +296,60 @@ elif style == "portal":
     big(d, ' '.join(words[half:]), 930, 430, 78, (255, 255, 255), maxw=600)
     tag(img, cfg.get('tag', 'BẠN'), 900, 70, 38, bg=(255, 255, 255), angle=-3)
     badge(d, cfg.get('badge', '20 NĂM'), 110, 620, 72)
+
+elif style == "checklist":
+    # nền xanh đêm năm mới có pháo hoa/confetti, tờ danh sách khổng lồ nghiêng bên trái (đa số bị gạch đỏ, vài dấu tick),
+    # quả tạ bị gạch chéo, nhân vật buồn, chữ lớn bên phải (tập 13; line1, line2, badge, tag, items, kept)
+    c.set_source_rgb(0.09, 0.12, 0.30); c.paint()
+    rays(c, 1000, 120, (1, 0.9, 0.6), 20, 0.07)
+    rnd = random.Random(3)
+    for k in range(70):
+        x, y = rnd.uniform(0, W), rnd.uniform(0, H)
+        col = rnd.choice(((1, 0.8, 0.3), (0.95, 0.4, 0.5), (0.4, 0.85, 1), (0.5, 0.95, 0.6)))
+        c.save(); c.translate(x, y); c.rotate(rnd.uniform(0, 3)); c.rectangle(-7, -3, 14, 6); c.set_source_rgba(*col, 0.85); c.fill(); c.restore()
+    for fx, fy, fr_, col in ((1130, 110, 70, (1, 0.8, 0.3)), (700, 80, 50, (0.95, 0.45, 0.6))):
+        c.set_source_rgba(*col, 0.9); c.set_line_width(4)
+        for k in range(14):
+            a = 2 * math.pi * k / 14
+            c.move_to(fx + 0.35 * fr_ * math.cos(a), fy + 0.35 * fr_ * math.sin(a)); c.line_to(fx + fr_ * math.cos(a), fy + fr_ * math.sin(a)); c.stroke()
+    items = cfg.get('items', ["TẬP THỂ DỤC", "ĐỌC SÁCH", "DẬY 6 GIỜ", "HỌC TIẾNG ANH", "BỎ TRÀ SỮA", "TIẾT KIỆM", "NGỦ SỚM", "UỐNG NƯỚC", "VIẾT NHẬT KÝ", "BỚT LƯỚT MẠNG"])
+    kept = set(cfg.get('kept', [1, 5, 7]))
+    c.save(); c.translate(300, 370); c.rotate(-0.08)
+    rr(c, -235, -330, 470, 660, 20); fill_stroke(c, (1.0, 0.98, 0.90), 8)
+    rr(c, -235, -330, 470, 70, 20); fill_stroke(c, (0.95, 0.40, 0.38), 8)
+    c.restore()
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    pl = Image.new("RGBA", (470, 660), (0, 0, 0, 0)); pd = ImageDraw.Draw(pl)
+    pd.text((235, 36), cfg.get('tag', 'MỤC TIÊU NĂM MỚI'), font=font(34, "Black"), fill=(255, 255, 255), anchor="mm")
+    for k, it in enumerate(items):
+        y = 105 + k * 56
+        pd.rounded_rectangle([24, y - 20, 62, y + 18], 6, fill=(255, 255, 255), outline=INK, width=4)
+        on = k in kept
+        pd.text((80, y), it, font=font(34, "Black"), fill=INK if on else (150, 135, 130), anchor="lm")
+        if on:
+            pd.line([(30, y - 2), (42, y + 12), (66, y - 28)], fill=(40, 170, 80), width=9)
+        else:
+            w_ = pd.textlength(it, font=font(34, "Black"))
+            pd.line([(74, y), (90 + w_, y - 3)], fill=(225, 45, 45), width=7)
+    pl = pl.rotate(4.6, resample=Image.BICUBIC, expand=True)
+    img.paste(pl, (300 - pl.width // 2, 370 - pl.height // 2), pl)
+    s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c2 = cairo.Context(s2)
+    # quả tạ gạch chéo + nhân vật buồn
+    c2.save(); c2.translate(610, 560); c2.rotate(-0.25)
+    rr(c2, -95, -11, 190, 22, 8); fill_stroke(c2, (0.60, 0.60, 0.66), 5)
+    for dx in (-110, 82):
+        rr(c2, dx, -52, 28, 104, 8); fill_stroke(c2, (0.22, 0.22, 0.28), 5)
+    c2.restore()
+    c2.set_source_rgb(0.92, 0.22, 0.22); c2.set_line_width(18); c2.move_to(490, 460); c2.line_to(730, 660); c2.stroke()
+    lay = to_pil(s2).convert("RGBA")
+    a = Image.frombuffer("RGBA", (W, H), bytes(s2.get_data()), "raw", "BGRA", 0, 1)
+    img.paste(a.convert("RGB"), (0, 0), a.split()[3])
+    d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], 975, 215, 150, (255, 214, 64), maxw=560, stroke=12)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 975, 375, 80, (255, 255, 255), maxw=560)
+    big(d, ' '.join(words[half:]), 975, 470, 80, (255, 255, 255), maxw=560)
+    badge(d, cfg.get('badge', '0/60 LẦN'), 1130, 620, 82)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

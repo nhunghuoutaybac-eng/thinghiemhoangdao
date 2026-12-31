@@ -147,3 +147,20 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 31/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất" – https://www.youtube.com/watch?v=TcV2ReIsXi8
 - 31/12 11:32 đã đăng: "Giàu nhất thị trấn 6 năm nhờ trúng số 10 tỷ, năm thứ 8 thành người nghèo nhất #shorts" – https://www.youtube.com/watch?v=knWDKDFRGHo
 - 31/12 17:32 đã đăng: "229 lần bị hỏi vay sau khi trúng số: cho đi 5,7 tỷ, nhận lại 1,6 tỷ #shorts" – https://www.youtube.com/watch?v=aJ5wEvhaWDo
+
+## Bài học ngày 31/12 (vidiq_user_videos lúc ~19:55, lượt xem theo giờ đăng)
+- Tốt nhất: Short 17:32 tập 12 "229 lần bị hỏi vay…" 370 lượt / 3 thích sau ~2,4 giờ (17:30 lại nhanh nhất ngày thứ 4 liên tiếp); Short 07:32 tập 12 "Trúng số 10 tỷ? 47/60 lần…" 235 lượt sau ~12,4 giờ; Short 17:32 tập 11 "máy in" lên 694, Short 17:32 tập 10 lên 969.
+- Kém nhất: Short 11:32 tập 12 "Giàu nhất thị trấn 6 năm…" 44 lượt sau ~8,4 giờ – ngày thứ 3 liên tiếp khung 11:30 gần như không được phân phối (tập 11: 5 lượt sau ~32 giờ); video dài 09:32 tập 12 (8:24, thumbnail ticket) 6 lượt sau ~10,4 giờ.
+- Điều chỉnh tập 13: chủ đề đúng dịp 1/1 ("năm mới" 794K, "động lực" 877K lượt tìm VN); 3 Short mở đầu bằng 3 cụm khác nhau ("Đặt 10 mục tiêu…", "Học tiếng Anh 258 buổi…", "Đặt 1 mục tiêu…"); vẫn giữ lịch chốt 23/12 nhưng đề xuất chủ kênh cân nhắc đưa Short mạnh nhất sang 17:30.
+
+## Ghi chú 31/12 (tối, tập 13 – tự động)
+- Thí nghiệm 13 "Sẽ ra sao nếu bạn đặt 10 MỤC TIÊU NĂM MỚI?" (goals.py: thị trấn 1.000 người đặt 1–10 mục tiêu, 365 ngày; "sức tự giác" có hạn mỗi ngày, việc khó tốn gấp 3 việc dễ; hăng hái đầu năm giảm dần; 10% ngày tệ; lặp lại → thói quen; bỏ k ngày liền → 6%×k bỏ hẳn; bỏ hẳn làm nản lây; seed 53). Yếu tố mới: nhiều mục tiêu tranh nhau một nguồn sức, so sánh theo số mục tiêu, biến thể thêm dần mỗi tháng.
+- Kết quả chính: ngày 1 làm 7/10; ngày 10 còn 5/10 (tập thể dục bị gạch ngày 3, 0 buổi cả năm); 5 thói quen hình thành ngày 40–71; ngày 271 mất viết nhật ký (256 lần), ngày 292 mất học tiếng Anh (258 buổi) vì 1 ngày tệ; cuối năm còn 3 (đọc sách, tiết kiệm, uống nước). Anh Khoa (1 mục tiêu) tập 364 buổi; chị Mai (3) giữ đủ 3, tập 344 buổi. 60 lần: tối đa 4, trung vị 3, trung vị ngày 10 bỏ một nửa; tập thể dục 0/60 (54/60 không tập buổi nào); 60 thị trấn: giữ đủ hết 1 mục tiêu 96%, 2 → 61%, 3 → ~1/5, 5 → ~2/1.000, ≥6 → 0; TB giữ 10 → 3,2, 3 → 2; tập thể dục một mình 49/60, +tiếng Anh 16/60, +dậy sớm 5/60; thêm dần mỗi tháng → trung vị 4–5, tập thể dục 3/60.
+- Giọng đọc 476 giây (thiếu 8 phút) → chèn 0,45 giây nghỉ giữa các câu (voice_raw.mp3 → voice.mp3, timing.json mới) → video 8:17.
+- Thumbnail style mới `checklist` (nền xanh đêm năm mới, confetti, tờ danh sách khổng lồ gạch đỏ 7/10, quả tạ gạch chéo, "10 → 3 / CHỈ CÒN VIỆC DỄ NHẤT", huy hiệu "0 BUỔI TẬP"); đã thêm vào render/thumbnail.py.
+- 4 bản nháp vidIQ (public, không publishAt, category 27, containsSyntheticMedia true, đều ready true), có uploadId trong pending.json:
+  07:30 Short 3 "Đặt 1 mục tiêu năm mới: 96% giữ được. Đặt 10: 0/6.000 người giữ đủ" (32,9 giây);
+  09:30 video dài "Sẽ Ra Sao Nếu Bạn Đặt 10 MỤC TIÊU NĂM MỚI? Ngày 10 Bỏ Một Nửa, Tập Thể Dục 0 Buổi" (8:17, thumbnail checklist);
+  11:30 Short 1 mạnh nhất "Đặt 10 mục tiêu năm mới: ngày 10 đã bỏ 5, tập thể dục cả năm 0 buổi" (40,4 giây);
+  17:30 Short 2 "Học tiếng Anh 258 buổi, thành thói quen, rồi bỏ luôn vì 1 ngày tệ" (38,9 giây).
+- Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: 2.874).

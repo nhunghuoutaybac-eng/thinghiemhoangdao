@@ -274,5 +274,42 @@
   "uploadId": "c98f0d29-1312-4a80-90c5-2b72f5932364",
   "publishedAt": "2026-12-31T17:32:28+07:00",
   "url": "https://www.youtube.com/watch?v=aJ5wEvhaWDo"
+ },
+ {
+  "id": "ep13-short3",
+  "postId": "f1a2e2af-b534-4b46-b5c8-73e82f74716c",
+  "publicationId": "8cfe7565-ed99-4a4c-bc69-50de21fb644c",
+  "planned": "2027-01-01T07:30:00+07:00",
+  "title": "Đặt 1 mục tiêu năm mới: 96% giữ được. Đặt 10: 0/6.000 người giữ đủ #shorts",
+  "status": "draft",
+  "uploadId": "bdfc5512-22a7-47e8-9fe3-9d5ae882fc88"
+ },
+ {
+  "id": "ep13-long",
+  "postId": "08979f0f-c2f3-48fa-8d05-d9aaf2fdd389",
+  "publicationId": "2d182547-0ba4-4a17-b241-6b6656287493",
+  "planned": "2027-01-01T09:30:00+07:00",
+  "title": "Sẽ Ra Sao Nếu Bạn Đặt 10 MỤC TIÊU NĂM MỚI? Ngày 10 Bỏ Một Nửa, Tập Thể Dục 0 Buổi",
+  "status": "draft",
+  "uploadId": "2d7f5d68-6ae5-486f-8f1f-9ca8dee23f0d",
+  "thumbnailImageId": "fd691334-8da1-45a7-a0fd-ebcf13cb0f5e"
+ },
+ {
+  "id": "ep13-short1",
+  "postId": "276bc805-915f-4b40-81b7-541373ecf9d5",
+  "publicationId": "3f154463-4270-45e4-809c-c4e153c1de4f",
+  "planned": "2027-01-01T11:30:00+07:00",
+  "title": "Đặt 10 mục tiêu năm mới: ngày 10 đã bỏ 5, tập thể dục cả năm 0 buổi #shorts",
+  "status": "draft",
+  "uploadId": "6ee6a855-7a21-456a-9e53-44e1977dcbf5"
+ },
+ {
+  "id": "ep13-short2",
+  "postId": "08ddef77-33cd-4711-a349-c3df6a71eb48",
+  "publicationId": "75f78867-152f-4607-811d-7dd8291bc801",
+  "planned": "2027-01-01T17:30:00+07:00",
+  "title": "Học tiếng Anh 258 buổi, thành thói quen, rồi bỏ luôn vì 1 ngày tệ #shorts",
+  "status": "draft",
+  "uploadId": "1f042851-5003-4188-b912-36406905d3dd"
  }
 ]

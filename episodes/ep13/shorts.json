@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "10 MỤC TIÊU NĂM MỚI\nNGÀY 10: CÒN 5", "hook": 0, "hook_vis": 1, "lines": [[12, 14]],
+  "ask": "BẠN ĐẶT MẤY CÁI?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "258 BUỔI TIẾNG ANH\nBỎ VÌ 1 NGÀY TỆ", "hook": 1, "hook_vis": 27, "lines": [[24, 26]],
+  "ask": "BẠN TỪNG BỎ CUỘC?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "1 MỤC TIÊU: 96%\n10 MỤC TIÊU: 0%", "hook": 2, "hook_vis": 37, "lines": [[38, 39]],
+  "ask": "1 HAY 10 MỤC TIÊU?\nBÌNH LUẬN NGAY"}
+]

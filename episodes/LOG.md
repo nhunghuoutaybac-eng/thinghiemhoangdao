@@ -146,3 +146,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 31/12 07:32 đã đăng: "Trúng số 10 tỷ? 47/60 lần bạn trắng tay trước năm thứ 10 #shorts" – https://www.youtube.com/watch?v=B3z6MSd0Eso
 - 31/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất" – https://www.youtube.com/watch?v=TcV2ReIsXi8
 - 31/12 11:32 đã đăng: "Giàu nhất thị trấn 6 năm nhờ trúng số 10 tỷ, năm thứ 8 thành người nghèo nhất #shorts" – https://www.youtube.com/watch?v=knWDKDFRGHo
+- 31/12 17:32 đã đăng: "229 lần bị hỏi vay sau khi trúng số: cho đi 5,7 tỷ, nhận lại 1,6 tỷ #shorts" – https://www.youtube.com/watch?v=aJ5wEvhaWDo

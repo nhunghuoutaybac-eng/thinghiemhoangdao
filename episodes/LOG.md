@@ -145,3 +145,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Ghi chú kỹ thuật: cần `pip install --break-system-packages cairocffi` trước khi dựng; tải lên bằng script POST resumable + PUT (như tập 4).
 - 31/12 07:32 đã đăng: "Trúng số 10 tỷ? 47/60 lần bạn trắng tay trước năm thứ 10 #shorts" – https://www.youtube.com/watch?v=B3z6MSd0Eso
 - 31/12 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn TRÚNG SỐ 10 Tỷ? Giàu Nhất Thị Trấn 6 Năm, Năm Thứ 8 Nghèo Nhất" – https://www.youtube.com/watch?v=TcV2ReIsXi8
+- 31/12 11:32 đã đăng: "Giàu nhất thị trấn 6 năm nhờ trúng số 10 tỷ, năm thứ 8 thành người nghèo nhất #shorts" – https://www.youtube.com/watch?v=knWDKDFRGHo

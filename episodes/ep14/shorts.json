@@ -1,0 +1,8 @@
+[
+ {"name": "short1", "title": "NĂM 67: GIÀU NHẤT\nNĂM 90: HẠNG 100/101", "hook": 0, "hook_vis": 1, "lines": [[19, 21]],
+  "ask": "BẠN CÓ NHẬN KHÔNG?\nBÌNH LUẬN NGAY"},
+ {"name": "short2", "title": "BẤT TỬ 46 NĂM\nTIỄN 9 BẠN THÂN", "hook": 1, "hook_vis": 12, "lines": [[13, 14]],
+  "ask": "ĐÁNG ĐỂ BẤT TỬ?\nBÌNH LUẬN NGAY"},
+ {"name": "short3", "title": "TRẮNG TAY 5 LẦN\nCHIA 3 NƠI: CÒN 2", "hook": 2, "hook_vis": 37, "lines": [[37, 37], [39, 39]],
+  "ask": "GIỮ TIỀN KIỂU GÌ?\nBÌNH LUẬN NGAY"}
+]

@@ -1,0 +1,36 @@
+Nếu được bất tử, sống mãi ở tuổi 25, bạn có nhận không?
+
+Thí Nghiệm Hoang Đảo đưa câu hỏi "sẽ ra sao nếu bạn bất tử" vào máy tính: một thị trấn tưởng tượng 100 người bình thường và một người bất tử là bạn, trong 500 năm. Kết quả lần chạy chính: năm 67 bạn giàu nhất thị trấn; năm 90 bạn đứng thứ 100/101; năm 500 bạn có 2.740 đồng vàng (gấp khoảng 223 lần người ở mức giữa) – nhưng đã tiễn 36 người bạn thân và có 149 năm không còn người bạn thân nào.
+
+Luật chơi (mỗi bước 1 năm, 500 năm; 1 đồng vàng = lương 1 năm của người bình thường):
+• Người bình thường đi làm 20–65 tuổi, để dành 5–25%; tuổi thọ trung bình khoảng 75; khi qua đời, một người con ở lại nhận một nửa tài sản.
+• Tiền để dành được đem đi làm ăn: lãi trung bình 4%/năm (lên xuống thất thường); mỗi năm 2% khả năng khủng hoảng (cả thị trấn mất một nửa); mỗi người mỗi năm 1% khả năng rủi ro riêng (mất 80%).
+• Bạn: lương như người bình thường, để dành 15%, cùng rủi ro; chỉ khác là làm việc mãi và không chia tài sản cho con.
+• Bạn thân: tối đa 6 người cùng lúc; mỗi lần một người bạn thân qua đời, độ mở lòng còn 80% và hồi lại rất chậm.
+
+Lần chạy chính (seed 1): năm 1 kết bạn với Lan; 8 năm đầu có 6 bạn thân; đến năm 46 tiễn 9 người (Lan mất năm 44, sau 43 năm làm bạn), độ mở lòng 100% → 17%; năm 63 khủng hoảng vẫn hạng 3; năm 67 giàu nhất; năm 88 và 90 hai lần rủi ro (7,5 → 1,4 → 0,4 đồng vàng), hạng 100/101; 6 lần rủi ro riêng từ năm 88 đến 154; năm 142 kết bạn với chút của Lan; năm 107–141 35 năm liền không bạn thân; năm 252 giàu nhất lại; năm 284 126 → 25 đồng vàng; từ năm 358 luôn đứng đầu; năm 500 có 2.740 đồng vàng, cả dòng họ Lan khoảng 34. Bạn thân: 37 người, tiễn 36; trung bình 2,6 người trong 100 năm đầu, 0,45 trong 100 năm cuối.
+
+0:00 Mở đầu
+0:29 Luật chơi
+1:53 46 năm đầu: tiễn 9 người bạn thân
+2:45 Năm 67: giàu nhất thị trấn
+3:17 Cú lật: năm 90 hạng 100/101
+4:10 Chút của Lan và 35 năm cô đơn
+4:37 Trở lại đỉnh: năm 252 → năm 500
+5:23 Cái giá: 149 năm không bạn thân
+5:56 Kết quả 60 lần chạy
+6:41 Nếu như: chia 3 nơi, cất tiền trong nhà, để dành 30%, luôn mở lòng
+7:30 Tóm lại
+
+Kết quả 60 lần chạy:
+• 58/60 lần có lúc giàu nhất thị trấn (trung vị năm 117); đứng đầu năm 500: 34/60
+• Trung vị trắng tay 5 lần (ít nhất 1, nhiều nhất 9); 26/60 lần từng giàu nhất rồi rơi xuống nửa nghèo
+• Trung vị tiễn 44 người bạn thân; 58/60 lần có ít nhất 50 năm không bạn thân (trung vị khoảng 100 năm)
+• Chia tài sản ra 3 nơi: trắng tay 2 lần, đứng đầu năm 500 54/60, không lần nào rơi xuống nửa nghèo
+• Cất tiền trong nhà (không làm ăn): đứng đầu 4/60, trung vị hạng 19
+• Để dành 30%: giàu nhất từ năm 51 (trung vị), trắng tay vẫn 5 lần
+• Không bao giờ khép lòng: khoảng 130 bạn thân, tiễn khoảng 125, trung vị 0 năm ở một mình (lâu nhất 7 năm)
+
+Lưu ý: đây là mô phỏng giả định trên máy tính với luật chơi đơn giản và các con số do kênh đặt ra, không phải dự đoán về người thật và không phải lời khuyên tài chính. Tên nhân vật do kênh đặt để dễ theo dõi. Giọng đọc và hình minh họa có dùng AI.
+
+#sẽrasaonếu #battu #thinghiemhoangdao #mophong

@@ -16,6 +16,8 @@ Bố cục (style) – ĐỔI MỖI TẬP để thumbnail các tập không gi�
             cầm vài tờ tiền, chữ lớn bên phải (tập 12; line1, line2, badge, tag)
   checklist: nền xanh đêm năm mới (confetti, pháo hoa), tờ danh sách khổng lồ nghiêng bên trái – đa số dòng gạch đỏ, vài dấu tick (kept),
             quả tạ gạch chéo, chữ lớn bên phải (tập 13; line1, line2, badge, tag, items, kept)
+  hourglass: nền tím đêm có sao, đồng hồ cát khổng lồ (ngăn trên đồng vàng), hàng bia mộ nhỏ dưới đáy, nhân vật buồn, chữ lớn bên phải
+            (tập 14; line1, line2, badge, tag, graves)
   split   : trước/sau – nửa trái xám xanh nhân vật buồn + số lớn (left_big), nửa phải xanh lá bục vàng + vương miện (right_big), dải chữ đáy line2 (tập 9)
   you     : nền xanh đêm, lưới đám đông nhỏ phát sáng vàng phía sau, một nhân vật 'BẠN' có vòng sáng ở giữa-trái, chữ lớn bên phải
             (định dạng 'Sẽ ra sao nếu bạn…'; dùng line1, line2, badge, 'you_label')
@@ -350,6 +352,41 @@ elif style == "checklist":
     big(d, ' '.join(words[:half]), 975, 375, 80, (255, 255, 255), maxw=560)
     big(d, ' '.join(words[half:]), 975, 470, 80, (255, 255, 255), maxw=560)
     badge(d, cfg.get('badge', '0/60 LẦN'), 1130, 620, 82)
+
+elif style == "hourglass":
+    # nền tím đêm có sao, đồng hồ cát khổng lồ bên trái (ngăn trên đầy đồng vàng, cát rơi), hàng bia mộ xám nhỏ dưới đáy,
+    # nhân vật trẻ mãi đứng cạnh, chữ lớn bên phải (tập 14; line1, line2, badge, tag, graves)
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, 0.16, 0.08, 0.30); g.add_color_stop_rgb(1, 0.45, 0.18, 0.35)
+    c.set_source(g); c.paint()
+    rnd = random.Random(14)
+    for k in range(90):
+        c.arc(rnd.uniform(0, W), rnd.uniform(0, H * 0.7), rnd.uniform(1, 3), 0, 6.2832); c.set_source_rgba(1, 1, 0.9, rnd.uniform(0.4, 0.9)); c.fill()
+    c.arc(1180, 90, 46, 0, 6.2832); c.set_source_rgb(1.0, 0.95, 0.75); c.fill()
+    c.rectangle(0, 610, W, 110); c.set_source_rgb(0.20, 0.14, 0.24); c.fill()
+    for k in range(cfg.get('graves', 14)):
+        gx = 30 + k * 45 + (k % 2) * 6; gy = 640 + (k % 3) * 10
+        c.move_to(gx - 16, gy + 30); c.line_to(gx - 16, gy - 8); c.arc(gx, gy - 8, 16, math.pi, 0); c.line_to(gx + 16, gy + 30); c.close_path()
+        fill_stroke(c, (0.62, 0.62, 0.70), 3)
+    c.save(); c.translate(250, 330); c.scale(1.55, 1.55)
+    rr(c, -95, -175, 190, 26, 8); fill_stroke(c, (0.60, 0.40, 0.22), 5)
+    rr(c, -95, 150, 190, 26, 8); fill_stroke(c, (0.60, 0.40, 0.22), 5)
+    c.move_to(-78, -150); c.line_to(78, -150); c.line_to(10, 0); c.line_to(78, 150); c.line_to(-78, 150); c.line_to(-10, 0); c.close_path()
+    fill_stroke(c, (0.85, 0.93, 1.0), 5)
+    c.move_to(-64, -130); c.line_to(64, -130); c.line_to(8, -8); c.line_to(-8, -8); c.close_path(); c.set_source_rgb(1.0, 0.80, 0.25); c.fill()
+    for k in range(9):
+        cx_, cy_ = -40 + (k % 3) * 40, -115 + (k // 3) * 22
+        c.save(); c.translate(cx_, cy_); c.scale(1, 0.4); c.arc(0, 0, 17, 0, 6.2832); c.restore(); fill_stroke(c, (1.0, 0.86, 0.35), 2)
+    c.set_source_rgb(1.0, 0.80, 0.25); c.set_line_width(4); c.move_to(0, -8); c.line_to(0, 110); c.stroke()
+    c.move_to(-60, 150); c.line_to(60, 150); c.line_to(0, 95); c.close_path(); c.set_source_rgb(1.0, 0.80, 0.25); c.fill()
+    c.restore()
+    person(c, 555, 700, 230, random.Random(7), cfg.get('kind', 'HD'), "sad", None)
+    img = to_pil(s); d = ImageDraw.Draw(img)
+    big(d, cfg['line1'], 960, 200, 130, (255, 214, 64), maxw=580, stroke=12)
+    words = cfg['line2'].split(); half = math.ceil(len(words) / 2)
+    big(d, ' '.join(words[:half]), 960, 355, 76, (255, 255, 255), maxw=580)
+    big(d, ' '.join(words[half:]), 960, 450, 76, (255, 255, 255), maxw=580)
+    tag(img, cfg.get('tag', 'NẾU BẠN BẤT TỬ'), 900, 570, 36, bg=(255, 205, 60), angle=-3)
+    badge(d, cfg.get('badge', '149 NĂM CÔ ĐƠN'), 1170, 600, 84)
 
 else:  # spot
     c.set_source_rgb(0.95, 0.30, 0.35); c.paint()

@@ -168,3 +168,20 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 01/01 09:33 đã đăng: "Sẽ Ra Sao Nếu Bạn Đặt 10 MỤC TIÊU NĂM MỚI? Ngày 10 Bỏ Một Nửa, Tập Thể Dục 0 Buổi" – https://www.youtube.com/watch?v=eIelZIhiW_c
 - 01/01 11:32 đã đăng: "Đặt 10 mục tiêu năm mới: ngày 10 đã bỏ 5, tập thể dục cả năm 0 buổi #shorts" – https://www.youtube.com/watch?v=N27974hlQrY
 - 01/01 17:32 đã đăng: "Học tiếng Anh 258 buổi, thành thói quen, rồi bỏ luôn vì 1 ngày tệ #shorts" – https://www.youtube.com/watch?v=SnjOLtMKhJs
+
+## Bài học ngày 01/01 (vidiq_user_videos lúc ~19:55, lượt xem theo giờ đăng)
+- Tốt nhất: Short 11:32 tập 13 "Đặt 10 mục tiêu năm mới: ngày 10 đã bỏ 5…" 480 lượt / 2 thích sau ~8,3 giờ – khung 11:30 hồi lại sau 3 ngày gần 0; Short 17:32 "Học tiếng Anh 258 buổi…" 411 lượt / 4 thích sau ~2,3 giờ (17:30 nhanh nhất ngày thứ 5 liên tiếp); Short 17:32 tập 12 "229 lần bị hỏi vay…" lên 1.004.
+- Kém nhất: Short 07:32 tập 13 "Đặt 1 mục tiêu năm mới: 96%… Đặt 10: 0/6.000…" chỉ 181 lượt sau ~12,3 giờ (tiêu đề so sánh hai vế bằng số liệu tổng hợp); video dài 09:33 tập 13 (8:18, thumbnail checklist) 0 lượt sau ~10,3 giờ.
+- Điều chỉnh tập 14: Short mạnh nhất là cú lật của MỘT người có năm cụ thể ("năm 67 giàu nhất thị trấn, năm 90 đứng thứ 100/101"), không phải số liệu tổng hợp; 3 Short mở bằng 3 cụm khác nhau; chủ đề có outlier mạnh (bất tử: 61x, 20x, 15x) và "bất tử" 383K lượt tìm VN.
+
+## Ghi chú 01/01 (tối, tập 14 – tự động)
+- Thí nghiệm 14 "Sẽ ra sao nếu bạn BẤT TỬ?" (immortal.py: thị trấn 100 người thường + bạn không già, 500 năm; đồng vàng = lương 1 năm; lãi TB 4% (sd 12%), khủng hoảng 2%/năm mất một nửa, rủi ro riêng 1%/năm mất 80%; người thường qua đời → con nhận một nửa; bạn để dành 15%, làm mãi; tối đa 6 bạn thân, mỗi lần mất bạn độ mở lòng ×0,8, hồi 0,4 điểm/năm; seed 1). Yếu tố mới: thời gian rất dài (rủi ro hiếm thành chắc chắn), tình bạn + độ mở lòng, dòng họ theo thế hệ (chút của Lan), biến thể chia 3 nơi / cất tiền trong nhà / để dành 30% / luôn mở lòng.
+- Kết quả chính: năm 67 giàu nhất; năm 88 và 90 rủi ro (7,5 → 1,4 → 0,43), hạng 100/101; 6 rủi ro riêng năm 88–154; năm 252 giàu nhất lại; năm 284 126 → 25 (hạng 18); từ năm 358 luôn đứng đầu; năm 500 2.740 đồng vàng (×223 người ở mức giữa), dòng họ Lan ~34. Bạn thân 37, tiễn 36 (Lan năm 44 sau 43 năm; 9 người trong 46 năm đầu, mở lòng 100% → 17%); năm 142 kết bạn với chút của Lan (mất năm 159); 35 năm liền không bạn thân (107–141); tổng 149 năm không bạn thân. 60 lần: có lúc giàu nhất 58/60 (trung vị năm 117), đứng đầu năm 500 34/60; trung vị trắng tay 5 (1–9); 26/60 từng giàu nhất rồi rơi xuống nửa nghèo; tiễn trung vị 44 bạn; 58/60 có ≥50 năm không bạn thân (trung vị ~100). Chia 3 nơi: trắng tay 2, đứng đầu 54/60, 0/60 rơi nửa nghèo; cất tiền trong nhà: 4/60, trung vị hạng 19; để dành 30%: giàu nhất từ năm 51, trắng tay vẫn 5; luôn mở lòng: ~130 bạn, tiễn ~125, trung vị 0 năm một mình (lâu nhất 7).
+- Giọng đọc 8:14 (đủ 8 phút, không cần chèn nghỉ). Bia mộ trong props.grave có chữ thập (biểu tượng tôn giáo) → tập 14 dùng `stone()` bia trơn trong shots.py; không dùng `grave()` nữa.
+- Thumbnail style mới `hourglass` (nền tím đêm có sao, đồng hồ cát ngăn trên đầy đồng vàng, hàng bia trơn, nhân vật buồn; "TIỄN 36 BẠN / 500 NĂM KHÔNG GIÀ ĐI", huy hiệu "149 NĂM CÔ ĐƠN"); đã thêm vào render/thumbnail.py.
+- 4 bản nháp vidIQ (public, không publishAt, category 27, containsSyntheticMedia true, đều ready true), có uploadId trong pending.json:
+  07:30 Short 3 "Sống 500 năm, chạy 60 lần: trung vị trắng tay 5 lần, chia tài sản ra 3 nơi còn 2" (40,6 giây);
+  09:30 video dài "Sẽ Ra Sao Nếu Bạn BẤT TỬ? Năm 67 Giàu Nhất Thị Trấn, Năm 90 Gần Nghèo Nhất" (8:14, thumbnail hourglass);
+  11:30 Short 1 mạnh nhất "Bất tử ở tuổi 25: năm 67 giàu nhất thị trấn, năm 90 đứng thứ 100/101" (40,6 giây);
+  17:30 Short 2 "Tiễn 9 người bạn thân trong 46 năm: cái giá của việc không bao giờ già" (32,9 giây).
+- Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 15 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 146 (số dư sau: ~2.708).

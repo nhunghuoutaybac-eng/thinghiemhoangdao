@@ -292,9 +292,11 @@
   "publicationId": "2d182547-0ba4-4a17-b241-6b6656287493",
   "planned": "2027-01-01T09:30:00+07:00",
   "title": "Sẽ Ra Sao Nếu Bạn Đặt 10 MỤC TIÊU NĂM MỚI? Ngày 10 Bỏ Một Nửa, Tập Thể Dục 0 Buổi",
-  "status": "draft",
+  "status": "published",
   "uploadId": "2d7f5d68-6ae5-486f-8f1f-9ca8dee23f0d",
-  "thumbnailImageId": "fd691334-8da1-45a7-a0fd-ebcf13cb0f5e"
+  "thumbnailImageId": "fd691334-8da1-45a7-a0fd-ebcf13cb0f5e",
+  "publishedAt": "2027-01-01T09:33:10+07:00",
+  "url": "https://www.youtube.com/watch?v=eIelZIhiW_c"
  },
  {
   "id": "ep13-short1",

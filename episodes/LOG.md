@@ -165,3 +165,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   17:30 Short 2 "Học tiếng Anh 258 buổi, thành thói quen, rồi bỏ luôn vì 1 ngày tệ" (38,9 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 20 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 151 (số dư sau: 2.874).
 - 01/01 07:32 đã đăng: "Đặt 1 mục tiêu năm mới: 96% giữ được. Đặt 10: 0/6.000 người giữ đủ #shorts" – https://www.youtube.com/watch?v=3BCe5d0LOug
+- 01/01 09:33 đã đăng: "Sẽ Ra Sao Nếu Bạn Đặt 10 MỤC TIÊU NĂM MỚI? Ngày 10 Bỏ Một Nửa, Tập Thể Dục 0 Buổi" – https://www.youtube.com/watch?v=eIelZIhiW_c

@@ -191,3 +191,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - Chủ kênh chốt: từ tập 15 CHỈ làm 3 Shorts/ngày (07:30, 11:30, 17:30 = Short mạnh nhất), bỏ video dài và thumbnail; ngân sách ~65 credit/tập; mốc đánh giá tiếp tục/dừng 16/01 (xem RUNBOOK mục "Chỉ làm Shorts"). Tập 14 vẫn đăng theo lịch cũ.
 - 02/01 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn BẤT TỬ? Năm 67 Giàu Nhất Thị Trấn, Năm 90 Gần Nghèo Nhất" – https://www.youtube.com/watch?v=O4YyIUtxysM
 - 02/01 11:32 đã đăng: "Bất tử ở tuổi 25: năm 67 giàu nhất thị trấn, năm 90 đứng thứ 100/101 #shorts" – https://www.youtube.com/watch?v=6X3w33RIwl0
+- 02/01 17:32 đã đăng: "Tiễn 9 người bạn thân trong 46 năm: cái giá của việc không bao giờ già #shorts" – https://www.youtube.com/watch?v=KEmC4zj7B4o

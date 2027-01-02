@@ -186,3 +186,6 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   17:30 Short 2 "Tiễn 9 người bạn thân trong 46 năm: cái giá của việc không bao giờ già" (32,9 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 15 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 146 (số dư sau: ~2.708).
 - 02/01 07:32 đã đăng: "Sống 500 năm, chạy 60 lần: trung vị trắng tay 5 lần, chia tài sản ra 3 nơi còn 2 #shorts" – https://www.youtube.com/watch?v=ERxll9Tz2vU
+
+## Ghi chú 02/01 (sáng, chủ kênh trực tiếp)
+- Chủ kênh chốt: từ tập 15 CHỈ làm 3 Shorts/ngày (07:30, 11:30, 17:30 = Short mạnh nhất), bỏ video dài và thumbnail; ngân sách ~65 credit/tập; mốc đánh giá tiếp tục/dừng 16/01 (xem RUNBOOK mục "Chỉ làm Shorts"). Tập 14 vẫn đăng theo lịch cũ.

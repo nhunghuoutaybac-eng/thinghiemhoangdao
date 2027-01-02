@@ -192,3 +192,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
 - 02/01 09:32 đã đăng: "Sẽ Ra Sao Nếu Bạn BẤT TỬ? Năm 67 Giàu Nhất Thị Trấn, Năm 90 Gần Nghèo Nhất" – https://www.youtube.com/watch?v=O4YyIUtxysM
 - 02/01 11:32 đã đăng: "Bất tử ở tuổi 25: năm 67 giàu nhất thị trấn, năm 90 đứng thứ 100/101 #shorts" – https://www.youtube.com/watch?v=6X3w33RIwl0
 - 02/01 17:32 đã đăng: "Tiễn 9 người bạn thân trong 46 năm: cái giá của việc không bao giờ già #shorts" – https://www.youtube.com/watch?v=KEmC4zj7B4o
+- 02/01 19:31: Chủ kênh quyết định DỪNG kênh từ 03/01, không làm video nữa. Đã tạm dừng cả 2 tác vụ tự động (sản xuất tối và đăng đúng giờ). Không còn bản nháp nào chờ đăng.

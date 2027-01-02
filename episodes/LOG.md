@@ -185,3 +185,4 @@ Ghi chú tập 2: phiên bị chặn assets.vidiq.com/storage.googleapis.com/mcp
   11:30 Short 1 mạnh nhất "Bất tử ở tuổi 25: năm 67 giàu nhất thị trấn, năm 90 đứng thứ 100/101" (40,6 giây);
   17:30 Short 2 "Tiễn 9 người bạn thân trong 46 năm: cái giá của việc không bao giờ già" (32,9 giây).
 - Đã từ chối tùy chọn trả phí (phụ đề 3 credit, cắt khoảng lặng 2 credit). Credit cả tối: 5 xem lại + 15 nghiên cứu + 112 giọng đọc + 14 câu mở đầu Short = 146 (số dư sau: ~2.708).
+- 02/01 07:32 đã đăng: "Sống 500 năm, chạy 60 lần: trung vị trắng tay 5 lần, chia tài sản ra 3 nơi còn 2 #shorts" – https://www.youtube.com/watch?v=ERxll9Tz2vU

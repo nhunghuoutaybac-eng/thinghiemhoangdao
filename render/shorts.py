@@ -16,6 +16,8 @@ SHORTS = [(s["name"], s["title"], [L(a, b) for a, b in s["lines"]], s.get("ask",
 # hooks.json = {"timing": [[i, start, dur], ...], "text": [...]}; "hook_vis" = số câu của video dài lấy hình minh họa.
 HOOKS = json.load(open(os.path.join(R.EP_DIR, "hooks.json"))) if os.path.exists(os.path.join(R.EP_DIR, "hooks.json")) else None
 VW, VH = 1080, 1920
+# Dòng chữ cuối khung tiêu đề; từ tập 15 (chỉ làm Shorts) đặt SHORT_FOOTER="Theo dõi kênh để xem thí nghiệm mới".
+FOOTER = os.environ.get("SHORT_FOOTER", "Xem bản đầy đủ trên kênh")
 BG = (30, 27, 35)
 
 
@@ -29,7 +31,7 @@ def header(title):
     for i, line in enumerate(title.split("\n")):
         d.text((VW / 2, y + i * 100), line, font=font(78, "Black"), fill=(255, 205, 60) if i == 0 else (255, 255, 255),
                anchor="mm", stroke_width=6, stroke_fill=(20, 15, 20))
-    d.text((VW / 2, 1690), "Xem bản đầy đủ trên kênh", font=font(40, "Bold"), fill=(220, 220, 230), anchor="mm")
+    d.text((VW / 2, 1690), FOOTER, font=font(40, "Bold"), fill=(220, 220, 230), anchor="mm")
     return cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
 
 

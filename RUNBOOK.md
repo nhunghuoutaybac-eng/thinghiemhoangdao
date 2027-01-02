@@ -1,7 +1,27 @@
 # Thí Nghiệm Hoang Đảo – Sổ tay sản xuất hằng ngày
 
 Kênh YouTube: **Thí Nghiệm Hoang Đảo** (@thinghiemhoangdao), channelId `UCkQ9S0CZgZ-SSf5cBpBp01Q`.
-Ngôn ngữ: tiếng Việt. Định dạng: video dài 16:9 **8–10 phút** (tối thiểu 8 phút) + 3 Shorts 9:16 cắt từ tập đó.
+Ngôn ngữ: tiếng Việt. Định dạng **từ tập 15 (chủ kênh chốt 02/01/2027): CHỈ làm 3 Shorts 9:16 mỗi ngày, KHÔNG làm video dài** (xem mục "Chỉ làm Shorts" ngay dưới; các mục cũ về video dài chỉ còn để tham khảo công cụ).
+
+## Chỉ làm Shorts (chủ kênh chốt 02/01/2027, áp dụng từ tập 15, ưu tiên hơn mọi mục bên dưới)
+Lý do (số liệu 22/12–01/01): 34 Shorts 32.281 lượt (trung vị ~1.035); 12 video dài tổng 469 lượt (trung vị 36), 0 người đăng ký;
+giọng đọc video dài = 112/~150 credit mỗi tập (~75% chi phí) cho ~1,4% lượt xem.
+- Mỗi tối làm 3 Shorts 30–45 giây từ CÙNG một mô phỏng (vẫn 1 lần chạy chính + 60 lần chạy + biến thể, số liệu lấy từ log).
+- Lịch (giờ VN): **07:30** Short thứ ba, **11:30** Short thứ hai, **17:30** Short MẠNH NHẤT (17:30 nhanh nhất 5 ngày liền 27/12–01/01).
+  Không đăng sau 19:00. Không dùng khung 09:30/12:30 nữa.
+- Kịch bản: `narration.txt`/`spoken.json` chỉ gồm 3 đoạn Short nối nhau (mỗi đoạn 7–10 câu, ~500–650 ký tự; tổng ≤ 2.000 ký tự).
+  Câu đầu mỗi đoạn = bối cảnh + cú lật có số (tự đứng được, thay cho hooks.mp3). Ưu tiên cú lật của MỘT người có năm/ngày cụ thể
+  (ví dụ "Ngày 68 đứng nhất… ngày 351 về lại vạch xuất phát" 2.240 lượt), không mở bằng số liệu tổng hợp hai vế.
+- Giọng đọc: MỘT lần `vidiq_voiceover_generate` `scriptLines` cho cả 3 đoạn (Ninh Đôn), tối đa **40 credit**; không cần hooks.mp3/hooks.json
+  (bỏ "hook" trong shorts.json). `timing.json` như cũ.
+- Dựng: `shots.py` chỉ cho các câu đó → `render.py` ra `silent.mp4` + ghép `voice.mp3` thành `source.mp4` (chỉ dùng nội bộ, KHÔNG đăng);
+  `shorts.json` trỏ `lines` vào từng đoạn; chạy `SHORT_FOOTER="Theo dõi kênh để xem thí nghiệm mới" EP_DIR=../episodes/epNN python3 shorts.py`.
+- Không làm thumbnail (Shorts không dùng thumbnail tùy chỉnh). Mô tả Short KHÔNG nhắc "bản đầy đủ 8 phút"; kết bằng câu hỏi + "Theo dõi kênh để xem thí nghiệm mỗi ngày";
+  vẫn có "mô phỏng giả định" và "giọng đọc và hình minh họa có dùng AI".
+- Ngân sách mỗi tập: ~5 xem lại + ≤ 20 nghiên cứu + ≤ 40 giọng đọc ≈ **≤ 65 credit**.
+- **Mốc đánh giá 16/01/2027:** lần chạy tối 16/01 tính trung vị lượt xem các Short đăng 03/01–14/01 (đã ≥ 48 giờ) và số người đăng ký.
+  Nếu trung vị < 500 VÀ < 60 người đăng ký → vẫn làm tập như thường nhưng câu đầu tin báo đề nghị chủ kênh dừng kênh; ngược lại báo kết quả và đề xuất giữ nhịp.
+  Không tự dừng kênh.
 Phong cách hình: hoạt hình 2D phẳng, nhân vật đầu tròn viền đậm, nhãn dán màu, thẻ lịch "NĂM X",
 phụ đề chữ to; mọi hình vẽ bằng code trong `render/` (không dùng ảnh AI, không lấy hình của kênh khác).
 
